@@ -41,10 +41,10 @@
       "human": "https://github.com/cirwel/homebrew-unitares#readme",
       "role": "Published native package installation, explicit database setup, upgrades, and optional models."
     },
-    "demo-template": {
-      "url": "https://raw.githubusercontent.com/cirwel/unitares/master/docs/public-site/demo-interactive.template.html",
-      "human": "https://github.com/cirwel/unitares/blob/master/docs/public-site/demo-interactive.template.html",
-      "role": "Upstream template for the interactive browser walkthrough step count."
+    "demo-doc": {
+      "url": "https://raw.githubusercontent.com/cirwel/unitares/master/docs/public-site/demo.md",
+      "human": "https://github.com/cirwel/unitares/blob/master/docs/public-site/demo.md",
+      "role": "Source document for the published browser walkthrough and its five numbered steps."
     }
   },
   "pages": {
@@ -145,11 +145,11 @@
       "id": "build-walkthrough-steps",
       "page": "build",
       "site_says": "Five-step browser walkthrough",
-      "source": "demo-template",
+      "source": "demo-doc",
       "must_contain": [
-        "Step 1 of 5"
+        "## 5. A successor reconstructs the chain"
       ],
-      "why": "The build page names the browser walkthrough's step count; pinning it to the upstream interactive template catches future step-count changes."
+      "why": "The build page names the browser walkthrough's step count; pinning it to step 5 in the source document that generates demo.html catches step-count drift."
     },
     {
       "id": "build-catalog",
@@ -281,6 +281,12 @@
     }
   ],
   "retired_phrasings": [
+    {
+      "text": "Four-step browser walkthrough",
+      "retired": "2026-11-28",
+      "commit": "https://github.com/cirwel/cirwel-site/pull/93",
+      "why": "The published walkthrough expanded to five steps (step 5: a successor reconstructs the chain) in cirwel/unitares#3405."
+    },
     {
       "text": "When the server pauses an agent, it holds that agent's governed writes",
       "retired": "2026-11-28",
