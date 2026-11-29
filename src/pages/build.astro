@@ -236,7 +236,7 @@ state = check_working_state(client_session_id=sid)`;
 
         <div class="max-w-prose space-y-5 text-lg leading-relaxed text-stone">
           <p>
-            Treat the action, the reason, and the next step as the stable contract; the enforcement record rides alongside them. When the server pauses an agent, it holds that agent's governed writes until recovery, review, the operator, or expiry lifts the pause. Anything the agent does outside the server is the host's to enforce.
+            Treat the action, the reason, and the next step as the stable contract; the enforcement record rides alongside them. By default a pause is recorded as a recommendation: the check-in proceeds and the server holds nothing. When the operator enables enforcement, a pause holds that agent's governed writes until recovery, review, the operator, or expiry lifts it. Anything the agent does outside the server is the host's to enforce.
           </p>
           <p>
             The complete tool catalog is callable on every transport. The initial listing is deliberately small: use <code>list_tools</code> to discover names, <code>describe_tool</code> to inspect parameters, and <code>use_tool</code> to call a tool omitted from the initial listing. The checkpoint loop, shared memory, structured review, advisory consultation, and recovery are reachable from the same catalog.
