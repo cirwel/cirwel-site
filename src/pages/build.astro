@@ -38,22 +38,21 @@ const recordLoop = `# Session A: search first, then record a finding bound to th
 session = start_session(force_new=True)
 sid = session["client_session_id"]
 
-prior = search_shared_memory(query="upload retry flaky")
+search_shared_memory(query="upload retry flaky")
 finding = store_finding(
     summary="upload retry test is flaky on CI",
     discovery_type="bug_found",
     tags=["uploads", "ci"],
     client_session_id=sid,
 )
-# Session A records finding["discovery_id"] in the shared graph
+# Hand off finding["discovery_id"], or let Session B find it via search
 
-# Later session B: inspect prior findings, supersede Session A's entry, and record the outcome
+# Later session B: find the prior entry, supersede it, and record the observed outcome
 next_session = start_session(force_new=True)
 next_sid = next_session["client_session_id"]
 matches = search_shared_memory(query="upload retry flaky")
-# Pass Session A's discovery_id (from handoff notes or matches["memory_suggestions"])
-prior_id = "<discovery_id from Session A>"
-use_tool(
+prior_id = matches["memory_suggestions"][0]["discovery_id"]
+superseded = use_tool(
     tool_name="knowledge",
     arguments={
         "action": "store",
@@ -63,7 +62,9 @@ use_tool(
         "client_session_id": next_sid,
     },
 )
-# After running the test suite, record the observed exit code
+# Check that the supersession write succeeded before recording the outcome
+assert superseded.get("success"), superseded
+
 exit_code = run_tests()
 record_result(
     outcome_type="test_passed" if exit_code == 0 else "test_failed",
@@ -204,7 +205,7 @@ state = check_working_state(client_session_id=next_sid)`;
             The coordination demo is the identity guarantee biting in practice: governance exchanges each agent's continuity credential for a single-use, request-bound attestation, refuses one agent's attestation when it claims the other's identifier, refuses a captured attestation on replay, and passes the contested surface through an identity-checked handoff before releasing it.
           </p>
           <p class="text-lg leading-relaxed text-stone mt-5">
-            For Claude Code and Codex, <a href="https://github.com/cirwel/unitares-governance-plugin" class="font-mono text-base">unitares-governance-plugin</a> also uses the lease plane for per-file edit leases, short-lived locks tied to an edit call so concurrent plugin sessions coordinate on the same file.
+            For Claude Code and Codex, <a href="https://github.com/cirwel/unitares-governance-plugin" class="font-mono text-base">unitares-governance-plugin</a> also uses the lease plane for advisory per-file edit leases—short-lived file claims tied to an edit call so a lease held by another cooperating session blocks the edit (failing open if lease infrastructure is unreachable).
           </p>
         </div>
       </div>

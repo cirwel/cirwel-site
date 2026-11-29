@@ -31,6 +31,11 @@
       "human": "https://github.com/cirwel/unitares/blob/master/docs/integration/MCP_CLIENTS.md",
       "role": "Authority for the client-facing endpoint and the client-neutrality claim."
     },
+    "pr-2128": {
+      "url": "https://api.github.com/repos/cirwel/unitares/pulls/2128",
+      "human": "https://github.com/cirwel/unitares/pull/2128",
+      "role": "The original claim on the home page example: the chunked file scanner PR that stated the failure counter clears only after a genuinely usable scan."
+    },
     "pr-2317": {
       "url": "https://api.github.com/repos/cirwel/unitares/pulls/2317",
       "human": "https://github.com/cirwel/unitares/pull/2317",
@@ -125,46 +130,57 @@
       "why": "The home page dates the deployment. The evidence ledger dropped its start-date row in unitares #2896, so the claim is pinned to the operational snapshot: its statement that the service has run since November 2025, and the month of the earliest retained agent-registry record in its current table. The statement sits in a block that is not edited retroactively, so the table row is what catches a re-dating, and pinning the document title directly above the October heading breaks once a newer inventory is added above it, so the next refresh forces a re-pin."
     },
     {
+      "id": "home-example-record-claim",
+      "page": "home",
+      "site_says": "the failure counter clears only after a genuinely usable scan",
+      "source": "pr-2128",
+      "must_contain": [
+        "the counter clears only after a genuinely usable scan"
+      ],
+      "why": "Pins the Claim row of the home page's one real record directly to PR #2128's stated guarantee."
+    },
+    {
       "id": "home-example-record",
       "page": "home",
-      "site_says": "Ten days after the review opened, a new session recovered condition 2 from the record",
+      "site_says": "PR #2317 cited condition 2 and implemented it",
       "source": "pr-2317",
       "must_contain": [
         "This addresses condition 2 of structured review",
+        "only if at least one region succeeded and none failed",
         "test_failed_region_is_not_cleared_by_a_later_good_region",
         "\"merged_at\": \"2026-09-19"
       ],
-      "why": "The home page's one real record, claim to outcome. It names an unresolved structured-review condition carried into a later session, its regression test, and its merge date; if the PR record stops carrying any of them, the example is no longer backed."
+      "why": "The home page's one real record, claim to outcome. It names the unresolved structured-review condition cited in #2317, both clear conditions, the regression test, and the merge date."
     },
     {
       "id": "home-example-record-trace",
       "page": "home",
-      "site_says": "Ten days after the review opened",
+      "site_says": "Ten days after the review opened, PR #2317 cited condition 2 and implemented it",
       "source": "review-traces",
       "must_contain": [
         "Ten days after the review opened, #2317 cited the session and implemented that condition."
       ],
-      "why": "Pins the ten-day cross-session recovery timeline on the home example directly to the repository's published review-correction retrospective."
+      "why": "Pins the ten-day cross-session citation and implementation timeline on the home example directly to the repository's published review-correction retrospective."
     },
     {
       "id": "home-edit-leases",
       "page": "home",
-      "site_says": "Advisory per-file edit leases for Claude Code and Codex",
+      "site_says": "For Claude Code and Codex, the companion plugin adds advisory per-file edit leases",
       "source": "readme",
       "must_contain": [
         "advisory per-file edit leases for Claude Code and Codex"
       ],
-      "why": "Edit leases are advisory and scoped to the Claude Code and Codex companion plugin; pinning the home hero phrase to the server README keeps its advisory strength and client scope aligned."
+      "why": "Edit leases are advisory and scoped to the Claude Code and Codex companion plugin; pinning the home hero phrase to the server README (lands in cirwel/unitares#3422; merge #93 after #3422) keeps its advisory strength and client scope aligned."
     },
     {
       "id": "build-edit-leases",
       "page": "build",
-      "site_says": "For Claude Code and Codex, unitares-governance-plugin also uses the lease plane for per-file edit leases, short-lived locks tied to an edit call",
+      "site_says": "For Claude Code and Codex, unitares-governance-plugin also uses the lease plane for advisory per-file edit leases",
       "source": "readme",
       "must_contain": [
-        "per-file edit leases for Claude Code and Codex"
+        "advisory per-file edit leases for Claude Code and Codex"
       ],
-      "why": "Edit leases belong to the Claude Code and Codex plugin rather than every MCP client; pinning the full client-scoped clause against the server README keeps the scope aligned."
+      "why": "Edit leases belong to the Claude Code and Codex plugin rather than every MCP client; pinning the client-scoped advisory clause against the server README (lands in cirwel/unitares#3422; merge #93 after #3422) keeps the scope aligned."
     },
     {
       "id": "build-walkthrough-steps",

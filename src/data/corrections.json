@@ -4,7 +4,7 @@
     {
       "date": "2026-11-28",
       "where": "Home, One record; Build, Run the server; Build, Where it fits",
-      "note": "Replaced the home page's PR #1819 pause-label example with PR #2317 (an unresolved structured-review condition on a chunked file scanner recovered ten days later), added make demo-record (from master) and advisory per-file edit leases for Claude Code and Codex via the plugin, and updated the browser walkthrough figure from four steps to five.",
+      "note": "Replaced the home page's PR #1819 pause-label example with PR #2317 (an unresolved structured-review condition on #2128 cited and implemented ten days after the review opened), added make demo-record (from master) and advisory per-file edit leases for Claude Code and Codex via the plugin, and updated the browser walkthrough figure from four steps to five.",
       "ref": "https://github.com/cirwel/cirwel-site/pull/93"
     },
     {

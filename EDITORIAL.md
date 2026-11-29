@@ -40,13 +40,13 @@ Headline (display only; the site's, not the README's):
 Plain lead (the site's, not the README's; the home hero's two lines under the
 headline):
 
-> Cooperating agents share one record so sessions across Claude Code, Codex,
-> Hermes, and custom MCP clients coordinate file edits, supersede stale
-> findings, and keep review objections attached across restarts.
+> Your AI agents across Claude Code, Codex, Hermes, and custom MCP clients
+> share one record of claims, supersessions, review objections, and test
+> outcomes across restarts.
 >
-> Advisory per-file edit leases for Claude Code and Codex, superseding shared
-> memory, and structured review—working beside Git, handoff notes, and
-> scratchpads.
+> For Claude Code and Codex, the companion plugin adds advisory per-file edit
+> leases—short-lived file claims that cooperating sessions check before
+> editing—working beside Git, handoff notes, and scratchpads.
 
 Where each goes: the headline is the home hero and the share card; the plain
 lead follows the headline on the home page; the tagline is the page title,
