@@ -40,6 +40,11 @@
       "url": "https://raw.githubusercontent.com/cirwel/homebrew-unitares/main/README.md",
       "human": "https://github.com/cirwel/homebrew-unitares#readme",
       "role": "Published native package installation, explicit database setup, upgrades, and optional models."
+    },
+    "demo-template": {
+      "url": "https://raw.githubusercontent.com/cirwel/unitares/master/docs/public-site/demo-interactive.template.html",
+      "human": "https://github.com/cirwel/unitares/blob/master/docs/public-site/demo-interactive.template.html",
+      "role": "Upstream template for the interactive browser walkthrough step count."
     }
   },
   "pages": {
@@ -129,12 +134,22 @@
     {
       "id": "build-edit-leases",
       "page": "build",
-      "site_says": "advisory per-file edit leases, short-lived locks tied to an edit call",
+      "site_says": "For Claude Code and Codex, unitares-governance-plugin also uses the lease plane for per-file edit leases, short-lived locks tied to an edit call",
       "source": "readme",
       "must_contain": [
         "per-file edit leases for Claude Code and Codex"
       ],
-      "why": "Edit leases belong to the Claude Code and Codex plugin rather than every MCP client; pinning the build-page sentence to the server README keeps the client scope aligned."
+      "why": "Edit leases belong to the Claude Code and Codex plugin rather than every MCP client; pinning the full client-scoped clause against the server README keeps the scope aligned."
+    },
+    {
+      "id": "build-walkthrough-steps",
+      "page": "build",
+      "site_says": "Five-step browser walkthrough",
+      "source": "demo-template",
+      "must_contain": [
+        "Step 1 of 5"
+      ],
+      "why": "The build page names the browser walkthrough's step count; pinning it to the upstream interactive template catches future step-count changes."
     },
     {
       "id": "build-catalog",

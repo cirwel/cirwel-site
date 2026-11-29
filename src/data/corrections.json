@@ -4,7 +4,7 @@
     {
       "date": "2026-11-28",
       "where": "Build, Run the server; Build, Run the loop; Build, Where it fits",
-      "note": "Led Build §III with the shared-record loop ahead of optional check-ins, added make demo-record (from master) and advisory per-file edit leases for Claude Code and Codex via the plugin, and updated the browser walkthrough figure from four steps to five.",
+      "note": "Led Build §III with the shared-record loop ahead of the check-in forecast loop, added make demo-record (from master) and per-file edit leases for Claude Code and Codex via the plugin, and updated the browser walkthrough figure from four steps to five.",
       "ref": "https://github.com/cirwel/cirwel-site/pull/93"
     },
     {

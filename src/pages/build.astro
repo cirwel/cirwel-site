@@ -46,26 +46,34 @@ store_finding(
     client_session_id=sid,
 )
 
-# Later session B: find the prior claim, supersede it, and record the observed outcome
+# Later session B: find Session A's finding, supersede it, and record the observed outcome
 next_session = start_session(force_new=True)
 next_sid = next_session["client_session_id"]
 matches = search_shared_memory(query="upload retry flaky")
-old_id = matches["discoveries"][0]["id"]
-store_finding(
-    summary="Root cause: clock skew between presign and retry window",
-    supersedes=old_id,
-    tags=["uploads", "ci"],
-    client_session_id=next_sid,
+old = next(
+    m for m in matches["memory_suggestions"]
+    if "upload retry test is flaky" in m.get("summary", "")
+)
+use_tool(
+    tool_name="knowledge",
+    arguments={
+        "action": "store",
+        "summary": "Root cause: clock skew between presign and retry window",
+        "supersedes": old["discovery_id"],
+        "tags": ["uploads", "ci"],
+        "client_session_id": next_sid,
+    },
 )
 # After running the test suite, record the observed outcome
+tests_passed = run_tests()
 record_result(
     outcome_type="test_passed" if tests_passed else "test_failed",
     client_session_id=next_sid,
 )`;
 
-const loop = `# Optional check-in loop for long-running sessions (continuing session B)
+const loop = `# Alternative: forecast before running checks, then grade that forecast
 result = sync_state(
-    response_text=output,
+    response_text="Expect upload retry fix to pass CI",
     complexity=0.6,
     confidence=0.8,  # pass confidence only for a real forecast to grade later
     client_session_id=next_sid,
@@ -73,6 +81,7 @@ result = sync_state(
 if result.get("enforcement", {}).get("applied"):
     return_to_operator(result.get("next_action"))
 
+tests_passed = run_tests()
 record_result(
     outcome_type="test_passed" if tests_passed else "test_failed",
     prediction_id=result.get("prediction_id"),
@@ -194,7 +203,7 @@ state = check_working_state(client_session_id=next_sid)`;
             The coordination demo is the identity guarantee biting in practice: governance exchanges each agent's continuity credential for a single-use, request-bound attestation, refuses one agent's attestation when it claims the other's identifier, refuses a captured attestation on replay, and passes the contested surface through an identity-checked handoff before releasing it.
           </p>
           <p class="text-lg leading-relaxed text-stone mt-5">
-            For Claude Code and Codex, <a href="https://github.com/cirwel/unitares-governance-plugin" class="font-mono text-base">unitares-governance-plugin</a> also uses the lease plane for advisory per-file edit leases, short-lived locks tied to an edit call so concurrent sessions coordinate on the same file.
+            For Claude Code and Codex, <a href="https://github.com/cirwel/unitares-governance-plugin" class="font-mono text-base">unitares-governance-plugin</a> also uses the lease plane for per-file edit leases, short-lived locks tied to an edit call so concurrent plugin sessions coordinate on the same file.
           </p>
         </div>
       </div>
