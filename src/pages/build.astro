@@ -39,30 +39,36 @@ session = start_session(force_new=True)
 sid = session["client_session_id"]
 
 prior = search_shared_memory(query="upload retry flaky")
-finding = store_finding(
+store_finding(
     summary="upload retry test is flaky on CI",
     discovery_type="bug_found",
     tags=["uploads", "ci"],
     client_session_id=sid,
 )
 
-# Later session B: replace the stale diagnosis and attach the test outcome
+# Later session B: find the prior claim, supersede it, and record the observed outcome
 next_session = start_session(force_new=True)
 next_sid = next_session["client_session_id"]
+matches = search_shared_memory(query="upload retry flaky")
+old_id = matches["discoveries"][0]["id"]
 store_finding(
     summary="Root cause: clock skew between presign and retry window",
-    supersedes=finding["discovery_id"],
+    supersedes=old_id,
     tags=["uploads", "ci"],
     client_session_id=next_sid,
 )
-record_result(outcome_type="test_passed", client_session_id=next_sid)`;
+# After running the test suite, record the observed outcome
+record_result(
+    outcome_type="test_passed" if tests_passed else "test_failed",
+    client_session_id=next_sid,
+)`;
 
-const loop = `# Optional check-in loop for long-running sessions
+const loop = `# Optional check-in loop for long-running sessions (continuing session B)
 result = sync_state(
     response_text=output,
     complexity=0.6,
-    confidence=0.8,
-    client_session_id=sid,
+    confidence=0.8,  # pass confidence only for a real forecast to grade later
+    client_session_id=next_sid,
 )
 if result.get("enforcement", {}).get("applied"):
     return_to_operator(result.get("next_action"))
@@ -70,9 +76,9 @@ if result.get("enforcement", {}).get("applied"):
 record_result(
     outcome_type="test_passed" if tests_passed else "test_failed",
     prediction_id=result.get("prediction_id"),
-    client_session_id=sid,
+    client_session_id=next_sid,
 )
-state = check_working_state(client_session_id=sid)`;
+state = check_working_state(client_session_id=next_sid)`;
 ---
 <BaseLayout
   title="Build on UNITARES — CIRWEL Research"
@@ -89,7 +95,7 @@ state = check_working_state(client_session_id=sid)`;
           Build on it.
         </h1>
         <p class="text-lg md:text-xl leading-relaxed text-stone max-w-prose reveal reveal-3">
-          Four steps: run the server, point a client at it, run the check-in loop, and decide what to do with what comes back.
+          Four steps: run the server, point a client at it, read and write the shared record, and decide what to do with what comes back.
           <span class="font-medium text-ink">Run it on hardware you control, with the Homebrew preview for Apple Silicon Macs or Docker Compose.</span>
         </p>
         <p class="text-base md:text-lg leading-relaxed text-ink max-w-prose reveal reveal-3 mt-6">
@@ -172,7 +178,7 @@ state = check_working_state(client_session_id=sid)`;
           <div class="runcmd">
             <span class="prompt">$</span>
             <span class="cmd">make demo-record</span>
-            <span class="note">three agents write, supersede, and search one shared record</span>
+            <span class="note">three agents write, supersede, and search one shared record (from the master branch)</span>
           </div>
           <div class="runcmd mt-4">
             <span class="prompt">$</span>
@@ -186,6 +192,9 @@ state = check_working_state(client_session_id=sid)`;
           </div>
           <p class="text-lg leading-relaxed text-stone mt-8">
             The coordination demo is the identity guarantee biting in practice: governance exchanges each agent's continuity credential for a single-use, request-bound attestation, refuses one agent's attestation when it claims the other's identifier, refuses a captured attestation on replay, and passes the contested surface through an identity-checked handoff before releasing it.
+          </p>
+          <p class="text-lg leading-relaxed text-stone mt-5">
+            For Claude Code and Codex, <a href="https://github.com/cirwel/unitares-governance-plugin" class="font-mono text-base">unitares-governance-plugin</a> also uses the lease plane for advisory per-file edit leases, short-lived locks tied to an edit call so concurrent sessions coordinate on the same file.
           </p>
         </div>
       </div>
@@ -252,11 +261,11 @@ state = check_working_state(client_session_id=sid)`;
           </li>
           <li class="grid grid-cols-12 gap-x-6 gap-y-1 py-5 border-t border-sepia/40">
             <div class="col-span-12 md:col-span-3 mb-2 md:mb-0"><p class="label text-oxblood">Record</p><p class="font-mono text-xs text-stone mt-1">search_shared_memory · store_finding</p></div>
-            <p class="col-span-12 md:col-span-9 text-stone leading-relaxed">Looks up prior claims and open review challenges before acting, then writes findings or supersedes stale entries so the next session sees the current chain.</p>
+            <p class="col-span-12 md:col-span-9 text-stone leading-relaxed">Looks up prior findings and responses to them before acting, then writes findings or replaces stale entries so the next session sees the current chain.</p>
           </li>
           <li class="grid grid-cols-12 gap-x-6 gap-y-1 py-5 border-t border-sepia/40">
             <div class="col-span-12 md:col-span-3 mb-2 md:mb-0"><p class="label text-oxblood">Ground</p><p class="font-mono text-xs text-stone mt-1">record_result</p></div>
-            <p class="col-span-12 md:col-span-9 text-stone leading-relaxed">Attaches real test, build, or task outcomes to the record—and to the check-in's own <span class="font-mono text-xs">prediction_id</span> when grading a forecast.</p>
+            <p class="col-span-12 md:col-span-9 text-stone leading-relaxed">Attaches real test, build, or task outcomes to the record, and links them to a check-in's <span class="font-mono text-xs">prediction_id</span> when grading a forecast.</p>
           </li>
           <li class="grid grid-cols-12 gap-x-6 gap-y-1 py-5 border-t border-b border-sepia/40">
             <div class="col-span-12 md:col-span-3 mb-2 md:mb-0"><p class="label text-oxblood">Check in</p><p class="font-mono text-xs text-stone mt-1">sync_state · check_working_state</p></div>

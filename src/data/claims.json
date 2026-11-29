@@ -31,10 +31,10 @@
       "human": "https://github.com/cirwel/unitares/blob/master/docs/integration/MCP_CLIENTS.md",
       "role": "Authority for the client-facing endpoint and the client-neutrality claim."
     },
-    "pr-3404": {
-      "url": "https://api.github.com/repos/cirwel/unitares/pulls/3404",
-      "human": "https://github.com/cirwel/unitares/pull/3404",
-      "role": "The public record of the example on the home page: the follow-up to #3392/#3393 fixing the 60-second closed-pool window, and its merge date."
+    "pr-1819": {
+      "url": "https://api.github.com/repos/cirwel/unitares/pulls/1819",
+      "human": "https://github.com/cirwel/unitares/pull/1819",
+      "role": "The public record of the example on the home page: the rejected first patch, the second review, and the merge date."
     },
     "homebrew-tap": {
       "url": "https://raw.githubusercontent.com/cirwel/homebrew-unitares/main/README.md",
@@ -117,14 +117,24 @@
     {
       "id": "home-example-record",
       "page": "home",
-      "site_says": "inside the backend's 60-second health-check window",
-      "source": "pr-3404",
+      "site_says": "The label names only the first stop the code found",
+      "source": "pr-1819",
       "must_contain": [
-        "Fixes #3393",
-        "skipped probing inside its 60-second",
-        "\"merged_at\": \"2026-11-27"
+        "rejected the nearest-edge-only predicate",
+        "resolved with `action=resume`",
+        "\"merged_at\": \"2026-08-22"
       ],
-      "why": "The home page's one real record, claim to outcome. It names a real cross-model follow-up (#3393 after #3392), the 60-second closed-pool fix, and its merge date; if the PR record stops carrying any of them, the example is no longer backed."
+      "why": "The home page's one real record, claim to outcome. It names a real rejection, a second review that agreed, and a same-day merge; if the PR record stops carrying any of them, the example is no longer backed."
+    },
+    {
+      "id": "build-edit-leases",
+      "page": "build",
+      "site_says": "advisory per-file edit leases, short-lived locks tied to an edit call",
+      "source": "readme",
+      "must_contain": [
+        "per-file edit leases for Claude Code and Codex"
+      ],
+      "why": "Edit leases belong to the Claude Code and Codex plugin rather than every MCP client; pinning the build-page sentence to the server README keeps the client scope aligned."
     },
     {
       "id": "build-catalog",

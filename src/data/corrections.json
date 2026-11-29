@@ -3,9 +3,9 @@
   "entries": [
     {
       "date": "2026-11-28",
-      "where": "Home, One record, claim to outcome; Build, Run the loop",
-      "note": "Replaced the home page's real development example (PR #1819, which depended on internal pause-label vocabulary) with PR #3404 / #3393 (a PostgreSQL connection-pool recovery fix caught by cross-model review of #3392), and led Build §III with the shared-record loop (search, store, supersede, record_result) ahead of the check-in loop.",
-      "ref": "https://github.com/cirwel/unitares/pull/3404"
+      "where": "Build, Run the server; Build, Run the loop; Build, Where it fits",
+      "note": "Led Build §III with the shared-record loop ahead of optional check-ins, added make demo-record (from master) and advisory per-file edit leases for Claude Code and Codex via the plugin, and updated the browser walkthrough figure from four steps to five.",
+      "ref": "https://github.com/cirwel/cirwel-site/pull/93"
     },
     {
       "date": "2026-11-28",
