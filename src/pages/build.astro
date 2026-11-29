@@ -34,9 +34,30 @@ const mcpStdio = `{
   }
 }`;
 
-const loop = `session = start_session(force_new=True)
+const recordLoop = `# Session A: search first, then record a finding bound to this process
+session = start_session(force_new=True)
 sid = session["client_session_id"]
 
+prior = search_shared_memory(query="upload retry flaky")
+finding = store_finding(
+    summary="upload retry test is flaky on CI",
+    discovery_type="bug_found",
+    tags=["uploads", "ci"],
+    client_session_id=sid,
+)
+
+# Later session B: replace the stale diagnosis and attach the test outcome
+next_session = start_session(force_new=True)
+next_sid = next_session["client_session_id"]
+store_finding(
+    summary="Root cause: clock skew between presign and retry window",
+    supersedes=finding["discovery_id"],
+    tags=["uploads", "ci"],
+    client_session_id=next_sid,
+)
+record_result(outcome_type="test_passed", client_session_id=next_sid)`;
+
+const loop = `# Optional check-in loop for long-running sessions
 result = sync_state(
     response_text=output,
     complexity=0.6,
@@ -150,6 +171,11 @@ state = check_working_state(client_session_id=sid)`;
           <p class="label text-stone mt-12 mb-4">Try the demos from a source checkout</p>
           <div class="runcmd">
             <span class="prompt">$</span>
+            <span class="cmd">make demo-record</span>
+            <span class="note">three agents write, supersede, and search one shared record</span>
+          </div>
+          <div class="runcmd mt-4">
+            <span class="prompt">$</span>
             <span class="cmd">make demo</span>
             <span class="note">onboards a process, sends six check-ins</span>
           </div>
@@ -159,7 +185,7 @@ state = check_working_state(client_session_id=sid)`;
             <span class="note">two agents contend for one surface and hand it off</span>
           </div>
           <p class="text-lg leading-relaxed text-stone mt-8">
-            The second one is the identity guarantee biting rather than being described: governance exchanges each agent's continuity credential for a single-use, request-bound attestation, refuses one agent's attestation when it claims the other's identifier, refuses a captured attestation on replay, and passes the contested surface through an identity-checked handoff before releasing it.
+            The coordination demo is the identity guarantee biting in practice: governance exchanges each agent's continuity credential for a single-use, request-bound attestation, refuses one agent's attestation when it claims the other's identifier, refuses a captured attestation on replay, and passes the contested surface through an identity-checked handoff before releasing it.
           </p>
         </div>
       </div>
@@ -211,28 +237,35 @@ state = check_working_state(client_session_id=sid)`;
         <p class="section-mark"><span class="sm-num">§&#8201;III</span><span class="sm-name">Run the loop</span></p>
       </div>
       <div class="col-span-12 lg:col-span-9">
-        <h2 class="display text-3xl md:text-5xl mb-6 leading-tight max-w-prose">Four calls, and a decision that stays yours.</h2>
+        <h2 class="display text-3xl md:text-5xl mb-6 leading-tight max-w-prose">Search, record, supersede, and check in.</h2>
 
-        <div class="max-w-prose mt-8"><pre class="codeplate">{loop}</pre></div>
+        <p class="text-lg leading-relaxed text-stone max-w-prose">
+          Start with the shared-record loop: bind the process, search prior findings before acting, record or supersede claims as evidence changes, and attach real outcomes.
+        </p>
 
-        <ol class="max-w-prose mt-12 mb-8">
+        <div class="max-w-prose mt-6"><pre class="codeplate">{recordLoop}</pre></div>
+
+        <ol class="max-w-prose mt-10 mb-10">
           <li class="grid grid-cols-12 gap-x-6 gap-y-1 py-5 border-t border-sepia/40">
             <div class="col-span-12 md:col-span-3 mb-2 md:mb-0"><p class="label text-oxblood">Identify</p><p class="font-mono text-xs text-stone mt-1">start_session</p></div>
             <p class="col-span-12 md:col-span-9 text-stone leading-relaxed">Binds every later write to this process instance. A fresh process mints fresh identity; continuity across a restart is declared, never inferred from a reused display name.</p>
           </li>
           <li class="grid grid-cols-12 gap-x-6 gap-y-1 py-5 border-t border-sepia/40">
-            <div class="col-span-12 md:col-span-3 mb-2 md:mb-0"><p class="label text-oxblood">Claim</p><p class="font-mono text-xs text-stone mt-1">sync_state</p></div>
-            <p class="col-span-12 md:col-span-9 text-stone leading-relaxed">Records what the process says it did, and how confident it is. Returns a policy action, proceed, guide, or pause, with a named reason and a next step.</p>
+            <div class="col-span-12 md:col-span-3 mb-2 md:mb-0"><p class="label text-oxblood">Record</p><p class="font-mono text-xs text-stone mt-1">search_shared_memory · store_finding</p></div>
+            <p class="col-span-12 md:col-span-9 text-stone leading-relaxed">Looks up prior claims and open review challenges before acting, then writes findings or supersedes stale entries so the next session sees the current chain.</p>
           </li>
           <li class="grid grid-cols-12 gap-x-6 gap-y-1 py-5 border-t border-sepia/40">
             <div class="col-span-12 md:col-span-3 mb-2 md:mb-0"><p class="label text-oxblood">Ground</p><p class="font-mono text-xs text-stone mt-1">record_result</p></div>
-            <p class="col-span-12 md:col-span-9 text-stone leading-relaxed">Attaches the real outcome to the claim that predicted it, through the check-in's own <span class="font-mono text-xs">prediction_id</span>. Without it, the state estimate rests on the agent's own report.</p>
+            <p class="col-span-12 md:col-span-9 text-stone leading-relaxed">Attaches real test, build, or task outcomes to the record—and to the check-in's own <span class="font-mono text-xs">prediction_id</span> when grading a forecast.</p>
           </li>
           <li class="grid grid-cols-12 gap-x-6 gap-y-1 py-5 border-t border-b border-sepia/40">
-            <div class="col-span-12 md:col-span-3 mb-2 md:mb-0"><p class="label text-oxblood">Read</p><p class="font-mono text-xs text-stone mt-1">check_working_state</p></div>
-            <p class="col-span-12 md:col-span-9 text-stone leading-relaxed">Reads the current policy action without writing anything.</p>
+            <div class="col-span-12 md:col-span-3 mb-2 md:mb-0"><p class="label text-oxblood">Check in</p><p class="font-mono text-xs text-stone mt-1">sync_state · check_working_state</p></div>
+            <p class="col-span-12 md:col-span-9 text-stone leading-relaxed">Records milestone state and returns a policy action (proceed, guide, or pause) with a named reason and next step; <span class="font-mono text-xs">check_working_state</span> reads the current state without writing.</p>
           </li>
         </ol>
+
+        <p class="label text-stone mb-4">Milestone check-ins and policy actions</p>
+        <div class="max-w-prose mb-10"><pre class="codeplate">{loop}</pre></div>
 
         <div class="max-w-prose space-y-5 text-lg leading-relaxed text-stone">
           <p>
@@ -318,7 +351,7 @@ state = check_working_state(client_session_id=sid)`;
         <ul class="space-y-7 text-lg max-w-prose mt-12">
           <li class="grid grid-cols-12 gap-4 items-baseline">
             <span class="col-span-12 md:col-span-2 label text-stone">Walkthrough</span>
-            <span class="col-span-12 md:col-span-10"><a href="https://cirwel.github.io/unitares/demo.html" class="font-medium">Four-step browser walkthrough</a> · <a href="https://github.com/cirwel/unitares/blob/master/docs/guides/AGENT_SESSION_WALKTHROUGH.md" class="font-medium">Two-process session capture</a></span>
+            <span class="col-span-12 md:col-span-10"><a href="https://cirwel.github.io/unitares/demo.html" class="font-medium">Five-step browser walkthrough</a> · <a href="https://github.com/cirwel/unitares/blob/master/docs/guides/AGENT_SESSION_WALKTHROUGH.md" class="font-medium">Two-process session capture</a></span>
           </li>
           <li class="grid grid-cols-12 gap-4 items-baseline">
             <span class="col-span-12 md:col-span-2 label text-stone">Manual</span>
