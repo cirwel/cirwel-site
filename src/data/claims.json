@@ -237,6 +237,12 @@
   ],
   "retired_phrasings": [
     {
+      "text": "When the server pauses an agent, it holds that agent's governed writes",
+      "retired": "2026-11-28",
+      "commit": "https://github.com/cirwel/unitares/pull/3131",
+      "why": "Stated the pause hold without its posture. Since UNITARES 4.0.0 the default policy-actuation posture is observe: a pause is recorded as a recommendation and nothing is held. The hold applies only when the operator enables enforce (docs/INTERFACE_CONTRACT.md)."
+    },
+    {
       "text": "replaces none of them",
       "retired": "2026-11-01",
       "commit": "https://github.com/cirwel/cirwel-site/blob/master/EDITORIAL.md#4-no-hedge-budget",

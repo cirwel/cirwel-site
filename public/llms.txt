@@ -26,7 +26,7 @@ The server keeps the record needed to answer, for any piece of agent work:
 - Writes are attributed. Bind once with `start_session(force_new=true)` and pass the returned `client_session_id` on every later call.
 - A UUID is a server record, not proof that the current process owns it. Do not resume someone else's identity from a bare UUID or a display name.
 - Lineage is declared, never inferred. Declare a parent only for a real spawn or a handoff from a process that has exited, not because another process shares the workspace.
-- `sync_state` returns a state estimate and a policy action: proceed, guide, or pause. Proceed and guide are advisory; a pause holds governed writes until `self_recovery` (not available at high risk), a dialectic review, the operator, or a safety net lifts it, or it expires.
+- `sync_state` returns a state estimate and a policy action: proceed, guide, or pause. Proceed and guide are advisory. By default a pause is recorded as a recommendation and the check-in proceeds: nothing is held. Only when the operator has enabled enforcement (`UNITARES_POLICY_ACTUATION=enforce`) does a pause hold governed writes until `self_recovery` (not available at high risk), a dialectic review, the operator, or a safety net lifts it, or it expires.
 - `record_result` grades a check-in against a real outcome. Without one, the estimate is self-report.
 - `check_working_state` reads state without writing.
 - The initial tool list is small. Call `list_tools(lite=true)`, then `describe_tool`, then `use_tool` for the rest. Advertising a tool does not establish that its dependencies are ready.
