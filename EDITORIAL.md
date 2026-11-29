@@ -20,7 +20,7 @@ The one-sentence definition of UNITARES is owned by the server README
 `src/data/claims.json` pins it against the README so a rewrite that changes it
 fails the daily check.
 
-Tagline (the README's own heading):
+Tagline (carried verbatim from the server README):
 
 > Accountability infrastructure for long-running AI agents.
 
@@ -40,11 +40,13 @@ Headline (display only; the site's, not the README's):
 Plain lead (the site's, not the README's; the home hero's two lines under the
 headline):
 
-> Your AI agents share one record of what they did, what they claimed, who
-> challenged it, and how it turned out.
+> Cooperating agents share one record so sessions across Claude Code, Codex,
+> Hermes, and custom MCP clients coordinate file edits, supersede stale
+> findings, and keep review objections attached across restarts.
 >
-> Git, handoff notes, and scratchpads carry the code and task in flight. The
-> record keeps the claims, supersessions, reviews, and outcomes across runs.
+> Advisory per-file edit leases for Claude Code and Codex, superseding shared
+> memory, and structured review—working beside Git, handoff notes, and
+> scratchpads.
 
 Where each goes: the headline is the home hero and the share card; the plain
 lead follows the headline on the home page; the tagline is the page title,
@@ -96,6 +98,8 @@ is the five questions from the server's `docs/PRODUCT_DEFINITION.md`:
 Each gets one deployed mechanism and, if needed, one boundary. Do not
 reintroduce the noun list ("identity, evidence, memory, runtime state, and
 coordination"); it appeared nine times with a different membership each time.
+Every product claim names what UNITARES itself actually records or coordinates,
+worded at advisory strength where coordination depends on cooperating hosts.
 
 ## 3. Vocabulary
 
@@ -170,8 +174,9 @@ hairlines and no cards. Tokens live in `tailwind.config.mjs` and
 `src/styles/global.css`; `cirwel.github.io` mirrors them and checks the mirror.
 
 Ornament must be load-bearing. Per page: one figure plate at most on the home
-page (a real record from the deployment, claim to outcome, when one is
-published in `src/data/example-record.json`; never an invented one), one section rule per seam, no fact rendered twice (the deployment start
+page (a real record from the deployment where UNITARES itself captured the
+recorded step, claim to outcome, when one is published in
+`src/data/example-record.json`; never an invented one or a GitHub-only review), one section rule per seam, no fact rendered twice (the deployment start
 date lives in the receipts; nowhere else). Labels are literal:
 the theme control says AUTO / LIGHT / DARK, the 404 says "Not found", the
 navigation names pages. The print metaphor lives in the drawing, not in the
