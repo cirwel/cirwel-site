@@ -14,7 +14,7 @@ const homebrew = `brew update
 brew tap cirwel/unitares
 brew trust cirwel/unitares
 brew install cirwel/unitares/unitares
-brew pin unitares unitares-lease-plane`;
+brew pin unitares unitares-lease-plane apache-age unitares-pgvector`;
 
 const mcpHttp = `{
   "mcpServers": {
@@ -118,7 +118,7 @@ state = check_working_state(client_session_id=sid)`;
           <pre class="codeplate">{homebrew}</pre>
           <div class="space-y-5 text-lg leading-relaxed text-stone mt-8">
             <p>
-              Next, follow the tap's <a href="https://github.com/cirwel/homebrew-unitares#first-time-setup">first-time setup</a>: create a dedicated database, configure UNITARES, bootstrap the new database, then verify and start the services. Package installation alone does not create the database or start the server.
+              Next, follow the tap's <a href="https://github.com/cirwel/homebrew-unitares#first-time-setup">first-time setup</a>, which needs UNITARES 4.1.0 or later and a machine with no UNITARES database. <code>unitares setup --provision-db</code> shows the plan and changes nothing; <code>unitares setup --provision-db --apply</code> creates a dedicated database, bootstraps it and writes the configuration. Then <code>unitares start</code> checks the schema, starts both writers and waits for deep health. Package installation alone does not create the database or start the server.
             </p>
             <p>
               Keep the packages pinned between updates. A bare <code>brew upgrade</code> is not a database upgrade procedure; run <code>unitares update --check</code> and <code>unitares update</code> for a <a href="https://github.com/cirwel/homebrew-unitares#upgrades-and-recovery">coordinated backed-up upgrade</a>. Native user services run in the Homebrew owner's logged-in session.
@@ -236,7 +236,7 @@ state = check_working_state(client_session_id=sid)`;
 
         <div class="max-w-prose space-y-5 text-lg leading-relaxed text-stone">
           <p>
-            Treat the action, the reason, and the next step as the stable contract; the enforcement record rides alongside them. When the server pauses an agent, it holds that agent's governed writes until recovery, review, the operator, or expiry lifts the pause. Anything the agent does outside the server is the host's to enforce.
+            Treat the action, the reason, and the next step as the stable contract; the enforcement record rides alongside them. By default a pause is recorded as a recommendation: the check-in proceeds and the server holds nothing. When the operator enables enforcement, a pause holds that agent's governed writes until recovery, review, the operator, or expiry lifts it. Anything the agent does outside the server is the host's to enforce.
           </p>
           <p>
             The complete tool catalog is callable on every transport. The initial listing is deliberately small: use <code>list_tools</code> to discover names, <code>describe_tool</code> to inspect parameters, and <code>use_tool</code> to call a tool omitted from the initial listing. The checkpoint loop, shared memory, structured review, advisory consultation, and recovery are reachable from the same catalog.
