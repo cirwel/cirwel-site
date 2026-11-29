@@ -45,13 +45,13 @@ finding = store_finding(
     tags=["uploads", "ci"],
     client_session_id=sid,
 )
-# Hand off finding["discovery_id"], or let Session B find it via search
+# Hand off finding["discovery_id"] to the next session
+prior_id = finding["discovery_id"]
 
-# Later session B: find the prior entry, supersede it, and record the observed outcome
+# Later session B: search prior context, supersede Session A's entry, and record the outcome
 next_session = start_session(force_new=True)
 next_sid = next_session["client_session_id"]
-matches = search_shared_memory(query="upload retry flaky")
-prior_id = matches["memory_suggestions"][0]["discovery_id"]
+search_shared_memory(query="upload retry flaky")
 superseded = use_tool(
     tool_name="knowledge",
     arguments={
@@ -62,8 +62,8 @@ superseded = use_tool(
         "client_session_id": next_sid,
     },
 )
-# Check that the supersession write succeeded before recording the outcome
-assert superseded.get("success"), superseded
+# Check that the response links the replaced finding before recording the outcome
+assert superseded.get("superseded") == prior_id, superseded
 
 exit_code = run_tests()
 record_result(
@@ -224,7 +224,7 @@ state = check_working_state(client_session_id=next_sid)`;
 
         <div class="max-w-prose space-y-5 text-lg leading-relaxed text-stone">
           <p class="dropcap">
-            For Claude Code and Codex, install <a href="https://github.com/cirwel/unitares-governance-plugin" class="font-mono text-base">unitares-governance-plugin</a> to wire MCP, session hooks, skills, and advisory per-file edit leases in one step.
+            For Claude Code and Codex, install <a href="https://github.com/cirwel/unitares-governance-plugin" class="font-mono text-base">unitares-governance-plugin</a> to wire MCP, session hooks, skills, and advisory per-file edit leases (in Codex, also trust the bundled hooks under <code>/hooks</code> before starting a new session).
           </p>
           <p>
             The same server answers Codex, Claude Code, Cursor, Goose, Hermes, hosted connectors, and custom hosts. Add it the way that client adds any HTTP MCP server:
