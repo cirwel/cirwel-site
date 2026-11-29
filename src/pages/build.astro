@@ -92,7 +92,7 @@ state = check_working_state(client_session_id=next_sid)`;
 ---
 <BaseLayout
   title="Build on UNITARES — CIRWEL Research"
-  description="Install UNITARES with the Homebrew preview for Apple Silicon Macs or Docker Compose, connect an MCP client, and build on the public SDK contract."
+  description="Install UNITARES with Docker Compose or the Homebrew preview for Apple Silicon Macs, connect Claude Code, Codex, or any MCP client, and build on the public SDK contract."
 >
   <PageHeader currentPath="/build" />
 
@@ -106,7 +106,7 @@ state = check_working_state(client_session_id=next_sid)`;
         </h1>
         <p class="text-lg md:text-xl leading-relaxed text-stone max-w-prose reveal reveal-3">
           Four steps: run the server, point a client at it, read and write the shared record, and decide what to do with what comes back.
-          <span class="font-medium text-ink">Run it on hardware you control, with the Homebrew preview for Apple Silicon Macs or Docker Compose.</span>
+          <span class="font-medium text-ink">Run it on hardware you control, with Docker Compose or the Homebrew preview for Apple Silicon Macs.</span>
         </p>
         <p class="text-base md:text-lg leading-relaxed text-ink max-w-prose reveal reveal-3 mt-6">
           The <a href="/">home page</a> says what UNITARES is and <a href="/ecosystem">How UNITARES fits together</a> shows how it is put together.
@@ -148,7 +148,21 @@ state = check_working_state(client_session_id=next_sid)`;
         <p class="text-xl leading-snug text-ink max-w-prose mb-8 font-medium">Self-hosted by design. Identity, telemetry, evidence, and policy history never leave it.</p>
 
         <div class="max-w-prose">
-          <h3 id="homebrew" class="display text-2xl md:text-3xl mb-4">Apple Silicon Mac · Homebrew preview</h3>
+          <h3 id="docker" class="display text-2xl md:text-3xl mb-4">Docker Compose</h3>
+          <div class="runcmd">
+            <span class="prompt">$</span>
+            <span class="cmd">{install}</span>
+          </div>
+          <div class="space-y-5 text-lg leading-relaxed text-stone mt-8">
+            <p class="dropcap">
+              That brings up PostgreSQL with AGE and pgvector, Redis, the lease plane that decides which agent holds a shared surface, and the server on loopback. MCP clients connect at <span class="font-mono text-base text-ink">localhost:8767/mcp/</span>, the self-hosted dashboard is at <span class="font-mono text-base text-ink">/dashboard</span>, and <span class="font-mono text-base text-ink">/health</span> answers for readiness checks.
+            </p>
+            <p>
+              That is the server README's own command: it clones the latest verified release tag rather than the default branch, which can run ahead of it.
+            </p>
+          </div>
+
+          <h3 id="homebrew" class="display text-2xl md:text-3xl mt-12 mb-4">Apple Silicon Mac · Homebrew preview</h3>
           <p class="text-lg leading-relaxed text-stone mb-6">
             Install <a href="https://brew.sh/">Homebrew</a> and Apple's Command Line Tools, then run these commands as your regular macOS user, without <code>sudo</code>. The preview builds from source and packages the server, PostgreSQL 17 with AGE and pgvector, Redis, and the coordination service.
           </p>
@@ -161,21 +175,7 @@ state = check_working_state(client_session_id=next_sid)`;
               Keep the packages pinned between updates. A bare <code>brew upgrade</code> is not a database upgrade procedure; run <code>unitares update --check</code> and <code>unitares update</code> for a <a href="https://github.com/cirwel/homebrew-unitares#upgrades-and-recovery">coordinated backed-up upgrade</a>. Native user services run in the Homebrew owner's logged-in session.
             </p>
             <p>
-              Choose one primary installation per Mac. If Docker already runs UNITARES, follow the <a href="https://github.com/cirwel/unitares/blob/master/docs/install/CHOOSING_INSTALLATION.md">migration guidance</a> before starting native services; installing the package does not move existing data or clients. Intel Macs and Linux can use the Docker path below.
-            </p>
-          </div>
-
-          <h3 id="docker" class="display text-2xl md:text-3xl mt-12 mb-4">Docker Compose</h3>
-          <div class="runcmd">
-            <span class="prompt">$</span>
-            <span class="cmd">{install}</span>
-          </div>
-          <div class="space-y-5 text-lg leading-relaxed text-stone mt-8">
-            <p class="dropcap">
-              That brings up PostgreSQL with AGE and pgvector, Redis, the lease plane that decides which agent holds a shared surface, and the server on loopback. MCP clients connect at <span class="font-mono text-base text-ink">localhost:8767/mcp/</span>, the self-hosted dashboard is at <span class="font-mono text-base text-ink">/dashboard</span>, and <span class="font-mono text-base text-ink">/health</span> answers for readiness checks.
-            </p>
-            <p>
-              That is the server README's own command: it clones the latest verified release tag rather than the default branch, which can run ahead of it.
+              Choose one primary installation per Mac. If Docker already runs UNITARES, follow the <a href="https://github.com/cirwel/unitares/blob/master/docs/install/CHOOSING_INSTALLATION.md">migration guidance</a> before starting native services; installing the package does not move existing data or clients. Intel Macs and Linux can use the Docker path above.
             </p>
           </div>
 
@@ -223,6 +223,9 @@ state = check_working_state(client_session_id=next_sid)`;
 
         <div class="max-w-prose space-y-5 text-lg leading-relaxed text-stone">
           <p class="dropcap">
+            For Claude Code and Codex, install <a href="https://github.com/cirwel/unitares-governance-plugin" class="font-mono text-base">unitares-governance-plugin</a> to wire MCP, session hooks, skills, and advisory per-file edit leases in one step.
+          </p>
+          <p>
             The same server answers Codex, Claude Code, Cursor, Goose, Hermes, hosted connectors, and custom hosts. Add it the way that client adds any HTTP MCP server:
           </p>
         </div>
@@ -242,7 +245,7 @@ state = check_working_state(client_session_id=next_sid)`;
             No agent-name header is configured anywhere. The agent identifies itself in its first call, which is the point: a name in a config file is a label, and a label is not an identity.
           </p>
           <p>
-            Non-MCP callers post to <span class="font-mono text-base text-ink">/v1/tools/call</span> instead. For Codex and Claude Code, session lifecycle and hooks are packaged separately as <a href="https://github.com/cirwel/unitares-governance-plugin" class="font-mono text-base">unitares-governance-plugin</a>.
+            Non-MCP callers post to <span class="font-mono text-base text-ink">/v1/tools/call</span> instead.
           </p>
         </div>
       </div>
@@ -283,7 +286,7 @@ state = check_working_state(client_session_id=next_sid)`;
           </li>
         </ol>
 
-        <p class="label text-stone mb-4">Milestone check-ins and policy actions</p>
+        <p class="label text-stone mb-4">When you also want milestone check-ins and forecasts</p>
         <div class="max-w-prose mb-10"><pre class="codeplate">{loop}</pre></div>
 
         <div class="max-w-prose space-y-5 text-lg leading-relaxed text-stone">

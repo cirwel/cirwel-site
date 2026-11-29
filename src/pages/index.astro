@@ -42,10 +42,10 @@ const example = Object.values(exampleModules)[0] as
         one record.
       </h1>
       <p class="text-xl md:text-2xl leading-relaxed text-ink max-w-prose reveal reveal-3">
-        Your AI agents share one record of what they did, what they claimed, who challenged it, and how it turned out.
+        Cooperating agents share one record so sessions across Claude Code, Codex, Hermes, and custom MCP clients coordinate file edits, supersede stale findings, and keep review objections attached across restarts.
       </p>
       <p class="text-lg md:text-xl leading-relaxed text-stone max-w-prose reveal reveal-3 mt-4">
-        Git, handoff notes, and scratchpads carry the code and task in flight. The record keeps the claims, supersessions, reviews, and outcomes across runs.
+        Advisory per-file edit leases for Claude Code and Codex, superseding shared memory, and structured review—working beside Git, handoff notes, and scratchpads.
       </p>
       <nav aria-label="Ways into UNITARES" class="mt-10 flex flex-wrap items-baseline gap-x-8 gap-y-4 reveal reveal-4">
         <a href="#install" class="cta">Install</a>
@@ -126,15 +126,15 @@ const example = Object.values(exampleModules)[0] as
     <!-- INSTALL -->
     <section id="install" class="py-12">
       <h2 class="display text-3xl md:text-4xl mb-6 leading-tight">Install</h2>
-      <h3 class="display text-2xl mb-4">Apple Silicon Mac · Homebrew preview</h3>
-      <div class="max-w-prose"><pre class="codeplate">{homebrew}</pre></div>
-      <p class="text-base text-stone mt-4 mb-8 max-w-prose">
-        Installs the native server and its dependencies. Then follow the <a href="https://github.com/cirwel/homebrew-unitares#first-time-setup">database setup and startup steps</a>. Models, including Ollama, are optional.
-      </p>
       <h3 class="display text-2xl mb-4">Docker Compose</h3>
       <div class="runcmd max-w-prose"><span class="prompt">$</span><span class="cmd">{install}</span></div>
-      <p class="text-base text-stone mt-4 max-w-prose">
+      <p class="text-base text-stone mt-4 mb-8 max-w-prose">
         Starts the server and its databases locally with Docker. Choose one installation per machine. <a href="/build#run">Setup and installation options</a> · <a href="/ecosystem">How it fits together</a> · <a href="/research">Research</a> · <a href="mailto:founder@cirwel.org">founder@cirwel.org</a>
+      </p>
+      <h3 class="display text-2xl mb-4">Apple Silicon Mac · Homebrew preview</h3>
+      <div class="max-w-prose"><pre class="codeplate">{homebrew}</pre></div>
+      <p class="text-base text-stone mt-4 max-w-prose">
+        Installs the native server and its dependencies. Then follow the <a href="https://github.com/cirwel/homebrew-unitares#first-time-setup">database setup and startup steps</a>. Models, including Ollama, are optional.
       </p>
     </section>
 

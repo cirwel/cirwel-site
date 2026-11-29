@@ -31,10 +31,15 @@
       "human": "https://github.com/cirwel/unitares/blob/master/docs/integration/MCP_CLIENTS.md",
       "role": "Authority for the client-facing endpoint and the client-neutrality claim."
     },
-    "pr-1819": {
-      "url": "https://api.github.com/repos/cirwel/unitares/pulls/1819",
-      "human": "https://github.com/cirwel/unitares/pull/1819",
-      "role": "The public record of the example on the home page: the rejected first patch, the second review, and the merge date."
+    "pr-2317": {
+      "url": "https://api.github.com/repos/cirwel/unitares/pulls/2317",
+      "human": "https://github.com/cirwel/unitares/pull/2317",
+      "role": "The public record of the example on the home page: the unresolved structured-review condition on #2128, the chunked-pass fix, the regression test, and the merge date."
+    },
+    "review-traces": {
+      "url": "https://raw.githubusercontent.com/cirwel/unitares/master/docs/evaluations/review-correction-traces-2026-09-21.md",
+      "human": "https://github.com/cirwel/unitares/blob/master/docs/evaluations/review-correction-traces-2026-09-21.md",
+      "role": "Public evaluation retrospective recording the ten-day span between the structured review on #2128 and its implementation in #2317."
     },
     "homebrew-tap": {
       "url": "https://raw.githubusercontent.com/cirwel/homebrew-unitares/main/README.md",
@@ -122,14 +127,34 @@
     {
       "id": "home-example-record",
       "page": "home",
-      "site_says": "The label names only the first stop the code found",
-      "source": "pr-1819",
+      "site_says": "Ten days after the review opened, a new session recovered condition 2 from the record",
+      "source": "pr-2317",
       "must_contain": [
-        "rejected the nearest-edge-only predicate",
-        "resolved with `action=resume`",
-        "\"merged_at\": \"2026-08-22"
+        "This addresses condition 2 of structured review",
+        "test_failed_region_is_not_cleared_by_a_later_good_region",
+        "\"merged_at\": \"2026-09-19"
       ],
-      "why": "The home page's one real record, claim to outcome. It names a real rejection, a second review that agreed, and a same-day merge; if the PR record stops carrying any of them, the example is no longer backed."
+      "why": "The home page's one real record, claim to outcome. It names an unresolved structured-review condition carried into a later session, its regression test, and its merge date; if the PR record stops carrying any of them, the example is no longer backed."
+    },
+    {
+      "id": "home-example-record-trace",
+      "page": "home",
+      "site_says": "Ten days after the review opened",
+      "source": "review-traces",
+      "must_contain": [
+        "Ten days after the review opened, #2317 cited the session and implemented that condition."
+      ],
+      "why": "Pins the ten-day cross-session recovery timeline on the home example directly to the repository's published review-correction retrospective."
+    },
+    {
+      "id": "home-edit-leases",
+      "page": "home",
+      "site_says": "Advisory per-file edit leases for Claude Code and Codex",
+      "source": "readme",
+      "must_contain": [
+        "advisory per-file edit leases for Claude Code and Codex"
+      ],
+      "why": "Edit leases are advisory and scoped to the Claude Code and Codex companion plugin; pinning the home hero phrase to the server README keeps its advisory strength and client scope aligned."
     },
     {
       "id": "build-edit-leases",

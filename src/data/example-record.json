@@ -1,9 +1,9 @@
 {
-  "caption": "One case from the record UNITARES keeps of its own development.",
-  "source_url": "https://github.com/cirwel/unitares/pull/1819",
+  "caption": "One case from the record UNITARES keeps of its own development: a structured-review condition carried into a later session ten days after the review opened.",
+  "source_url": "https://github.com/cirwel/unitares/pull/2317",
   "entries": [
-    { "kind": "Claim", "who": "a coding agent's fix", "text": "A new agent's automatic pause can be lifted whenever the pause is labelled a risk stop." },
-    { "kind": "Challenge", "who": "structured review", "text": "Rejected. The label names only the first stop the code found, so it cannot show that no other stop fired at the same moment." },
-    { "kind": "Outcome", "who": "22 August 2026", "text": "The fix was rebuilt to lift a pause only when the full record proves risk was the only stop. A second review agreed, and it merged the same day." }
+    { "kind": "Claim", "who": "a chunked file scanner (#2128)", "text": "Each scanned region of a large file cleared the model-failure counter on success, so a passing second region erased an earlier region's failure." },
+    { "kind": "Challenge", "who": "structured review", "text": "Condition raised: success in a later region must not clear an earlier region's failure. The review session ended with that condition still unresolved." },
+    { "kind": "Outcome", "who": "19 September 2026", "text": "Ten days after the review opened, a new session recovered condition 2 from the record, rebuilt the chunked pass to clear the counter only when no region fails, added a regression test, and merged." }
   ]
 }
