@@ -147,9 +147,10 @@
       "site_says": "Five-step browser walkthrough",
       "source": "demo-doc",
       "must_contain": [
-        "## 5. A successor reconstructs the chain"
+        "## 1. A process makes a claim",
+        "## 5. A successor reconstructs the chain A new process starts with none of this in its context window. Querying the record, it recovers each piece of the incident from its typed record: {{questions_table}} ## Working with Git, GitHub, and handoff notes"
       ],
-      "why": "The build page names the browser walkthrough's step count; pinning it to step 5 in the source document that generates demo.html catches step-count drift."
+      "why": "The build page names the browser walkthrough's step count; anchoring step 5 directly against the following section heading catches both removals and an appended step 6."
     },
     {
       "id": "build-catalog",
