@@ -1,4 +1,6 @@
 ---
+import logoEngravedSvg from '../../public/logo-engraved.svg?raw';
+
 interface Props {
   /**
    * Render the publisher's mark (engraved hex device + flanking hairlines)
@@ -39,8 +41,12 @@ const buildTime = new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UT
   {publishersMark && (
     <div class="col-span-12 mt-12 flex items-center justify-center gap-5">
       <hr class="hairline flex-1 max-w-[140px]" />
-      <img src="/logo-engraved.svg" alt="CIRWEL Research publisher's device"
-           width="80" height="80" class="block" />
+      <!-- Inlined rather than loaded via <img> so global.css token rules
+           re-ink the ground, strokes, and cross-hatching in dark mode. -->
+      <span class="publishers-mark block w-20 h-20 shrink-0" role="img"
+            aria-label="CIRWEL Research publisher's device">
+        <Fragment set:html={logoEngravedSvg} />
+      </span>
       <hr class="hairline flex-1 max-w-[140px]" />
     </div>
   )}
@@ -54,3 +60,9 @@ const buildTime = new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UT
     &middot; rendered from <span class="text-ink">{buildSha}</span> at <span class="text-ink">{buildTime}</span>
   </div>
 </footer>
+
+<style is:global>
+  /* logo-engraved.svg carries a 200x200 viewBox with width/height=600;
+     fit it to the 80x80 container just as .mark-device fits the header mark. */
+  .publishers-mark > svg { display: block; width: 100%; height: 100%; }
+</style>
