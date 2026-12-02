@@ -3,6 +3,12 @@
   "entries": [
     {
       "date": "2026-11-28",
+      "where": "Home, One record; Build, Run the server; Build, Where it fits",
+      "note": "Replaced the home page's PR #1819 pause-label example with PR #2317 (an unresolved structured-review condition on #2128 cited and implemented ten days after the review opened), added make demo-record (from master) and advisory per-file edit leases for Claude Code and Codex via the plugin, and updated the browser walkthrough figure from four steps to five.",
+      "ref": "https://github.com/cirwel/cirwel-site/pull/93"
+    },
+    {
+      "date": "2026-11-28",
       "where": "Build, Run the loop; Ecosystem, Policy & review; llms.txt",
       "note": "Described a pause without naming the posture: Build and llms.txt said it holds an agent's governed writes, and Ecosystem said the server pauses agents. Since UNITARES 4.0.0 the default policy-actuation posture is observe: a pause is recorded as a recommendation, the check-in proceeds and the server holds nothing. The hold applies only when the operator enables enforce.",
       "ref": "https://github.com/cirwel/unitares/pull/3131"
