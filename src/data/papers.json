@@ -138,21 +138,21 @@
   {
     "slug": "signed-is-not-true",
     "section": "studies",
-    "doi": "10.5281/zenodo.24297964",
+    "doi": "10.5281/zenodo.24743616",
     "title": "Signed Is Not True: Measuring What Provenance Checks Catch in an LLM Agent Handoff",
     "researchTitle": "Signed Is Not True: Measuring What Provenance Checks Catch in an LLM Agent Handoff",
     "author": "Kenny Wang",
     "citationAuthor": "Wang, Kenny",
     "orcid": "0009-0006-7544-2374",
     "institution": "CIRWEL Research",
-    "publicationDate": "2026-11-15",
-    "citationDate": "2026/11/15",
-    "displayDate": "November 15, 2026",
-    "version": "v1.0",
-    "displayVersion": "v1.0",
+    "publicationDate": "2026-12-02",
+    "citationDate": "2026/12/02",
+    "displayDate": "December 2, 2026",
+    "version": "v1.1",
+    "displayVersion": "v1.1",
     "pdfFile": "signed-is-not-true.pdf",
     "zenodoKey": "signed-is-not-true.pdf",
-    "pdfChecksum": "md5:578416ed9132a0a48e27de8eed489b8a",
+    "pdfChecksum": "md5:4749cee86a632dd9ba94b4727cdae376",
     "repo": "https://github.com/cirwel/signed-is-not-true",
     "license": "https://creativecommons.org/licenses/by/4.0/",
     "keywords": [
@@ -164,8 +164,8 @@
     ],
     "summary": "Measures what cryptographic origin checks and evidence comparisons catch — and how verification badges and instructions change receiver decisions — across a two-principal agent handoff with database ground truth. Run November 2026.",
     "abstract": [
-      "Handoffs between AI agents across organizational boundaries are increasingly secured by proving origin through cryptographic signatures, verifiable agent identifiers, and signed mandates. A signature answers who sent a message, whereas the receiving principal's operational question is whether the reported work actually occurred.",
-      "This study evaluates rule-based verification gates and LLM receivers in a two-principal refund and payout pipeline backed by database ground truth, comparing origin-only checks, state-digest evidence checks, verification badges, and receiver instructions across planted false reports and organic tool-failure handoffs."
+      "Agent-to-agent handoffs are increasingly secured with signatures: signed IDs, agent cards and mandates. I ask two questions. What does such a check catch? And what does a provenance signal do to an LLM that reads it? In a refund-and-payout pipeline with database ground truth, I recorded 1,315 worker runs, then showed 200 of the recorded handoffs to seven LLM receivers, many times each, under different signals and instructions (12,740 decisions).",
+      "Three findings. First, verifying a voucher (its signature, validity window, audience and scope) does its own job and no other. In a deterministic test it rejected every forged, altered, expired, misaddressed and out-of-scope voucher, but passed replayed ones, since it kept no record of what it had seen. It passed all 160 planted false reports from an authorised sender; comparing the signed report with the database caught all 160. Second, signals change what a model checks. A \"✔ Verified\" badge cut catches in two of seven receivers (one within the pre-registered test), and one sentence saying what the signature covers restored them (exploratory). Third, instructions cut both ways. Four receivers caught at most 3% when left to decide; a sentence naming the comparison lifted them to 75% or more. On reports in which the worker admitted a failure, the same sentence made two capable receivers stop 3% and 75%, against at least 97% left to decide (exploratory). Given the request and told to compare against it, every receiver stopped 96% or more of the reports that no check caught (exploratory)."
     ],
     "conceptDoi": "10.5281/zenodo.24297963"
   },
