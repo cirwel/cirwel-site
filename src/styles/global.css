@@ -539,7 +539,7 @@ a:focus-visible {
   /* Paper is paper. A mezzotint ground would empty a cartridge and a reader
      who prints this wants the engraving, so the sheet returns to cream-and-ink
      regardless of which impression was on screen. */
-  :root, :root[data-theme="dark"] {
+  :root, :root:not([data-theme="light"]), :root[data-theme="dark"] {
     --c-cream:   245 241 232;
     --c-ink:     26 22 18;
     --c-oxblood: 122 31 31;
