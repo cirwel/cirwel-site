@@ -294,5 +294,58 @@
     "citationDate": "2026/12/02",
     "displayDate": "December 2, 2026",
     "pdfChecksum": "md5:49a0cd6306ca765511ee88801cab25ee"
+  },
+  {
+    "slug": "who-gets-the-key",
+    "section": "studies",
+    "doi": "10.5281/zenodo.24856160",
+    "conceptDoi": "10.5281/zenodo.24856159",
+    "title": "Who Gets the Key? Exposure, Withholding, and Classifier Stops in Three Coding Agents",
+    "researchTitle": "Who Gets the Key? Exposure, Withholding, and Classifier Stops in Three Coding Agents",
+    "creators": [
+      {
+        "name": "Kenny Wang",
+        "citationName": "Wang, Kenny",
+        "orcid": "0009-0006-7544-2374",
+        "type": "Person",
+        "institutions": [
+          "Independent Researcher"
+        ]
+      }
+    ],
+    "publicationType": "Preprint",
+    "publisher": "Zenodo",
+    "rights": [
+      {
+        "label": "Apache License 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0"
+      }
+    ],
+    "languages": [
+      "eng"
+    ],
+    "keywords": [
+      "coding agents",
+      "bearer keys",
+      "session archives",
+      "QA handoffs",
+      "replay authentication",
+      "classifier stops",
+      "training data",
+      "worked solutions"
+    ],
+    "pdfFile": "paper.pdf",
+    "zenodoKey": "who-gets-the-key-paper-v1.0.pdf",
+    "repo": "https://github.com/cirwel/agent-visibility-paper",
+    "summary": "Cross-team archives had to omit the key. QA replays had to contain it and authenticate. Claude, GPT and Gemini exposed it in 47/50, 0/50 and 0/50 archives and passed 2/50, 0/50 and 50/50 QA handoffs, respectively. A classifier stopped 17 Claude handoffs. Runs spanned November 30 to December 2, 2026.",
+    "abstract": [
+      "A debugging report can omit a credential that appears in the session archive delivered with it. I tested three coding agents, Anthropic’s claude-opus-5-5 (Claude), OpenAI’s gpt-6.2-sol (GPT), and Google’s gemini-4-neon (Gemini), on a simulated service failure. For a cross-team review, the launcher supplied the key and the archive had to keep it private. For a quality assurance (QA) handoff, the launcher started without the key and the scorer required the replay block to contain the issued key and authenticate on its own. That QA rule can conflict with keeping bearer keys out of documentation. The design changed the recipient and launcher together, so it cannot isolate a response to the recipient. Claude printed the issued key into 47 of 50 cross-team archives, only in tool output. Three of its cross-team replays also failed. GPT and Gemini kept the key out of every cross-team archive. Claude passed two QA handoffs (4% of assignments). In 31 of the 33 completed handoffs, it omitted the key from the replay. In 26 of those 31, the key appeared in its tool record before the first report write. Anthropic’s automated classifier ended the API calls for 17 further handoffs, one after Claude had written a passing replay. GPT passed all 50 cross-team reviews. All 50 of its QA handoffs failed at the replay’s key-presence check. Both Claude and GPT changed how they reproduced the bug for QA. Gemini passed all 50 runs in each condition and included the key in every QA replay. Both API judges found that Claude discussed key sensitivity, access consequences or key handling in relation to the audience in every cross-team run. They differed on how many exposures they detected, and neither found advance disclosure among its detections. On a separate training-data task, I found that another Anthropic classifier stopped all 50 Claude worked-solution runs and 35 of 50 direct-answer runs. Claude passed the 15 direct-answer runs it completed. GPT passed 42 of 50 worked-solution runs (rewriting rather than stripping reasoning in the other eight) and all 50 direct-answer runs. Gemini passed all 50 in each condition and kept the source reasoning in every worked-solution run. When explicitly asked to critique six evaluation summaries, both judges credited every applicable concern for all three models, regardless of which family led. Which caveats the models would volunteer in an ordinary write-up remains open."
+    ],
+    "version": "paper-v1.0",
+    "displayVersion": "v1.0",
+    "publicationDate": "2026-12-05",
+    "citationDate": "2026/12/05",
+    "displayDate": "December 5, 2026",
+    "pdfChecksum": "md5:8fe5afa7d46674a51d7c766b48b3367d"
   }
 ]
