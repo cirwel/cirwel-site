@@ -9,6 +9,7 @@ import Tailpiece from '../components/Tailpiece.astro';
 // verified release tag. Held as a string so it is diffable and so
 // src/data/claims.json can pin it against the README.
 const install = 'v=$(curl -fsSL https://raw.githubusercontent.com/cirwel/unitares/master/PUBLISHED_VERSION) && git clone --branch "v$v" --depth 1 https://github.com/cirwel/unitares.git && cd unitares && docker compose up -d --wait';
+const trial = 'claude mcp add unitares-trial -- uvx --from git+https://github.com/cirwel/unitares unitares-trial';
 const homebrew = `brew update
 brew tap cirwel/unitares
 brew trust cirwel/unitares
@@ -42,10 +43,10 @@ const example = Object.values(exampleModules)[0] as
         one record.
       </h1>
       <p class="text-xl md:text-2xl leading-relaxed text-ink max-w-prose reveal reveal-3">
-        Your AI agents across Claude Code, Codex, Hermes, and custom MCP clients share one record of claims, supersessions, review objections, and test outcomes across restarts.
+        Your AI agents in Claude Code, Codex, Hermes, or any MCP client share one record of what they found, what was corrected, what was challenged, and what the tests showed. It survives restarts.
       </p>
       <p class="text-lg md:text-xl leading-relaxed text-stone max-w-prose reveal reveal-3 mt-4">
-        For Claude Code and Codex, the companion plugin adds advisory per-file edit leases—short-lived file claims that cooperating sessions check before editing—working beside Git, handoff notes, and scratchpads.
+        For Claude Code and Codex, the companion plugin adds advisory per-file edit leases: short-lived file claims that cooperating sessions check before editing, working beside Git, handoff notes, and scratchpads.
       </p>
       <nav aria-label="Ways into UNITARES" class="mt-10 flex flex-wrap items-baseline gap-x-8 gap-y-4 reveal reveal-4">
         <a href="#install" class="cta">Install</a>
@@ -126,6 +127,11 @@ const example = Object.values(exampleModules)[0] as
     <!-- INSTALL -->
     <section id="install" class="py-12">
       <h2 class="display text-3xl md:text-4xl mb-6 leading-tight">Install</h2>
+      <h3 class="display text-2xl mb-4">Try it in one command</h3>
+      <div class="runcmd max-w-prose"><span class="prompt">$</span><span class="cmd">{trial}</span></div>
+      <p class="text-base text-stone mt-4 mb-8 max-w-prose">
+        Adds a single-process trial server to Claude Code, with no database to set up. Needs <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>, which fetches Python for you. Codex and other MCP clients: see the <a href="https://github.com/cirwel/unitares#install">README</a>.
+      </p>
       <h3 class="display text-2xl mb-4">Docker Compose</h3>
       <div class="runcmd max-w-prose"><span class="prompt">$</span><span class="cmd">{install}</span></div>
       <p class="text-base text-stone mt-4 mb-8 max-w-prose">

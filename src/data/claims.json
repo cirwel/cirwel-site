@@ -320,6 +320,16 @@
         "The package includes the core runtime and database-backed text search."
       ],
       "why": "Model connections and semantic embeddings are optional additions to the native core."
+    },
+    {
+      "id": "home-trial",
+      "page": "home",
+      "site_says": "claude mcp add unitares-trial -- uvx --from git+https://github.com/cirwel/unitares unitares-trial",
+      "source": "readme",
+      "must_contain": [
+        "claude mcp add unitares-trial -- uvx --from git+https://github.com/cirwel/unitares unitares-trial"
+      ],
+      "why": "The one-command trial is the README's, verbatim; a site copy that drifts from it would hand newcomers a command the server no longer documents."
     }
   ],
   "retired_phrasings": [
