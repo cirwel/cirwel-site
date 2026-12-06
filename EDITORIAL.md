@@ -40,13 +40,13 @@ Headline (display only; the site's, not the README's):
 Plain lead (the site's, not the README's; the home hero's two lines under the
 headline):
 
-> Your AI agents across Claude Code, Codex, Hermes, and custom MCP clients
-> share one record of claims, supersessions, review objections, and test
-> outcomes across restarts.
+> Your AI agents in Claude Code, Codex, Hermes, or any MCP client share one
+> record of what they found, what was corrected, what was challenged, and
+> what the tests showed. It survives restarts.
 >
 > For Claude Code and Codex, the companion plugin adds advisory per-file edit
-> leases—short-lived file claims that cooperating sessions check before
-> editing—working beside Git, handoff notes, and scratchpads.
+> leases: short-lived file claims that cooperating sessions check before
+> editing, working beside Git, handoff notes, and scratchpads.
 
 Where each goes: the headline is the home hero and the share card; the plain
 lead follows the headline on the home page; the tagline is the page title,
@@ -76,7 +76,7 @@ is a research question, answered in the papers the research page lists. Do
 not let the two senses blur.
 
 "Single-operator" reads as "one user" unless it is defined. The README defines
-it in one sentence under "Who it is for". The site carries that sentence
+it in one sentence under "Good to know". The site carries that sentence
 verbatim in two places: the home page's "In precise terms" block, after the
 definition, and `llms.txt`, under 'What "federation" means here':
 
