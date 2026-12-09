@@ -1,9 +1,9 @@
 {
   "events_total": "7M+",
-  "events_7d": "50753",
-  "active_agents_7d": "218",
-  "kg_discoveries": "2992",
-  "refreshed_at": "2026-12-08",
+  "events_7d": "51047",
+  "active_agents_7d": "239",
+  "kg_discoveries": "2995",
+  "refreshed_at": "2026-12-09",
   "source": "https://github.com/cirwel/unitares — single-operator self-traffic, not external adoption",
   "_note": "Auto-refreshed by ~/scripts/refresh-cirwel-stats.sh (launchd com.cirwel.site-refresh-stats)."
 }
