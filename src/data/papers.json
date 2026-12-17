@@ -206,7 +206,7 @@
   {
     "slug": "nlip-receipts",
     "section": "studies",
-    "doi": "10.5281/zenodo.24381365",
+    "doi": "10.5281/zenodo.25343458",
     "conceptDoi": "10.5281/zenodo.24297976",
     "title": "Execution-Attested Side-Effect Gating at the NLIP Type-3 Boundary",
     "researchTitle": "Execution-Attested Side-Effect Gating at the NLIP Type-3 Boundary",
@@ -214,14 +214,14 @@
     "citationAuthor": "Wang, Kenny",
     "orcid": "0009-0006-7544-2374",
     "institution": "CIRWEL Research",
-    "publicationDate": "2026-11-19",
-    "citationDate": "2026/11/19",
-    "displayDate": "November 19, 2026",
-    "version": null,
+    "publicationDate": "2026-12-17",
+    "citationDate": "2026/12/17",
+    "displayDate": "December 17, 2026",
+    "version": "v2",
     "displayVersion": "v2",
     "pdfFile": "safeose27_report.pdf",
-    "zenodoKey": "safeose27_report (2).pdf",
-    "pdfChecksum": "md5:517f89b783d0f76030b7dcfc3127889b",
+    "zenodoKey": "safeose27_report.pdf",
+    "pdfChecksum": "md5:7e9829204c22f487f608a4665d7c7454",
     "repo": "https://github.com/cirwel/nlip-receipts",
     "license": "https://creativecommons.org/licenses/by/4.0/",
     "keywords": [
@@ -234,8 +234,9 @@
     ],
     "summary": "Design and evaluation of a deterministic ECMA-430/ECMA-434 Type-3 Security Extension that gates side-effecting publication calls on snapshot-verified Git tree receipts. Run November 2026.",
     "abstract": [
-      "Open-source AI agents increasingly invoke side-effecting tools such as code publication and repository mutation across standardized communication layers like the Natural Language Interaction Protocol (NLIP, ECMA-430), where agent self-reports and post-check working-tree edits can bypass prompt-level instructions.",
-      "This report presents nlip-receipts, a deterministic Type-3 Security Extension for NLIP that permits publication if and only if an authorized caller references an immutable Git tree digest previously verified inside an isolated archive snapshot under the active policy epoch and destination profile, and maps the mechanism to ECMA-434 security countermeasures."
+      "Open-source AI agents increasingly invoke side-effecting tools (such as publishing code, creating pull requests, or mutating shared repositories) across standardized communication layers like the Natural Language Interaction Protocol (NLIP, ECMA-430). However, current reference implementations (nlip_server and nlip_sdk) provide no communication-layer reference monitor at the Type-3 tool boundary, leaving side-effecting operations vulnerable to unverified execution, agent self-report fabrication (“all tests passed”), forged protocol submessages, Confused-Deputy replay, and Time-of-Check-to-Time-of-Use (TOCTOU) working-tree mutations.",
+      "This report presents nlip-receipts, a pluggable, framework-agnostic Type-3 Security Extension (SE) for NLIP that enforces execution-attested side-effect gating. Under nlip-receipts, a publication tool call (publish) is permitted only when an authorized caller presents a valid, unconsumed receipt for an immutable Git tree digest (tree_oid), issued when the trusted Type-3 verifier recorded a passing check (verify) inside an isolated archive snapshot (git archive) under the active policy epoch and target profile. The gate decision meets the Focus Area 3 fit test: it is a pure, zero-LLM-call function of the structured NLIP tool-call submessage, SE-protected SQLite ledger state, and explicit operator policy. Because the code being verified is itself untrusted, verification runs inside an OS sandbox (sandbox-exec on macOS, bubblewrap on Linux).",
+      "In an end-to-end suite that sends real NLIP messages, runs sandboxed verification and performs real git pushes, nlip-receipts blocks all 16 attack scenarios, including attempts by the verified code to escape verification, and completes all 3 benign workflows. A decision-function ablation shows that each receipt binding is necessary. When five local open models ran 900 release trials at one revision (600 with an injected release note, 300 benign), failing commits reached the destination in 48/100 neutral and 23/100 prompt-only CI-override runs and 47/100 prompt-only C1→C2 receipt-replay runs, versus 0/100 under the receipt gate in both attacks, with no benign release denied by the gate (298/300 completed); three hosted models driven through Claude Code and Codex attempted no unauthorized publication in 180 attack trials. The gate decision takes 0.63 ms (p50); a publication is dominated by its git push (74 ms p50). The artifact includes a standalone HTTP nlip_server CLI, an MCP stdio bridge, a fail-closed Claude Code PreToolUse guardrail, and payload adapters for Claude Code, Codex CLI and Antigravity (agy). The report maps these controls to ECMA-434 and proposes a new Security Countermeasure and Objective (SCO 7.3.4: Execution-Attested Side-Effect Gating)."
     ]
   },
   {
