@@ -11,8 +11,19 @@ import papers from '../data/papers';
 // they live in the papers and in the server's evidence ledger, which is
 // versioned with the code. See EDITORIAL.md §4 before adding one here.
 const ledger = 'https://github.com/cirwel/unitares/blob/master/docs/EVIDENCE_AND_LIMITS.md';
-const mainPapers = papers.filter((p) => p.section === 'papers');
-const studyPapers = papers.filter((p) => p.section === 'studies');
+// Reading order is editorial: the named slugs lead, in this order; anything
+// else in the section follows, newest first, so a newly synced paper still
+// appears without an edit here. Position is the only emphasis on this page.
+const inOrder = (section: string, lead: string[]) => {
+  const all = papers.filter((p) => p.section === section);
+  const first = lead.map((s) => all.find((p) => p.slug === s)).filter((p) => p !== undefined);
+  const rest = all
+    .filter((p) => !lead.includes(p.slug))
+    .sort((a, b) => b.publicationDate.localeCompare(a.publicationDate));
+  return [...first, ...rest];
+};
+const studyPapers = inOrder('studies', ['what-the-reviewer-is-told-to-check', 'signed-is-not-true']);
+const mainPapers = inOrder('papers', ['unitares', 'flat-coherence-score', 'accountability-without-a-trusted-center', 'trajectory-identity']);
 ---
 <BaseLayout
   title="Research — CIRWEL Research"
@@ -53,24 +64,8 @@ const studyPapers = papers.filter((p) => p.section === 'studies');
 
     <SectionRule class="mt-2 mb-20" />
 
-    <section id="papers" class="py-16 lg:py-24 grid grid-cols-12 gap-6">
-      <div class="col-span-12 lg:col-span-3 mb-6 lg:mb-0"><p class="section-mark"><span class="sm-num">§&#8201;I</span><span class="sm-name">The papers</span></p></div>
-      <div class="col-span-12 lg:col-span-9">
-        <dl class="max-w-prose space-y-8">
-          {mainPapers.map((p) => (
-            <div>
-              <dt class="display text-xl mb-2 leading-snug"><a href={`/papers/${p.slug}/`} class="title-link">{p.researchTitle}</a></dt>
-              {p.summary && <dd class="text-stone leading-relaxed">{p.summary}</dd>}
-            </div>
-          ))}
-        </dl>
-      </div>
-    </section>
-
-    <SectionRule class="my-8" />
-
     <section id="studies" class="py-16 lg:py-24 grid grid-cols-12 gap-6">
-      <div class="col-span-12 lg:col-span-3 mb-6 lg:mb-0"><p class="section-mark"><span class="sm-num">§&#8201;II</span><span class="sm-name">Studies</span></p></div>
+      <div class="col-span-12 lg:col-span-3 mb-6 lg:mb-0"><p class="section-mark"><span class="sm-num">§&#8201;I</span><span class="sm-name">Studies</span></p></div>
       <div class="col-span-12 lg:col-span-9">
         <dl class="max-w-prose space-y-8">
           {studyPapers.map((p) => (
@@ -83,6 +78,22 @@ const studyPapers = papers.filter((p) => p.section === 'studies');
             <dt class="display text-xl mb-2 leading-snug"><a href="https://github.com/cirwel/self-report-probes" class="title-link">Mid-task self-report probes on SHADE-Arena</a></dt>
             <dd class="text-stone leading-relaxed">Tests whether pausing an agent partway through a task and scoring its answer to a fixed question reveals or stops a hidden sabotage goal, on the private split of an agent-sabotage benchmark.</dd>
           </div>
+        </dl>
+      </div>
+    </section>
+
+    <SectionRule class="my-8" />
+
+    <section id="papers" class="py-16 lg:py-24 grid grid-cols-12 gap-6">
+      <div class="col-span-12 lg:col-span-3 mb-6 lg:mb-0"><p class="section-mark"><span class="sm-num">§&#8201;II</span><span class="sm-name">The system</span></p></div>
+      <div class="col-span-12 lg:col-span-9">
+        <dl class="max-w-prose space-y-8">
+          {mainPapers.map((p) => (
+            <div>
+              <dt class="display text-xl mb-2 leading-snug"><a href={`/papers/${p.slug}/`} class="title-link">{p.researchTitle}</a></dt>
+              {p.summary && <dd class="text-stone leading-relaxed">{p.summary}</dd>}
+            </div>
+          ))}
         </dl>
       </div>
     </section>
