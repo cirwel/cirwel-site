@@ -664,6 +664,10 @@ a:focus-visible {
   text-decoration: none;
 }
 .reg-link:hover { text-decoration: underline; }
+/* Titles in a list of works: the list itself says they are links, so the
+   underline waits for hover or focus instead of striking every title. */
+.title-link { text-decoration-color: transparent; }
+.title-link:hover, .title-link:focus-visible { text-decoration-color: rgb(var(--c-oxblood)); }
 @media (min-width: 1024px) {
   .register { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .reg-col { padding: 1.75rem 1.4rem 1.5rem; border-top: 0; border-left: 1px solid rgb(var(--c-sepia) / 0.6); }
