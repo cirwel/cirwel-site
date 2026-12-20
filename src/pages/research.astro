@@ -59,16 +59,8 @@ const studyPapers = papers.filter((p) => p.section === 'studies');
         <dl class="max-w-prose space-y-8">
           {mainPapers.map((p) => (
             <div>
-              <dt class="display text-xl mb-2 leading-snug"><a href={`/papers/${p.slug}/`}>{p.researchTitle}</a></dt>
-              <dd class="text-stone leading-relaxed">
-                {p.summary && <p>{p.summary}</p>}
-                <p class="font-mono text-xs mt-2">
-                  <a href={`/papers/${p.slug}/${p.pdfFile}`}>PDF</a>
-                  &nbsp;&middot;&nbsp;
-                  <a href={`https://doi.org/${p.doi}`}>DOI {p.doi}</a>
-                  {p.repo && <Fragment>&nbsp;&middot;&nbsp;<a href={p.repo}>Source</a></Fragment>}
-                </p>
-              </dd>
+              <dt class="display text-xl mb-2 leading-snug"><a href={`/papers/${p.slug}/`} class="title-link">{p.researchTitle}</a></dt>
+              {p.summary && <dd class="text-stone leading-relaxed">{p.summary}</dd>}
             </div>
           ))}
         </dl>
@@ -83,25 +75,13 @@ const studyPapers = papers.filter((p) => p.section === 'studies');
         <dl class="max-w-prose space-y-8">
           {studyPapers.map((p) => (
             <div>
-              <dt class="display text-xl mb-2 leading-snug"><a href={`/papers/${p.slug}/`}>{p.researchTitle}</a></dt>
-              <dd class="text-stone leading-relaxed">
-                {p.summary && <p>{p.summary}</p>}
-                <p class="font-mono text-xs mt-2">
-                  <a href={`/papers/${p.slug}/${p.pdfFile}`}>PDF</a>
-                  {p.doi && (
-                    <>
-                      &nbsp;&middot;&nbsp;
-                      <a href={`https://doi.org/${p.doi}`}>DOI {p.doi}</a>
-                    </>
-                  )}
-                  {p.repo && <Fragment>&nbsp;&middot;&nbsp;<a href={p.repo}>Source</a></Fragment>}
-                </p>
-              </dd>
+              <dt class="display text-xl mb-2 leading-snug"><a href={`/papers/${p.slug}/`} class="title-link">{p.researchTitle}</a></dt>
+              {p.summary && <dd class="text-stone leading-relaxed">{p.summary}</dd>}
             </div>
           ))}
           <div>
-            <dt class="display text-xl mb-2 leading-snug"><a href="https://github.com/cirwel/self-report-probes">Mid-task self-report probes on SHADE-Arena</a></dt>
-            <dd class="text-stone leading-relaxed">Tests whether pausing an agent partway through a task and scoring its answer to a fixed question reveals or stops a hidden sabotage goal, on the private split of an agent-sabotage benchmark. Run November 2026.</dd>
+            <dt class="display text-xl mb-2 leading-snug"><a href="https://github.com/cirwel/self-report-probes" class="title-link">Mid-task self-report probes on SHADE-Arena</a></dt>
+            <dd class="text-stone leading-relaxed">Tests whether pausing an agent partway through a task and scoring its answer to a fixed question reveals or stops a hidden sabotage goal, on the private split of an agent-sabotage benchmark.</dd>
           </div>
         </dl>
       </div>
