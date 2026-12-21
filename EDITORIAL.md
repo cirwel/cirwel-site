@@ -76,8 +76,8 @@ says "cross-operator" or "multi-principal", as the server repository does. It
 is a research question, answered in the papers the research page lists. Do
 not let the two senses blur.
 
-"Single-operator" reads as "one user" unless it is defined. The README defines
-it in one sentence under "Good to know". The site carries that sentence
+"Single-operator" reads as "one user" unless it is defined. The server's
+product page defines it in one sentence near the top. The site carries that sentence
 verbatim in two places: the home page's "In precise terms" block, after the
 definition, and `llms.txt`, under 'What "federation" means here':
 

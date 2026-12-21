@@ -9,12 +9,12 @@
     "product-definition": {
       "url": "https://raw.githubusercontent.com/cirwel/unitares/master/docs/PRODUCT_DEFINITION.md",
       "human": "https://github.com/cirwel/unitares/blob/master/docs/PRODUCT_DEFINITION.md",
-      "role": "The server's product page. Authority for the definition, which moved here from the README on 2026-12-21."
+      "role": "The server's product page. Authority for the definition and the single-operator sentence, which moved here from the README on 2026-12-21."
     },
     "readme": {
       "url": "https://raw.githubusercontent.com/cirwel/unitares/master/README.md",
       "human": "https://github.com/cirwel/unitares/blob/master/README.md",
-      "role": "The server's own front page. Authority for the tagline, the install path, and the single-operator sentence."
+      "role": "The server's own front page. Authority for the tagline and the install path."
     },
     "evidence-limits": {
       "url": "https://raw.githubusercontent.com/cirwel/unitares/master/docs/EVIDENCE_AND_LIMITS.md",
@@ -96,21 +96,21 @@
       "id": "home-single-operator",
       "page": "home",
       "site_says": "The operator is whoever administers a deployment, one person or a team holding its operator credentials, so \"single-operator\" means one administrative root, not one user.",
-      "source": "readme",
+      "source": "product-definition",
       "must_contain": [
         "The operator is whoever administers a deployment, one person or a team holding its operator credentials, so \"single-operator\" means one administrative root, not one user."
       ],
-      "why": "Defines \"single-operator\", which a first-time reader takes to mean one user. The README owns the sentence; the site copies it verbatim, so a rewrite of the README sentence fails the daily check."
+      "why": "Defines \"single-operator\", which a first-time reader takes to mean one user. The product page owns the sentence; the site copies it verbatim, so a rewrite of it there fails the daily check."
     },
     {
       "id": "llms-single-operator",
       "page": "llms",
       "site_says": "The operator is whoever administers a deployment, one person or a team holding its operator credentials, so \"single-operator\" means one administrative root, not one user.",
-      "source": "readme",
+      "source": "product-definition",
       "must_contain": [
         "The operator is whoever administers a deployment, one person or a team holding its operator credentials, so \"single-operator\" means one administrative root, not one user."
       ],
-      "why": "Defines \"single-operator\", which a first-time reader takes to mean one user. The README owns the sentence; the site copies it verbatim, so a rewrite of the README sentence fails the daily check. Checked on llms.txt separately because it is stated there too."
+      "why": "Defines \"single-operator\", which a first-time reader takes to mean one user. The product page owns the sentence; the site copies it verbatim, so a rewrite of it there fails the daily check. Checked on llms.txt separately because it is stated there too."
     },
     {
       "id": "home-install",
