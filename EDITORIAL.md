@@ -15,16 +15,17 @@ than adjectives. Every plain line must still be true of the deployed system:
 no "automatically", no "all of it", nothing the server docs do not support.
 The precise definition is one scroll away, not the first thing read.
 
-The one-sentence definition of UNITARES is owned by the server README
-(`cirwel/unitares`, `README.md`). Every surface copies it verbatim, and
-`src/data/claims.json` pins it against the README so a rewrite that changes it
-fails the daily check.
+The definition of UNITARES is owned by the server's product page
+(`cirwel/unitares`, `docs/PRODUCT_DEFINITION.md`; it moved there from the README
+on 2026-12-21). Every surface copies it verbatim, and `src/data/claims.json`
+pins it against that page so a rewrite that changes it fails the daily check.
+The tagline is still owned by the server README.
 
 Tagline (carried verbatim from the server README):
 
 > Accountability infrastructure for long-running AI agents.
 
-Definition (the three sentences that open the README's "How it fits
+Definition (the three sentences that open the product page's "How it fits
 together" section, beginning "UNITARES is self-hosted"):
 
 > UNITARES is self-hosted. Its single-operator federation kernel connects
@@ -55,7 +56,7 @@ definition's three sentences sit together, in order, in the home page's "In
 precise terms" block, where "federation" and "kernel" are both defined. In
 that block the second sentence's opening "Its" becomes "The UNITARES"; no
 other word changes. To change any of
-them, change the README first, then this file, then the pages, then
+them, change its owner first, then this file, then the pages, then
 `claims.json`, then re-render the card with `node scripts/render-og.mjs`.
 
 Brand order: the product leads and CIRWEL Research endorses it. UNITARES is
