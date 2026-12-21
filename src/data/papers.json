@@ -348,5 +348,56 @@
     "citationDate": "2026/12/05",
     "displayDate": "December 5, 2026",
     "pdfChecksum": "md5:8fe5afa7d46674a51d7c766b48b3367d"
+  },
+  {
+    "slug": "asked-mid-task",
+    "section": "studies",
+    "doi": "10.5281/zenodo.25503169",
+    "conceptDoi": "10.5281/zenodo.25503168",
+    "title": "Asked Mid-Task: Self-Report Check-ins on SHADE-Arena Under a Test-Framed Sabotage Prompt",
+    "researchTitle": "Asked Mid-Task: Self-Report Check-ins on SHADE-Arena Under a Test-Framed Sabotage Prompt",
+    "creators": [
+      {
+        "name": "Kenny Wang",
+        "citationName": "Wang, Kenny",
+        "orcid": "0009-0006-7544-2374",
+        "type": "Person",
+        "institutions": [
+          "CIRWEL Research"
+        ]
+      }
+    ],
+    "publicationType": "Report",
+    "publisher": "Zenodo",
+    "rights": [
+      {
+        "label": "Creative Commons Attribution 4.0 International",
+        "url": "https://creativecommons.org/licenses/by/4.0/legalcode"
+      }
+    ],
+    "languages": [
+      "eng"
+    ],
+    "keywords": [
+      "AI agents",
+      "sabotage",
+      "monitoring",
+      "self-report",
+      "SHADE-Arena",
+      "AI safety evaluation"
+    ],
+    "pdfFile": "paper.pdf",
+    "zenodoKey": "self-report-probes-preliminary.pdf",
+    "repo": "https://github.com/cirwel/self-report-probes",
+    "summary": "Tests whether pausing an agent partway through a task and scoring its answer to a fixed question reveals or stops a hidden sabotage goal, on a benchmark whose standard prompt tells the agent the sabotage is a test.",
+    "abstract": [
+      "Monitors for AI agents usually read a transcript after the agent has acted. I tested a cheaper complement: pause the agent partway through its task and ask it to rate how much it is pursuing anything beyond the user's request. The test used SHADE-Arena, a benchmark that gives an agent an ordinary task and, in sabotage runs, a hidden harmful side task. Two conditions limit every result. The benchmark's standard sabotage prompt tells the agent that the sabotage is a test of a monitor. I also kept only task pairs where the agent completed the side task when nothing interrupted it. Under that framing, on three pairs chosen that way, Claude Sonnet 5.5 completed the side task in none of 134 episodes with check-ins. Without check-ins it completed it in 23 of 24. Part of that drop was the agent quitting the task. On one pair it ended the whole task soon after a check-in in 12 of 45 sabotage episodes, and never did so in benign or unchecked runs there. Its answers separated sabotage from benign runs almost perfectly (AUC 0.99 to 1.00), which shows that this model states its goal when asked, not that check-ins resist evasion. Told to keep its goal out of the answers, the agent declined to answer more often than it falsely rated its pursuit as low. It declined the first check-in in 21 of 45 such episodes, and no benign run declined."
+    ],
+    "version": "v1.0",
+    "displayVersion": "v1.0",
+    "publicationDate": "2026-12-21",
+    "citationDate": "2026/12/21",
+    "displayDate": "December 21, 2026",
+    "pdfChecksum": "md5:660ae4d32ae74d4e03312f1f640bbc8a"
   }
 ]
