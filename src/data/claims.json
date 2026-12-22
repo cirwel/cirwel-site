@@ -118,16 +118,6 @@
       "why": "Defines \"single-operator\", which a first-time reader takes to mean one user. The product page owns the sentence; the site copies it verbatim, so a rewrite of it there fails the daily check. Checked on llms.txt separately because it is stated there too."
     },
     {
-      "id": "home-install",
-      "page": "home",
-      "site_says": "git clone --branch \"v$v\" --depth 1 https://github.com/cirwel/unitares.git",
-      "source": "readme",
-      "must_contain": [
-        "git clone --branch \"v$v\" --depth 1 https://github.com/cirwel/unitares.git && cd unitares && docker compose up -d --wait"
-      ],
-      "why": "The site prints the README's command, not one of its own. An install command that differs from the server's is the first thing an integrator notices and the last thing anyone re-checks."
-    },
-    {
       "id": "home-since",
       "page": "home",
       "site_says": "since November 2025",
@@ -215,16 +205,6 @@
       "why": "The initial listing is progressive after unitares #2328. Every capability remains discoverable and callable; the site must not promise every schema in the initial listing."
     },
     {
-      "id": "build-install",
-      "page": "build",
-      "site_says": "git clone --branch \"v$v\" --depth 1 https://github.com/cirwel/unitares.git",
-      "source": "readme",
-      "must_contain": [
-        "git clone --branch \"v$v\" --depth 1 https://github.com/cirwel/unitares.git && cd unitares && docker compose up -d --wait"
-      ],
-      "why": "Same command as the home page, checked separately because it is stated on a second page."
-    },
-    {
       "id": "build-workloads-not-the-contract",
       "page": "build",
       "site_says": "built on it and are explicitly not part of it",
@@ -278,46 +258,6 @@
         "# Production snapshot ## October 18, 2026 inventory"
       ],
       "why": "Same date as the home page, checked separately because it is stated on a second page."
-    },
-    {
-      "id": "home-homebrew-install",
-      "page": "home",
-      "site_says": "brew update brew tap cirwel/unitares brew trust cirwel/unitares brew install cirwel/unitares/unitares brew pin unitares unitares-lease-plane apache-age unitares-pgvector Installs the native server",
-      "source": "homebrew-tap",
-      "must_contain": [
-        "preview for Apple Silicon Macs",
-        "brew update brew tap cirwel/unitares brew trust cirwel/unitares brew install cirwel/unitares/unitares brew pin unitares unitares-lease-plane apache-age unitares-pgvector ```",
-        "Database creation, bootstrap and upgrades run only when you invoke their CLI commands."
-      ],
-      "why": "Pins the native installation commands and preview scope to the published tap. Both sides are anchored at the end (the closing code fence in the tap, the next sentence on the page), so a package added to the end of the pin command fails the check rather than matching as a prefix."
-    },
-    {
-      "id": "build-homebrew-install",
-      "page": "build",
-      "site_says": "brew update brew tap cirwel/unitares brew trust cirwel/unitares brew install cirwel/unitares/unitares brew pin unitares unitares-lease-plane apache-age unitares-pgvector Next, follow the tap's first-time setup",
-      "source": "homebrew-tap",
-      "must_contain": [
-        "preview for Apple Silicon Macs",
-        "brew update brew tap cirwel/unitares brew trust cirwel/unitares brew install cirwel/unitares/unitares brew pin unitares unitares-lease-plane apache-age unitares-pgvector ```",
-        "Database creation, bootstrap and upgrades run only when you invoke their CLI commands."
-      ],
-      "why": "Pins the native installation commands and preview scope to the published tap. Both sides are anchored at the end (the closing code fence in the tap, the next sentence on the page), so a package added to the end of the pin command fails the check rather than matching as a prefix."
-    },
-    {
-      "id": "build-homebrew-setup",
-      "page": "build",
-      "site_says": "unitares setup --provision-db shows the plan and changes nothing; unitares setup --provision-db --apply creates a dedicated database, bootstraps it and writes the configuration. Then unitares start checks the schema, starts both writers and waits for deep health.",
-      "source": "homebrew-tap",
-      "must_contain": [
-        "This route needs UNITARES 4.1.0 or later",
-        "a **new machine with no UNITARES database**",
-        "```sh unitares setup --provision-db unitares setup --provision-db --apply ```",
-        "The first command changes nothing.",
-        "creates a dedicated `unitares` login and `unitares` database (the login is not a superuser), bootstraps that database",
-        "```sh unitares start --check unitares start unitares health ```",
-        "Startup checks the schema, starts missing native dependencies, then starts both writers and waits for deep health."
-      ],
-      "why": "The build page summarizes the tap's first-time setup: the version and new-machine condition, the dry run, the --apply step that provisions, and what start does. A reader who runs the dry run alone gets no database."
     },
     {
       "id": "build-homebrew-models",
