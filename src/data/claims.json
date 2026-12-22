@@ -327,14 +327,14 @@
       "why": "Model connections and semantic embeddings are optional additions to the native core."
     },
     {
-      "id": "home-trial",
+      "id": "home-one-command",
       "page": "home",
-      "site_says": "claude mcp add unitares-trial -- uvx --from git+https://github.com/cirwel/unitares unitares-trial",
+      "site_says": "claude mcp add unitares -- uvx unitares",
       "source": "readme",
       "must_contain": [
-        "claude mcp add unitares-trial -- uvx --from git+https://github.com/cirwel/unitares unitares-trial"
+        "claude mcp add unitares -- uvx unitares"
       ],
-      "why": "The one-command trial is the README's, verbatim; a site copy that drifts from it would hand newcomers a command the server no longer documents."
+      "why": "The one-command install is the README's, verbatim; a site copy that drifts from it would hand newcomers a command the server no longer documents."
     }
   ],
   "retired_phrasings": [
@@ -493,6 +493,12 @@
       "retired": "2026-10-23",
       "why": "Installation now has a native Homebrew preview as well as Docker Compose.",
       "commit": "https://github.com/cirwel/homebrew-unitares/pull/1"
+    },
+    {
+      "text": "claude mcp add unitares-trial -- uvx --from git+https://github.com/cirwel/unitares unitares-trial",
+      "retired": "2026-12-22",
+      "commit": "https://github.com/cirwel/unitares/pull/3601",
+      "why": "UNITARES 5.1.0 is on PyPI as `unitares`, and the README's install is now `claude mcp add unitares -- uvx unitares`. The trial command still works but is no longer what the server documents first."
     }
   ],
   "not_mechanically_checked": []
