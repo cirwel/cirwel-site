@@ -5,16 +5,8 @@ import PageFooter from '../components/PageFooter.astro';
 import Plate from '../components/Plate.astro';
 import Tailpiece from '../components/Tailpiece.astro';
 
-// The install command is the server README's, verbatim: it pins the latest
-// verified release tag. Held as a string so it is diffable and so
-// src/data/claims.json can pin it against the README.
-const install = 'v=$(curl -fsSL https://raw.githubusercontent.com/cirwel/unitares/master/PUBLISHED_VERSION) && git clone --branch "v$v" --depth 1 https://github.com/cirwel/unitares.git && cd unitares && docker compose up -d --wait';
+// The server README's install command, verbatim; src/data/claims.json pins it.
 const oneCommand = 'claude mcp add unitares -- uvx unitares';
-const homebrew = `brew update
-brew tap cirwel/unitares
-brew trust cirwel/unitares
-brew install cirwel/unitares/unitares
-brew pin unitares unitares-lease-plane apache-age unitares-pgvector`;
 
 // One real record from the deployment, shown as the home page's figure plate
 // (EDITORIAL.md §6). The section renders only when src/data/example-record.json
@@ -127,20 +119,12 @@ const example = Object.values(exampleModules)[0] as
     <!-- INSTALL -->
     <section id="install" class="py-12">
       <h2 class="display text-3xl md:text-4xl mb-6 leading-tight">Install</h2>
-      <h3 class="display text-2xl mb-4">One command</h3>
       <div class="runcmd max-w-prose"><span class="prompt">$</span><span class="cmd">{oneCommand}</span></div>
       <p class="text-base text-stone mt-4 mb-8 max-w-prose">
-        Adds UNITARES to Claude Code on macOS or Linux (on Windows, inside WSL). The first agent starts the server, with its own database and nothing to set up, and later agents on the machine share it. If UNITARES already runs there (Docker or Homebrew), it joins that one. Needs <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>, which fetches Python for you. Codex and other MCP clients: see the <a href="https://github.com/cirwel/unitares#install">README</a>.
+        Adds UNITARES to Claude Code on macOS or Linux (on Windows, inside WSL). The first agent starts the server, with its own database and nothing to set up, and later agents on the machine share it. If UNITARES already runs there, it joins that one. Needs <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>, which fetches Python for you. Codex and other MCP clients: see the <a href="https://github.com/cirwel/unitares#install">README</a>.
       </p>
-      <h3 class="display text-2xl mb-4">Docker Compose</h3>
-      <div class="runcmd max-w-prose"><span class="prompt">$</span><span class="cmd">{install}</span></div>
-      <p class="text-base text-stone mt-4 mb-8 max-w-prose">
-        Starts the server and its databases locally with Docker. Choose one server installation per machine; the one command above joins it. <a href="/build#run">Setup and installation options</a> · <a href="/ecosystem">How it fits together</a> · <a href="/research">Research</a> · <a href="mailto:founder@cirwel.org">founder@cirwel.org</a>
-      </p>
-      <h3 class="display text-2xl mb-4">Apple Silicon Mac · Homebrew preview</h3>
-      <div class="max-w-prose"><pre class="codeplate">{homebrew}</pre></div>
-      <p class="text-base text-stone mt-4 max-w-prose">
-        Installs the native server and its dependencies. Then follow the <a href="https://github.com/cirwel/homebrew-unitares#first-time-setup">database setup and startup steps</a>. Models, including Ollama, are optional.
+      <p class="text-base text-stone max-w-prose">
+        <a href="/build#run">Setup details</a> · <a href="/ecosystem">How it fits together</a> · <a href="/research">Research</a> · <a href="mailto:founder@cirwel.org">founder@cirwel.org</a>
       </p>
     </section>
 
