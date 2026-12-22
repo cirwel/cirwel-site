@@ -9,7 +9,7 @@ import Tailpiece from '../components/Tailpiece.astro';
 // verified release tag. Held as a string so it is diffable and so
 // src/data/claims.json can pin it against the README.
 const install = 'v=$(curl -fsSL https://raw.githubusercontent.com/cirwel/unitares/master/PUBLISHED_VERSION) && git clone --branch "v$v" --depth 1 https://github.com/cirwel/unitares.git && cd unitares && docker compose up -d --wait';
-const trial = 'claude mcp add unitares-trial -- uvx --from git+https://github.com/cirwel/unitares unitares-trial';
+const oneCommand = 'claude mcp add unitares -- uvx unitares';
 const homebrew = `brew update
 brew tap cirwel/unitares
 brew trust cirwel/unitares
@@ -127,10 +127,10 @@ const example = Object.values(exampleModules)[0] as
     <!-- INSTALL -->
     <section id="install" class="py-12">
       <h2 class="display text-3xl md:text-4xl mb-6 leading-tight">Install</h2>
-      <h3 class="display text-2xl mb-4">Try it in one command</h3>
-      <div class="runcmd max-w-prose"><span class="prompt">$</span><span class="cmd">{trial}</span></div>
+      <h3 class="display text-2xl mb-4">One command</h3>
+      <div class="runcmd max-w-prose"><span class="prompt">$</span><span class="cmd">{oneCommand}</span></div>
       <p class="text-base text-stone mt-4 mb-8 max-w-prose">
-        Adds a single-process trial server to Claude Code, with no database to set up. Needs <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>, which fetches Python for you. Codex and other MCP clients: see the <a href="https://github.com/cirwel/unitares#install">README</a>.
+        Adds UNITARES to Claude Code. The first agent starts the server, with its own database and nothing to set up, and later agents on the machine share it. Needs <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>, which fetches Python for you. Codex and other MCP clients: see the <a href="https://github.com/cirwel/unitares#install">README</a>.
       </p>
       <h3 class="display text-2xl mb-4">Docker Compose</h3>
       <div class="runcmd max-w-prose"><span class="prompt">$</span><span class="cmd">{install}</span></div>
