@@ -60,6 +60,11 @@
       "url": "https://raw.githubusercontent.com/cirwel/unitares/master/docs/public-site/demo.md",
       "human": "https://github.com/cirwel/unitares/blob/master/docs/public-site/demo.md",
       "role": "Source document for the published browser walkthrough and its five numbered steps."
+    },
+    "install-manual": {
+      "url": "https://raw.githubusercontent.com/cirwel/unitares/master/docs/manual/02-install.md",
+      "human": "https://github.com/cirwel/unitares/blob/master/docs/manual/02-install.md",
+      "role": "The server's install manual. Authority for what the one-command install includes and which machine each path is for."
     }
   },
   "pages": {
@@ -335,6 +340,38 @@
         "claude mcp add unitares -- uvx unitares"
       ],
       "why": "The one-command install is the README's, verbatim; a site copy that drifts from it would hand newcomers a command the server no longer documents."
+    },
+    {
+      "id": "build-one-command",
+      "page": "build",
+      "site_says": "claude mcp add unitares -- uvx unitares",
+      "source": "readme",
+      "must_contain": [
+        "claude mcp add unitares -- uvx unitares"
+      ],
+      "why": "The README's one-command install for Claude Code, verbatim."
+    },
+    {
+      "id": "build-one-command-codex",
+      "page": "build",
+      "site_says": "codex mcp add unitares -- uvx unitares",
+      "source": "readme",
+      "must_contain": [
+        "codex mcp add unitares -- uvx unitares"
+      ],
+      "why": "The README's one-command install for Codex, verbatim."
+    },
+    {
+      "id": "build-one-command-limits",
+      "page": "build",
+      "site_says": "This install has no semantic search and no graph links between findings",
+      "source": "install-manual",
+      "must_contain": [
+        "This install has no semantic search and no graph links between findings",
+        "For a server other machines connect to, run it in Docker.",
+        "If UNITARES already runs on this machine on port 8767, however it was installed, agents join that one."
+      ],
+      "why": "The page states what the one-command install leaves out and when to use Docker instead; both are the manual's to change."
     }
   ],
   "retired_phrasings": [
