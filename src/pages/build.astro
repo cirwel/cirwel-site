@@ -10,6 +10,9 @@ import Tailpiece from '../components/Tailpiece.astro';
 // with Astro's expression syntax, and so the exact strings are diffable.
 // The server README's install command, verbatim; pinned against the README by src/data/claims.json.
 const install = 'v=$(curl -fsSL https://raw.githubusercontent.com/cirwel/unitares/master/PUBLISHED_VERSION) && git clone --branch "v$v" --depth 1 https://github.com/cirwel/unitares.git && cd unitares && docker compose up -d --wait';
+// Also the README's, verbatim, and pinned the same way.
+const oneCommand = 'claude mcp add unitares -- uvx unitares';
+const oneCommandCodex = 'codex mcp add unitares -- uvx unitares';
 const homebrew = `brew update
 brew tap cirwel/unitares
 brew trust cirwel/unitares
@@ -93,7 +96,7 @@ state = check_working_state(client_session_id=next_sid)`;
 ---
 <BaseLayout
   title="Build on UNITARES — CIRWEL Research"
-  description="Install UNITARES with Docker Compose or the Homebrew preview for Apple Silicon Macs, connect Claude Code, Codex, or any MCP client, and build on the public SDK contract."
+  description="Install UNITARES with one command, Docker Compose, or the Homebrew preview for Apple Silicon Macs, connect Claude Code, Codex, or any MCP client, and build on the public SDK contract."
 >
   <PageHeader currentPath="/build" />
 
@@ -107,7 +110,7 @@ state = check_working_state(client_session_id=next_sid)`;
         </h1>
         <p class="text-lg md:text-xl leading-relaxed text-stone max-w-prose reveal reveal-3">
           Four steps: run the server, point a client at it, read and write the shared record, and decide what to do with what comes back.
-          <span class="font-medium text-ink">Run it on hardware you control, with Docker Compose or the Homebrew preview for Apple Silicon Macs.</span>
+          <span class="font-medium text-ink">Run it on hardware you control: one command on your own machine, or Docker Compose for a server other machines connect to.</span>
         </p>
         <p class="text-base md:text-lg leading-relaxed text-ink max-w-prose reveal reveal-3 mt-6">
           The <a href="/">home page</a> says what UNITARES is and <a href="/ecosystem">How UNITARES fits together</a> shows how it is put together.
@@ -125,13 +128,13 @@ state = check_working_state(client_session_id=next_sid)`;
       </div>
       <dl class="col-span-12 lg:col-span-9 grid grid-cols-12 gap-y-5 gap-x-6">
         <dt class="col-span-4 md:col-span-3 label text-stone pt-1">Server</dt>
-        <dd class="col-span-8 md:col-span-9"><a href="https://github.com/cirwel/unitares" class="font-medium">cirwel/unitares</a><span class="text-stone"> · Apache 2.0 · Homebrew preview or Docker Compose</span></dd>
+        <dd class="col-span-8 md:col-span-9"><a href="https://github.com/cirwel/unitares" class="font-medium">cirwel/unitares</a><span class="text-stone"> · Apache 2.0 · </span><a href="https://pypi.org/project/unitares/">PyPI</a><span class="text-stone">, Docker Compose, or Homebrew preview</span></dd>
         <dt class="col-span-4 md:col-span-3 label text-stone pt-1">Endpoint</dt>
         <dd class="col-span-8 md:col-span-9"><span class="font-mono text-sm">http://localhost:8767/mcp/</span><span class="text-stone"> · Streamable HTTP · REST at <span class="font-mono text-sm">/v1/tools/call</span></span></dd>
         <dt class="col-span-4 md:col-span-3 label text-stone pt-1">Contract</dt>
         <dd class="col-span-8 md:col-span-9"><a href="https://pypi.org/project/unitares-sdk/" class="font-mono text-sm">unitares-sdk</a><span class="text-stone"> · for agents you write yourself</span></dd>
         <dt class="col-span-4 md:col-span-3 label text-stone pt-1">Runtime</dt>
-        <dd class="col-span-8 md:col-span-9 text-stone">Python 3.14+ (SDK 3.12+) · PostgreSQL with AGE and pgvector · Redis · optional Elixir/OTP coordination</dd>
+        <dd class="col-span-8 md:col-span-9 text-stone">One command: uv, which fetches Python; the database is included · Docker and Homebrew: Python 3.14+, PostgreSQL with AGE and pgvector, Redis, optional Elixir/OTP coordination · SDK: Python 3.12+</dd>
         <dt class="col-span-4 md:col-span-3 label text-stone pt-1">Suited to</dt>
         <dd class="col-span-8 md:col-span-9 text-stone">operators running several long-lived agents on infrastructure they control</dd>
       </dl>
@@ -149,13 +152,36 @@ state = check_working_state(client_session_id=next_sid)`;
         <p class="text-xl leading-snug text-ink max-w-prose mb-8 font-medium">Self-hosted by design. Identity, telemetry, evidence, and policy history never leave it.</p>
 
         <div class="max-w-prose">
-          <h3 id="docker" class="display text-2xl md:text-3xl mb-4">Docker Compose</h3>
+          <h3 id="one-command" class="display text-2xl md:text-3xl mb-4">Your own machine · one command</h3>
+          <p class="text-lg leading-relaxed text-stone mb-6">
+            You need <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>, on macOS or Linux (on Windows, inside WSL).
+          </p>
+          <div class="runcmd">
+            <span class="prompt">$</span>
+            <span class="cmd">{oneCommand}</span>
+            <span class="note">Claude Code</span>
+          </div>
+          <div class="runcmd mt-4">
+            <span class="prompt">$</span>
+            <span class="cmd">{oneCommandCodex}</span>
+            <span class="note">Codex</span>
+          </div>
+          <div class="space-y-5 text-lg leading-relaxed text-stone mt-8">
+            <p class="dropcap">
+              The first agent starts the server and later ones share it. For any other MCP client, add <code>uvx unitares</code> as a local (stdio) server. If UNITARES already runs on this machine on port 8767, however it was installed, agents join that one.
+            </p>
+            <p>
+              Typed in a terminal, <code>uvx unitares</code> prints the dashboard address, <code>uvx unitares status</code> shows where your data and settings are, and <code>uvx unitares stop</code> stops the server and keeps your data. This install has no semantic search and no graph links between findings; the <a href="https://github.com/cirwel/unitares/blob/master/docs/manual/02-install.md">install guide</a> covers updates and settings.
+            </p>
+          </div>
+
+          <h3 id="docker" class="display text-2xl md:text-3xl mt-12 mb-4">A shared server · Docker Compose</h3>
           <div class="runcmd">
             <span class="prompt">$</span>
             <span class="cmd">{install}</span>
           </div>
           <div class="space-y-5 text-lg leading-relaxed text-stone mt-8">
-            <p class="dropcap">
+            <p>
               That brings up PostgreSQL with AGE and pgvector, Redis, the lease plane that decides which agent holds a shared surface, and the server on loopback. MCP clients connect at <span class="font-mono text-base text-ink">localhost:8767/mcp/</span>, the self-hosted dashboard is at <span class="font-mono text-base text-ink">/dashboard</span>, and <span class="font-mono text-base text-ink">/health</span> answers for readiness checks.
             </p>
             <p>
@@ -176,7 +202,7 @@ state = check_working_state(client_session_id=next_sid)`;
               Keep the packages pinned between updates. A bare <code>brew upgrade</code> is not a database upgrade procedure; run <code>unitares update --check</code> and <code>unitares update</code> for a <a href="https://github.com/cirwel/homebrew-unitares#upgrades-and-recovery">coordinated backed-up upgrade</a>. Native user services run in the Homebrew owner's logged-in session.
             </p>
             <p>
-              Choose one primary installation per Mac. If Docker already runs UNITARES, follow the <a href="https://github.com/cirwel/unitares/blob/master/docs/install/CHOOSING_INSTALLATION.md">migration guidance</a> before starting native services; installing the package does not move existing data or clients. Intel Macs and Linux can use the Docker path above.
+              Choose one primary installation per Mac. If Docker already runs UNITARES, follow the <a href="https://github.com/cirwel/unitares/blob/master/docs/install/CHOOSING_INSTALLATION.md">migration guidance</a> before starting native services; installing the package does not move existing data or clients. Intel Macs and Linux can use the one command or Docker above.
             </p>
           </div>
 
@@ -224,7 +250,7 @@ state = check_working_state(client_session_id=next_sid)`;
 
         <div class="max-w-prose space-y-5 text-lg leading-relaxed text-stone">
           <p class="dropcap">
-            For Claude Code and Codex, install <a href="https://github.com/cirwel/unitares-governance-plugin" class="font-mono text-base">unitares-governance-plugin</a> to wire MCP, session hooks, skills, and advisory per-file edit leases (in Codex, also trust the bundled hooks under <code>/hooks</code> before starting a new session).
+            The one command above already connects the client you ran it for. For Claude Code and Codex, install <a href="https://github.com/cirwel/unitares-governance-plugin" class="font-mono text-base">unitares-governance-plugin</a> to wire MCP, session hooks, skills, and advisory per-file edit leases (in Codex, also trust the bundled hooks under <code>/hooks</code> before starting a new session).
           </p>
           <p>
             The same server answers Codex, Claude Code, Cursor, Goose, Hermes, hosted connectors, and custom hosts. Add it the way that client adds any HTTP MCP server:
