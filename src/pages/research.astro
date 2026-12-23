@@ -22,7 +22,15 @@ const inOrder = (section: string, lead: string[]) => {
     .sort((a, b) => b.publicationDate.localeCompare(a.publicationDate));
   return [...first, ...rest];
 };
-const studyPapers = inOrder('studies', ['what-the-reviewer-is-told-to-check', 'signed-is-not-true']);
+// Studies are grouped by the question they answer. A study named in neither
+// list still appears, under "Other studies", so a newly synced paper needs no
+// edit here to be listed.
+const claimSlugs = ['signed-is-not-true', 'who-said-it', 'asked-mid-task'];
+const handoffSlugs = ['what-the-reviewer-is-told-to-check', 'who-gets-the-key', 'nlip-receipts', 'crux-brief'];
+const pick = (slugs: string[]) => slugs.map((s) => papers.find((p) => p.slug === s && p.section === 'studies')).filter((p) => p !== undefined);
+const claimPapers = pick(claimSlugs);
+const handoffPapers = pick(handoffSlugs);
+const otherStudies = inOrder('studies', []).filter((p) => !claimSlugs.includes(p.slug) && !handoffSlugs.includes(p.slug));
 const mainPapers = inOrder('papers', ['unitares', 'flat-coherence-score', 'accountability-without-a-trusted-center', 'trajectory-identity']);
 ---
 <BaseLayout
@@ -40,7 +48,7 @@ const mainPapers = inOrder('papers', ['unitares', 'flat-coherence-score', 'accou
           Research.
         </h1>
         <p class="text-lg md:text-xl leading-relaxed text-stone max-w-prose reveal reveal-3">
-          I study what can be read from an agent while it works, and how accountability can hold between principals who share no root of trust. The papers carry the results. The <a href={ledger}>evidence ledger</a> in the server repository carries their current status, and it changes with the data.
+          I study what can be read from an agent while it works, what its claims are worth when it hands work on, and how accountability can hold between principals who share no root of trust. The papers carry the results. The <a href={ledger}>evidence ledger</a> in the server repository carries their current status, and it changes with the data.
         </p>
         <Ornament size="floret" class="mt-14 opacity-70 reveal reveal-3" />
       </div>
@@ -65,10 +73,11 @@ const mainPapers = inOrder('papers', ['unitares', 'flat-coherence-score', 'accou
     <SectionRule class="mt-2 mb-20" />
 
     <section id="studies" class="py-16 lg:py-24 grid grid-cols-12 gap-6">
-      <div class="col-span-12 lg:col-span-3 mb-6 lg:mb-0"><p class="section-mark"><span class="sm-num">§&#8201;I</span><span class="sm-name">Studies</span></p></div>
+      <div class="col-span-12 lg:col-span-3 mb-6 lg:mb-0"><p class="section-mark"><span class="sm-num">§&#8201;I</span><span class="sm-name">Claims</span></p></div>
       <div class="col-span-12 lg:col-span-9">
+        <h2 class="display text-3xl md:text-4xl mb-10 leading-tight max-w-prose">What is an agent&rsquo;s claim worth?</h2>
         <dl class="max-w-prose space-y-8">
-          {studyPapers.map((p) => (
+          {claimPapers.map((p) => (
             <div>
               <dt class="display text-xl mb-2 leading-snug"><a href={`/papers/${p.slug}/`} class="title-link">{p.researchTitle}</a></dt>
               {p.summary && <dd class="text-stone leading-relaxed">{p.summary}</dd>}
@@ -80,8 +89,41 @@ const mainPapers = inOrder('papers', ['unitares', 'flat-coherence-score', 'accou
 
     <SectionRule class="my-8" />
 
+    <section id="handoffs" class="py-16 lg:py-24 grid grid-cols-12 gap-6">
+      <div class="col-span-12 lg:col-span-3 mb-6 lg:mb-0"><p class="section-mark"><span class="sm-num">§&#8201;II</span><span class="sm-name">Handoffs</span></p></div>
+      <div class="col-span-12 lg:col-span-9">
+        <h2 class="display text-3xl md:text-4xl mb-10 leading-tight max-w-prose">What do review and handoff between agents catch?</h2>
+        <dl class="max-w-prose space-y-8">
+          {handoffPapers.map((p) => (
+            <div>
+              <dt class="display text-xl mb-2 leading-snug"><a href={`/papers/${p.slug}/`} class="title-link">{p.researchTitle}</a></dt>
+              {p.summary && <dd class="text-stone leading-relaxed">{p.summary}</dd>}
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <SectionRule class="my-8" />
+
+    {otherStudies.length > 0 && (
+      <section id="other-studies" class="py-16 lg:py-24 grid grid-cols-12 gap-6">
+        <div class="col-span-12 lg:col-span-3 mb-6 lg:mb-0"><p class="section-mark"><span class="sm-name">Other studies</span></p></div>
+        <div class="col-span-12 lg:col-span-9">
+          <dl class="max-w-prose space-y-8">
+            {otherStudies.map((p) => (
+              <div>
+                <dt class="display text-xl mb-2 leading-snug"><a href={`/papers/${p.slug}/`} class="title-link">{p.researchTitle}</a></dt>
+                {p.summary && <dd class="text-stone leading-relaxed">{p.summary}</dd>}
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+    )}
+
     <section id="papers" class="py-16 lg:py-24 grid grid-cols-12 gap-6">
-      <div class="col-span-12 lg:col-span-3 mb-6 lg:mb-0"><p class="section-mark"><span class="sm-num">§&#8201;II</span><span class="sm-name">The system</span></p></div>
+      <div class="col-span-12 lg:col-span-3 mb-6 lg:mb-0"><p class="section-mark"><span class="sm-num">§&#8201;III</span><span class="sm-name">The system</span></p></div>
       <div class="col-span-12 lg:col-span-9">
         <dl class="max-w-prose space-y-8">
           {mainPapers.map((p) => (
@@ -97,7 +139,7 @@ const mainPapers = inOrder('papers', ['unitares', 'flat-coherence-score', 'accou
     <SectionRule class="my-8" />
 
     <section id="contact" class="py-16 lg:py-24 grid grid-cols-12 gap-6">
-      <div class="col-span-12 lg:col-span-3 mb-6 lg:mb-0"><p class="section-mark"><span class="sm-num">§&#8201;III</span><span class="sm-name">Working together</span></p></div>
+      <div class="col-span-12 lg:col-span-3 mb-6 lg:mb-0"><p class="section-mark"><span class="sm-num">§&#8201;IV</span><span class="sm-name">Working together</span></p></div>
       <div class="col-span-12 lg:col-span-9">
         <h2 class="display text-3xl md:text-5xl mb-8 leading-tight max-w-prose">The code and data are open.</h2>
         <p class="text-lg leading-relaxed text-stone max-w-prose">If you work on evaluations, multi-agent systems, or runtime oversight and want to run it on your own agents, I would like to hear from you at <a href="mailto:founder@cirwel.org" class="font-mono text-base">founder@cirwel.org</a>.</p>
