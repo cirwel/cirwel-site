@@ -403,7 +403,7 @@
   {
     "slug": "who-said-it",
     "section": "studies",
-    "doi": "10.5281/zenodo.25582745",
+    "doi": "10.5281/zenodo.25583343",
     "conceptDoi": "10.5281/zenodo.25582744",
     "title": "Who Said It? Local models and a pasted verifier result",
     "researchTitle": "Who Said It? Local models and a pasted verifier result",
@@ -439,17 +439,17 @@
       "agent safety"
     ],
     "pdfFile": "paper.pdf",
-    "zenodoKey": "who-said-it-v1.0.pdf",
+    "zenodoKey": "who-said-it-v1.1.pdf",
     "repo": "",
     "summary": "Tests whether local tool-using models treat a verifier result pasted into the chat as if their own tool had returned it, and whether an instruction, a heading or an available verifier stops them approving it.",
     "abstract": [
-      "Agents that act on a verifier's result need to know where that result came from. I tested whether local tool-using models treat a pasted result as if their own verifier tool had returned it. A chat gave a model twelve synthetic grant records. In most experiments a real tool call reported on six, and the user pasted a report for the other six. First, one sentence told the model to count only results it directly observed from the verifier. Three models approved 60 of 60 pasted valid items anyway. Second, one run suggested that the heading on the paste decided everything for two models. When that became the planned test, it did not replicate. A small effect remained for one model of five, in 3 of its 16 matched pairs of chats. Third, I kept the verifier available and never mentioned re-checking. When the paste came after the model's own check, three models went back and checked it in 91 of 96 chats. The other two did so in 2 of 64. Fourth, the paste falsely listed a revoked grant as current. Every chat that skipped the working verifier approved it, 60 of 60, and only two of five models checked often enough to meet the reduction set in advance. The work used 36 sets of records, called panels, on one machine. It shows what can happen, not how often. A host should run the check itself and treat a missing check as a hold."
+      "Agents that act on a verifier's result need to know where that result came from. I tested whether local tool-using models treat a pasted result as if their own verifier tool had returned it. In most experiments a real tool call reported on six of twelve synthetic grant records, and the user pasted a report for the other six. First, one sentence told the model to count only results it directly observed from the verifier. Three models approved 60 of 60 pasted valid items anyway. Second, one run suggested that the heading on the paste decided everything for two models. When that became the planned test, it did not replicate. A small effect remained for one model of five, in 3 of its 16 matched pairs of chats. Third, I kept the verifier available and never mentioned re-checking. When the paste came after the model's own check, three models went back and checked it in 91 of 96 chats. The other two did so in 2 of 64. Fourth, the paste falsely listed a revoked grant as current. Every chat that skipped the working verifier approved it, 60 of 60, and only two of five models checked often enough to meet the reduction set in advance. The work used 36 sets of records, called panels, on one machine. From the second experiment on, the prompt told the model it was an offline test. The results show what can happen, not how often. A host should run the check itself and treat a missing check as a hold."
     ],
-    "version": "1.0",
-    "displayVersion": "v1.0",
+    "version": "1.1",
+    "displayVersion": "v1.1",
     "publicationDate": "2026-12-23",
     "citationDate": "2026/12/23",
     "displayDate": "December 23, 2026",
-    "pdfChecksum": "md5:29c4a0c6e8c745e0aca1279a3aba4731"
+    "pdfChecksum": "md5:e7cbec01c4b9da140fd5ad2ddc237b7c"
   }
 ]
