@@ -165,22 +165,22 @@
     {
       "id": "home-edit-leases",
       "page": "home",
-      "site_says": "For Claude Code and Codex, the companion plugin adds advisory per-file edit leases",
+      "site_says": "For Claude Code, Codex, and Antigravity, the companion plugin adds advisory per-file edit leases",
       "source": "readme",
       "must_contain": [
-        "advisory per-file edit leases for Claude Code and Codex"
+        "advisory per-file edit leases for Claude Code, Codex, and Antigravity"
       ],
-      "why": "Edit leases are advisory and scoped to the Claude Code and Codex companion plugin; pinning the home hero phrase to the server README (lands in cirwel/unitares#3422; merge #93 after #3422) keeps its advisory strength and client scope aligned."
+      "why": "Edit leases are advisory and scoped to the Claude Code, Codex, and Antigravity companion plugin; pinning the home hero phrase to the server README (lands in cirwel/unitares#3679) keeps its advisory strength and client scope aligned."
     },
     {
       "id": "build-edit-leases",
       "page": "build",
-      "site_says": "For Claude Code and Codex, unitares-governance-plugin also uses the lease plane for advisory per-file edit leases",
+      "site_says": "For Claude Code, Codex, and Antigravity, unitares-governance-plugin also uses the lease plane for advisory per-file edit leases",
       "source": "readme",
       "must_contain": [
-        "advisory per-file edit leases for Claude Code and Codex"
+        "advisory per-file edit leases for Claude Code, Codex, and Antigravity"
       ],
-      "why": "Edit leases belong to the Claude Code and Codex plugin rather than every MCP client; pinning the client-scoped advisory clause against the server README (lands in cirwel/unitares#3422; merge #93 after #3422) keeps the scope aligned."
+      "why": "Edit leases belong to the Claude Code, Codex, and Antigravity plugin rather than every MCP client; pinning the client-scoped advisory clause against the server README (lands in cirwel/unitares#3679) keeps the scope aligned."
     },
     {
       "id": "build-walkthrough-steps",
@@ -274,12 +274,32 @@
     {
       "id": "home-one-command",
       "page": "home",
-      "site_says": "claude mcp add unitares -- uvx unitares",
+      "site_says": "uvx unitares",
       "source": "readme",
       "must_contain": [
-        "claude mcp add unitares -- uvx unitares"
+        "uvx unitares"
       ],
-      "why": "The one-command install is the README's, verbatim; a site copy that drifts from it would hand newcomers a command the server no longer documents."
+      "why": "The one-command install leads with the README's client-agnostic stdio command, verbatim; a site copy that drifts from it would hand newcomers a command the server no longer documents."
+    },
+    {
+      "id": "build-one-command-uvx",
+      "page": "build",
+      "site_says": "uvx unitares",
+      "source": "readme",
+      "must_contain": [
+        "uvx unitares"
+      ],
+      "why": "The README's client-agnostic stdio install command, verbatim."
+    },
+    {
+      "id": "build-one-command-agy",
+      "page": "build",
+      "site_says": "agy mcp add unitares -- uvx unitares",
+      "source": "readme",
+      "must_contain": [
+        "agy mcp add unitares -- uvx unitares"
+      ],
+      "why": "The README's one-command install for Antigravity CLI, verbatim."
     },
     {
       "id": "build-one-command",

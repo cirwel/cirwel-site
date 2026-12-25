@@ -41,13 +41,13 @@ Headline (display only; the site's, not the README's):
 Plain lead (the site's, not the README's; the home hero's two lines under the
 headline):
 
-> Your AI agents in Claude Code, Codex, Hermes, or any MCP client share one
-> record of what they found, what was corrected, what was challenged, and
-> what the tests showed. It survives restarts.
+> Your AI agents in Claude Code, Codex, Antigravity, Hermes, or any MCP client
+> share one record of what they found, what was corrected, what was
+> challenged, and what the tests showed. It survives restarts.
 >
-> For Claude Code and Codex, the companion plugin adds advisory per-file edit
-> leases: short-lived file claims that cooperating sessions check before
-> editing, working beside Git, handoff notes, and scratchpads.
+> For Claude Code, Codex, and Antigravity, the companion plugin adds advisory
+> per-file edit leases: short-lived file claims that cooperating sessions
+> check before editing, working beside Git, handoff notes, and scratchpads.
 
 Where each goes: the headline is the home hero and the share card; the plain
 lead follows the headline on the home page; the tagline is the page title,
