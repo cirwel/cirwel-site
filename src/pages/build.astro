@@ -9,6 +9,8 @@ import Tailpiece from '../components/Tailpiece.astro';
 // Code plates are held here rather than inline so the braces never collide
 // with Astro's expression syntax, and so the exact strings are diffable.
 // The server README's install commands, verbatim; pinned against the README by src/data/claims.json.
+const oneCommandUvx = 'uvx unitares';
+const oneCommandAgy = 'agy mcp add unitares -- uvx unitares';
 const oneCommand = 'claude mcp add unitares -- uvx unitares';
 const oneCommandCodex = 'codex mcp add unitares -- uvx unitares';
 const mcpHttp = `{
@@ -88,7 +90,7 @@ state = check_working_state(client_session_id=next_sid)`;
 ---
 <BaseLayout
   title="Build on UNITARES — CIRWEL Research"
-  description="Install UNITARES with one command, connect Claude Code, Codex, or any MCP client, and build on the public SDK contract."
+  description="Install UNITARES with one command, connect Antigravity, Claude Code, Codex, or any MCP client, and build on the public SDK contract."
 >
   <PageHeader currentPath="/build" />
 
@@ -150,6 +152,19 @@ state = check_working_state(client_session_id=next_sid)`;
           </p>
           <div class="runcmd">
             <span class="prompt">$</span>
+            <span class="cmd">{oneCommandUvx}</span>
+            <span class="note">Any MCP client (local stdio server command)</span>
+          </div>
+          <p class="text-base leading-relaxed text-stone mt-6 mb-3">
+            Or register it directly from a supported CLI:
+          </p>
+          <div class="runcmd">
+            <span class="prompt">$</span>
+            <span class="cmd">{oneCommandAgy}</span>
+            <span class="note">Antigravity CLI</span>
+          </div>
+          <div class="runcmd mt-4">
+            <span class="prompt">$</span>
             <span class="cmd">{oneCommand}</span>
             <span class="note">Claude Code</span>
           </div>
@@ -160,7 +175,7 @@ state = check_working_state(client_session_id=next_sid)`;
           </div>
           <div class="space-y-5 text-lg leading-relaxed text-stone mt-8">
             <p class="dropcap">
-              The first agent starts the server and later ones share it. For any other MCP client, add <code>uvx unitares</code> as a local (stdio) server. If UNITARES already runs on this machine on port 8767, however it was installed, agents join that one.
+              The first agent starts the server and later ones share it. If UNITARES already runs on this machine on port 8767, however it was installed, agents join that one.
             </p>
             <p>
               Typed in a terminal, <code>uvx unitares</code> prints the dashboard address, <code>uvx unitares status</code> shows where your data and settings are, and <code>uvx unitares stop</code> stops the server and keeps your data. This install has no semantic search and no graph links between findings; the <a href="https://github.com/cirwel/unitares/blob/master/docs/manual/02-install.md">install guide</a> covers updates and settings.
@@ -197,7 +212,7 @@ state = check_working_state(client_session_id=next_sid)`;
             The coordination demo is the identity guarantee biting in practice: governance exchanges each agent's continuity credential for a single-use, request-bound attestation, refuses one agent's attestation when it claims the other's identifier, refuses a captured attestation on replay, and passes the contested surface through an identity-checked handoff before releasing it.
           </p>
           <p class="text-lg leading-relaxed text-stone mt-5">
-            For Claude Code and Codex, <a href="https://github.com/cirwel/unitares-governance-plugin" class="font-mono text-base">unitares-governance-plugin</a> also uses the lease plane for advisory per-file edit leases—short-lived file claims tied to an edit call so a lease held by another cooperating session blocks the edit (failing open if lease infrastructure is unreachable).
+            For Claude Code, Codex, and Antigravity, <a href="https://github.com/cirwel/unitares-governance-plugin" class="font-mono text-base">unitares-governance-plugin</a> also uses the lease plane for advisory per-file edit leases—short-lived file claims tied to an edit call so a lease held by another cooperating session blocks the edit (failing open if lease infrastructure is unreachable).
           </p>
         </div>
       </div>
@@ -216,10 +231,10 @@ state = check_working_state(client_session_id=next_sid)`;
 
         <div class="max-w-prose space-y-5 text-lg leading-relaxed text-stone">
           <p class="dropcap">
-            The one command above already connects the client you ran it for. For Claude Code and Codex, install <a href="https://github.com/cirwel/unitares-governance-plugin" class="font-mono text-base">unitares-governance-plugin</a> to wire MCP, session hooks, skills, and advisory per-file edit leases (in Codex, also trust the bundled hooks under <code>/hooks</code> before starting a new session).
+            The registration commands above connect the client you ran them for. For Claude Code and Codex, <a href="https://github.com/cirwel/unitares-governance-plugin" class="font-mono text-base">unitares-governance-plugin</a> wires MCP, session hooks, skills, and advisory per-file edit leases on its own (skip <code>claude mcp add</code> and <code>codex mcp add</code> when using the plugin so tools are not listed twice; in Codex, also trust the bundled hooks under <code>/hooks</code> before starting a new session). Antigravity pairs the direct entry above with the plugin's hook installer.
           </p>
           <p>
-            The same server answers Codex, Claude Code, Cursor, Goose, Hermes, hosted connectors, and custom hosts. Add it the way that client adds any HTTP MCP server:
+            The same server answers Antigravity, Claude Code, Codex, Cursor, Goose, Hermes, hosted connectors, and custom hosts. Add it the way that client adds any HTTP MCP server:
           </p>
         </div>
 

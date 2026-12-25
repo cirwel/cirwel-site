@@ -6,7 +6,7 @@ import Plate from '../components/Plate.astro';
 import Tailpiece from '../components/Tailpiece.astro';
 
 // The server README's install command, verbatim; src/data/claims.json pins it.
-const oneCommand = 'claude mcp add unitares -- uvx unitares';
+const oneCommand = 'uvx unitares';
 
 // One real record from the deployment, shown as the home page's figure plate
 // (EDITORIAL.md §6). The section renders only when src/data/example-record.json
@@ -35,10 +35,10 @@ const example = Object.values(exampleModules)[0] as
         one record.
       </h1>
       <p class="text-xl md:text-2xl leading-relaxed text-ink max-w-prose reveal reveal-3">
-        Your AI agents in Claude Code, Codex, Hermes, or any MCP client share one record of what they found, what was corrected, what was challenged, and what the tests showed. It survives restarts.
+        Your AI agents in Claude Code, Codex, Antigravity, Hermes, or any MCP client share one record of what they found, what was corrected, what was challenged, and what the tests showed. It survives restarts.
       </p>
       <p class="text-lg md:text-xl leading-relaxed text-stone max-w-prose reveal reveal-3 mt-4">
-        For Claude Code and Codex, the companion plugin adds advisory per-file edit leases: short-lived file claims that cooperating sessions check before editing, working beside Git, handoff notes, and scratchpads.
+        For Claude Code, Codex, and Antigravity, the companion plugin adds advisory per-file edit leases: short-lived file claims that cooperating sessions check before editing, working beside Git, handoff notes, and scratchpads.
       </p>
       <nav aria-label="Ways into UNITARES" class="mt-10 flex flex-wrap items-baseline gap-x-8 gap-y-4 reveal reveal-4">
         <a href="#install" class="cta">Install</a>
@@ -52,7 +52,7 @@ const example = Object.values(exampleModules)[0] as
       <dl class="grid grid-cols-2 md:grid-cols-4 gap-6 text-base">
         <div><dt class="label text-stone mb-1">Open source</dt><dd><a href="https://github.com/cirwel/unitares">Apache 2.0</a></dd></div>
         <div><dt class="label text-stone mb-1">Self-hosted</dt><dd>on your own infrastructure</dd></div>
-        <div><dt class="label text-stone mb-1">Works with</dt><dd>Claude Code, Codex, Hermes Agent, any MCP client</dd></div>
+        <div><dt class="label text-stone mb-1">Works with</dt><dd>Claude Code, Codex, Antigravity, Hermes Agent, any MCP client</dd></div>
         <div><dt class="label text-stone mb-1">In use</dt><dd>since November 2025 <span class="text-stone">· CIRWEL's long-running development environment</span></dd></div>
       </dl>
     </section>
@@ -121,7 +121,7 @@ const example = Object.values(exampleModules)[0] as
       <h2 class="display text-3xl md:text-4xl mb-6 leading-tight">Install</h2>
       <div class="runcmd max-w-prose"><span class="prompt">$</span><span class="cmd">{oneCommand}</span></div>
       <p class="text-base text-stone mt-4 mb-8 max-w-prose">
-        Adds UNITARES to Claude Code on macOS or Linux (on Windows, inside WSL). The first agent starts the server, with its own database and nothing to set up, and later agents on the machine share it. If UNITARES already runs there, it joins that one. Needs <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>, which fetches Python for you. Codex and other MCP clients: see the <a href="https://github.com/cirwel/unitares#install">README</a>.
+        Runs UNITARES as a local (stdio) MCP server command on macOS or Linux (on Windows, inside WSL), or register it directly with <code>agy mcp add unitares -- uvx unitares</code>, <code>claude mcp add unitares -- uvx unitares</code>, or <code>codex mcp add unitares -- uvx unitares</code>. The first agent starts the server, with its own database and nothing to set up, and later agents on the machine share it. If UNITARES already runs there, it joins that one. Needs <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>, which fetches Python for you. More options in the <a href="https://github.com/cirwel/unitares#install">README</a>.
       </p>
       <p class="text-base text-stone max-w-prose">
         <a href="/build#run">Setup details</a> · <a href="/ecosystem">How it fits together</a> · <a href="/research">Research</a> · <a href="mailto:founder@cirwel.org">founder@cirwel.org</a>

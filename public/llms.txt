@@ -51,7 +51,7 @@ The server keeps the record needed to answer, for any piece of agent work:
 - [Client capability matrix](https://raw.githubusercontent.com/cirwel/unitares/master/docs/integration/CLIENT_CAPABILITY_MATRIX.md): what direct MCP, host plugins, adapters, and the resident runtime do and do not automate
 - [Tool reference](https://raw.githubusercontent.com/cirwel/unitares/master/docs/dev/TOOL_REFERENCE.md): every tool, its identity requirement, and its other names
 - [Python SDK](https://raw.githubusercontent.com/cirwel/unitares/master/agents/sdk/README.md)
-- [Governance plugin for Codex and Claude Code](https://github.com/cirwel/unitares-governance-plugin)
+- [Governance plugin for Claude Code, Codex, and Antigravity](https://github.com/cirwel/unitares-governance-plugin)
 - [Host adapter for Hermes Agent and OpenAI-compatible clients](https://github.com/cirwel/unitares-host-adapter)
 
 ## Concepts
