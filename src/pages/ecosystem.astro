@@ -63,7 +63,7 @@ import fig5Svg from '../../public/sketches/fig-5-identity-lineage.svg?raw';
         </p>
         <div class="space-y-5 text-lg leading-relaxed text-stone max-w-prose">
           <p class="dropcap">
-            The core owns identity, provenance, shared knowledge, review, outcomes, audit, policy, and coordination. The public SDK is the contract agents depend on. Claude Code, Codex, Antigravity, Hermes, a custom runtime, or the optional first-party userland speak to that same contract.
+            The core owns identity, provenance, shared knowledge, review, outcomes, audit, policy, and coordination. The public SDK is the contract agents depend on. Claude Code, Codex, Antigravity, Gemini CLI, Hermes, a custom runtime, or the optional first-party userland speak to that same contract.
           </p>
         </div>
 
@@ -129,7 +129,7 @@ import fig5Svg from '../../public/sketches/fig-5-identity-lineage.svg?raw';
       <div class="col-span-12 lg:col-span-9">
         <h2 class="display text-3xl md:text-5xl mb-6 leading-tight max-w-prose">Advice, evidence, and authority stay separate.</h2>
         <div class="space-y-5 text-lg leading-relaxed text-stone max-w-prose">
-          <p class="dropcap">A check-in returns a recommended policy action: proceed, guide, or pause, with a named reason. Advisory consultation can add model evidence without becoming a decision. Structured review records disagreement and conditions rather than silently replacing the original author or directing agent.</p>
+          <p class="dropcap">A check-in returns a recommended policy action: proceed, guide, or pause, with a named reason. Advisory consultation via <code>consult</code> can add second opinions from another model family — Anthropic, OpenAI, Google, or a local model — without becoming a decision. Structured review records disagreement and conditions rather than silently replacing the original author or directing agent.</p>
           <p>By default a pause is recorded as a recommendation: the check-in proceeds and the server holds nothing. When the operator enables enforcement, a pause holds the agent's governed writes, and the recovery is recorded as its own event. What an agent does outside the server stays the host's responsibility.</p>
         </div>
       </div>
@@ -153,7 +153,9 @@ import fig5Svg from '../../public/sketches/fig-5-identity-lineage.svg?raw';
         <h2 class="display text-3xl md:text-5xl mb-6 leading-tight max-w-prose">What you can use from outside.</h2>
         <p class="text-lg leading-relaxed text-stone max-w-prose mb-10"><a href="/build" class="font-medium">The build page</a> is how to reach each of them.</p>
         <div class="space-y-10 max-w-prose">
-          <article><p class="label text-stone mb-3">Server</p><h3 class="display text-2xl mb-3 leading-tight">UNITARES Core</h3><p class="text-stone leading-relaxed"><a href="https://github.com/cirwel/unitares" class="font-mono text-base">cirwel/unitares</a> exposes MCP, REST, a dashboard, and the governance runtime.</p></article>
+          <article><p class="label text-stone mb-3">Server</p><h3 class="display text-2xl mb-3 leading-tight">UNITARES Core</h3><p class="text-stone leading-relaxed"><a href="https://github.com/cirwel/unitares" class="font-mono text-base">cirwel/unitares</a> exposes MCP, REST, a dashboard, cross-model <code>consult</code>, and the governance runtime.</p></article>
+          <article><p class="label text-stone mb-3">Companion plugin</p><h3 class="display text-2xl mb-3 leading-tight">UNITARES Governance Plugin</h3><p class="text-stone leading-relaxed"><a href="https://github.com/cirwel/unitares-governance-plugin" class="font-mono text-base">cirwel/unitares-governance-plugin</a> connects Claude Code, Codex, Antigravity, and ChatGPT to a UNITARES server with shared findings, advisory per-file edit leases, review, and session continuity.</p></article>
+          <article><p class="label text-stone mb-3">Host bindings</p><h3 class="display text-2xl mb-3 leading-tight">UNITARES Host Adapter</h3><p class="text-stone leading-relaxed"><a href="https://github.com/cirwel/unitares-host-adapter" class="font-mono text-base">cirwel/unitares-host-adapter</a> mounts UNITARES into Hermes Agent and OpenAI-compatible clients through a governance proxy.</p></article>
           <article><p class="label text-stone mb-3">Client contract</p><h3 class="display smcp text-2xl mb-3 leading-tight">unitares-sdk</h3><p class="text-stone leading-relaxed"><a href="https://pypi.org/project/unitares-sdk/" class="font-mono text-base">pip install unitares-sdk</a> gives custom agents the public identity, check-in, evidence, memory, and coordination interfaces.</p></article>
           <article><p class="label text-stone mb-3">Optional userland</p><h3 class="display text-2xl mb-3 leading-tight">UNITARES Resident</h3><p class="text-stone leading-relaxed"><a href="https://github.com/cirwel/unitares-resident" class="font-mono text-base">cirwel/unitares-resident</a> is the first-party userland, built on the same public contract.</p></article>
         </div>

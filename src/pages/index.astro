@@ -19,8 +19,8 @@ const example = Object.values(exampleModules)[0] as
   | undefined;
 ---
 <BaseLayout
-  title="UNITARES: Accountability infrastructure for long-running AI agents — CIRWEL Research"
-  description="Many agents, one record. UNITARES is self-hosted accountability infrastructure for long-running AI agents: independent runtimes share one operator-controlled record of who did what, what evidence backed it, who reviewed it, and what happened next."
+  title="UNITARES — open-source MCP server for shared agent memory & cross-model review — CIRWEL Research"
+  description="Many agents, one record. Accountability infrastructure for long-running AI agents: an open-source, self-hosted MCP server where Anthropic, OpenAI, Google, and local agents share findings, advisory edit leases, cross-model review, and recorded outcomes."
 >
   <PageHeader currentPath="/" />
 
@@ -35,7 +35,7 @@ const example = Object.values(exampleModules)[0] as
         one record.
       </h1>
       <p class="text-xl md:text-2xl leading-relaxed text-ink max-w-prose reveal reveal-3">
-        Your AI agents in Claude Code, Codex, Antigravity, Hermes, or any MCP client share one record of what they found, what was corrected, what was challenged, and what the tests showed. It survives restarts.
+        Your AI agents in Claude Code, Codex, Antigravity, Gemini CLI, Hermes, or any MCP client share one record of what they found, what was corrected, what was challenged, and what the tests showed. It survives restarts.
       </p>
       <p class="text-lg md:text-xl leading-relaxed text-stone max-w-prose reveal reveal-3 mt-4">
         For Claude Code, Codex, and Antigravity, the companion plugin adds advisory per-file edit leases: short-lived file claims that cooperating sessions check before editing, working beside Git, handoff notes, and scratchpads.
@@ -52,7 +52,7 @@ const example = Object.values(exampleModules)[0] as
       <dl class="grid grid-cols-2 md:grid-cols-4 gap-6 text-base">
         <div><dt class="label text-stone mb-1">Open source</dt><dd><a href="https://github.com/cirwel/unitares">Apache 2.0</a></dd></div>
         <div><dt class="label text-stone mb-1">Self-hosted</dt><dd>on your own infrastructure</dd></div>
-        <div><dt class="label text-stone mb-1">Works with</dt><dd>Claude Code, Codex, Antigravity, Hermes Agent, any MCP client</dd></div>
+        <div><dt class="label text-stone mb-1">Works with</dt><dd>Claude Code, Codex, Antigravity, Gemini CLI, Hermes Agent, any MCP client</dd></div>
         <div><dt class="label text-stone mb-1">In use</dt><dd>since November 2025 <span class="text-stone">· CIRWEL's long-running development environment</span></dd></div>
       </dl>
     </section>
@@ -102,7 +102,7 @@ const example = Object.values(exampleModules)[0] as
         </div>
         <div class="reg-col" role="listitem">
           <h3 class="reg-q">What happened?</h3>
-          <p class="reg-body">Test results are recorded against the check-in that predicted them.</p>
+          <p class="reg-body">Test and task results are recorded with their source: an agent's own report stays a claim, while server-observed or external results count as evidence.</p>
           <a href="/build#loop" class="reg-link">The loop</a>
         </div>
         <div class="reg-col" role="listitem">
@@ -113,6 +113,17 @@ const example = Object.values(exampleModules)[0] as
       </div>
       <p class="text-lg leading-relaxed text-stone max-w-prose mt-10">
         It runs beside evals, guardrails, and sandboxes.
+      </p>
+    </section>
+
+    <!-- ASK ANOTHER MODEL: cross-model second opinions via consult -->
+    <section id="consult" class="py-12 border-t border-sepia">
+      <h2 class="display text-3xl md:text-4xl mb-6 leading-tight">Ask another model</h2>
+      <p class="text-lg leading-relaxed text-ink max-w-prose">
+        Before committing to a plan or a diff, an agent can call <code>consult</code> to ask a different model — across Anthropic (Claude), OpenAI (Codex), Google (Antigravity and Gemini), or a local model — and get each answer back separately in the same session.
+      </p>
+      <p class="text-base leading-relaxed text-stone mt-4 max-w-prose">
+        Questions stay on local models by default unless the call explicitly allows an outside model. With <code>uvx unitares</code>, it can ask the Claude, Codex, and Antigravity command-line tools already signed in on your machine, using your existing plans. <a href="https://github.com/cirwel/unitares/blob/master/docs/guides/CONSULT.md">See a real answer and setup</a>.
       </p>
     </section>
 

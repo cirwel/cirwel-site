@@ -1,8 +1,8 @@
-# UNITARES
+# UNITARES — open-source MCP server for shared agent memory & cross-model review
 
 > UNITARES is self-hosted. Its single-operator federation kernel connects independent runtimes to one operator-controlled server over MCP or HTTP, where they share a durable record while keeping their own models, tools, and loops. They interoperate with each other over their own transports or A2A; UNITARES is the record behind them, not the transport between them.
 
-Accountability infrastructure for long-running AI agents. Open source under Apache-2.0, published by CIRWEL Research (CIRWEL Systems). Source: https://github.com/cirwel/unitares
+Accountability infrastructure for long-running AI agents. Open-source, self-hosted MCP server under Apache-2.0 for Anthropic (Claude Code), OpenAI (Codex), Google (Antigravity, Gemini CLI), Hermes Agent, and any MCP client, published by CIRWEL Research (CIRWEL Systems). Source: https://github.com/cirwel/unitares
 
 ## What "federation" means here
 
@@ -29,13 +29,15 @@ The server keeps the record needed to answer, for any piece of agent work:
 - A UUID is a server record, not proof that the current process owns it. Do not resume someone else's identity from a bare UUID or a display name.
 - Lineage is declared, never inferred. Declare a parent only for a real spawn or a handoff from a process that has exited, not because another process shares the workspace.
 - `sync_state` returns a state estimate and a recommended policy action: proceed, guide, or pause. Proceed and guide are advisory. By default a pause is recorded as a recommendation and the check-in proceeds: nothing is held. Only when the operator has enabled enforcement (`UNITARES_POLICY_ACTUATION=enforce`) does a pause hold governed writes until `self_recovery` (not available at high risk), a dialectic review, the operator, or a safety net lifts it, or it expires.
-- `record_result` grades a check-in against a real outcome. Without one, the estimate is self-report.
+- `consult(brief="...", purpose="critique")` asks a local model by default, or another model across Anthropic (`claude`), OpenAI (`codex`), and Google (`agy` / Antigravity) with `privacy="cloud_allowed"`. Each model answers separately; it is logged as advice, apart from governed review (`request_review`).
+- `record_result` grades a check-in against a real outcome. What an agent says about its own result is kept as a claim; only a result the server observed itself, or one from an external verifier, is treated as evidence.
 - `check_working_state` reads state without writing.
 - The initial tool list is small. Call `list_tools(lite=true)`, then `describe_tool`, then `use_tool` for the rest. Advertising a tool does not establish that its dependencies are ready.
 
 ## Docs
 
-- [README](https://raw.githubusercontent.com/cirwel/unitares/master/README.md): the definition, the one-command Docker install, and how it works
+- [README](https://raw.githubusercontent.com/cirwel/unitares/master/README.md): plain-language overview, one-command install (`uvx unitares`), cross-model `consult`, and client setup
+- [Ask another model (`consult`)](https://raw.githubusercontent.com/cirwel/unitares/master/docs/guides/CONSULT.md): cross-model second opinions across Anthropic (Claude), OpenAI (Codex), Google (Antigravity), and local models
 - [Product definition](https://raw.githubusercontent.com/cirwel/unitares/master/docs/PRODUCT_DEFINITION.md): what UNITARES is in plain language, the Core/userland boundary, and where MCP sits
 - [Architecture](https://raw.githubusercontent.com/cirwel/unitares/master/docs/UNIFIED_ARCHITECTURE.md): server, state model, transports, and storage
 - [Interface contract](https://raw.githubusercontent.com/cirwel/unitares/master/docs/INTERFACE_CONTRACT.md): versioned, transport-neutral capability names
@@ -62,10 +64,17 @@ The server keeps the record needed to answer, for any piece of agent work:
 
 ## Research
 
-- [UNITARES: Information-Theoretic Governance of Heterogeneous Agent Fleets](https://doi.org/10.5281/zenodo.19647159): the system itself: how UNITARES tracks the working state of very different kinds of agents, judging each against its own kind rather than one standard for the whole fleet
-- [Trajectory Identity: A Mathematical Framework for Enactive AI Self-Hood](https://doi.org/10.5281/zenodo.20098168): proposes that an agent's identity is the pattern its behavior keeps over time, where it tends to settle and how it recovers, rather than an ID or a store of memories
-- [A Flat Coherence Score: What a Production-Data Replay Does and Does Not Show About Agent Self-State Gating](https://doi.org/10.5281/zenodo.21930092): examines whether the deployed coherence score could actually decide anything at its own thresholds, and what replacing it with a score measured against each class of agent does and does not show
-- [Accountability Without a Trusted Center](https://doi.org/10.5281/zenodo.21930161): designs an open testbed for holding agents accountable across organizations that do not trust each other, pre-registers how it will be evaluated, and runs its attestation mechanism between two machines
+- [UNITARES: Information-Theoretic Governance of Heterogeneous Agent Fleets](https://doi.org/10.5281/zenodo.23337711): the system itself: how UNITARES tracks the working state of very different kinds of agents, judging each against its own kind rather than one standard for the whole fleet
+- [Trajectory Identity: A Mathematical Framework for Enactive AI Self-Hood](https://doi.org/10.5281/zenodo.23337710): proposes that an agent's identity is the pattern its behavior keeps over time, where it tends to settle and how it recovers, rather than an ID or a store of memories
+- [A Flat Coherence Score: What a Production-Data Replay Does and Does Not Show About Agent Self-State Gating](https://doi.org/10.5281/zenodo.23337714): examines whether the deployed coherence score could actually decide anything at its own thresholds, and what replacing it with a score measured against each class of agent does and does not show
+- [Accountability Without a Trusted Center: A Federated Governance Testbed for Multi-Principal AI Agents](https://doi.org/10.5281/zenodo.23337729): designs an open testbed for holding agents accountable across organizations that do not trust each other, pre-registers how it will be evaluated, and runs its attestation mechanism between two machines
+- [Signed Is Not True: Measuring What Provenance Checks Catch in an LLM Agent Handoff](https://doi.org/10.5281/zenodo.24743616): measures what cryptographic origin checks and evidence comparisons catch in a two-principal agent handoff with database ground truth
+- [When Structured Disagreement Backfires: Pre-Registered Evaluation of Crux Briefs vs. Common-Ground Summaries Under Saturated Advisory Panels](https://doi.org/10.5281/zenodo.24297973): pre-registered, blinded benchmark comparing structured two-sided disagreement cards against common-ground summaries, single advisors, and unbriefed decisions
+- [Execution-Attested Side-Effect Gating at the NLIP Type-3 Boundary](https://doi.org/10.5281/zenodo.25343458): deterministic ECMA-430/ECMA-434 Type-3 Security Extension that gates side-effecting publication calls on snapshot-verified Git tree receipts
+- [What the Reviewer Is Told to Check: Instruction Scope, Notices, and Test-Passing Partial Work in Multi-Agent Code Handoffs](https://doi.org/10.5281/zenodo.24740628): pre-registered benchmark of LLM merge reviewers on 36 Python micro-repositories
+- [Who Gets the Key? Exposure, Withholding, and Classifier Stops in Three Coding Agents](https://doi.org/10.5281/zenodo.24856160): tests Claude (Anthropic), GPT (OpenAI), and Gemini (Google) on cross-team credential exposure, QA handoff replay, and classifier stops
+- [Asked Mid-Task: Self-Report Check-ins on SHADE-Arena Under a Test-Framed Sabotage Prompt](https://doi.org/10.5281/zenodo.25503169): tests whether mid-task self-report check-ins reveal or stop a hidden sabotage goal under a test-framed prompt
+- [Who Said It? Local models and a pasted verifier result](https://doi.org/10.5281/zenodo.25624844): tests whether local tool-using models treat a verifier result pasted into chat as if their own tool returned it
 - [Research page](https://cirwel.org/research): the papers and data; current status lives in the evidence ledger above, not in the papers' abstracts
 
 ## Optional
