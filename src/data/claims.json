@@ -222,9 +222,9 @@
       "source": "mcp-clients",
       "must_contain": [
         "http://localhost:8767/mcp/",
-        "Any client that supports Streamable HTTP MCP"
+        "Any Streamable HTTP MCP client"
       ],
-      "why": "This page hands a reader a port and a path to paste into a config file. A wrong one costs them an afternoon, and the client-neutrality sentence is what licenses printing the config without naming a vendor."
+      "why": "This page hands a reader a port and a path to paste into a config file. A wrong one costs them an afternoon, and the client-neutrality phrase (cirwel/unitares#3644) is what licenses printing the config without naming a vendor."
     },
     {
       "id": "build-entry-point",
