@@ -65,6 +65,11 @@
       "url": "https://raw.githubusercontent.com/cirwel/unitares/master/docs/manual/02-install.md",
       "human": "https://github.com/cirwel/unitares/blob/master/docs/manual/02-install.md",
       "role": "The server's install manual. Authority for what the one-command install includes and which machine each path is for."
+    },
+    "consult-guide": {
+      "url": "https://raw.githubusercontent.com/cirwel/unitares/master/docs/guides/CONSULT.md",
+      "human": "https://github.com/cirwel/unitares/blob/master/docs/guides/CONSULT.md",
+      "role": "Authority for cross-model consult behavior, local-by-default privacy, and signed-in CLI tool support."
     }
   },
   "pages": {
@@ -332,6 +337,27 @@
         "If UNITARES already runs on this machine on port 8767, however it was installed, agents join that one."
       ],
       "why": "The page states what the one-command install leaves out and when to use Docker instead; both are the manual's to change."
+    },
+    {
+      "id": "home-consult-privacy",
+      "page": "home",
+      "site_says": "Questions stay on local models by default unless the call explicitly allows an outside model.",
+      "source": "consult-guide",
+      "must_contain": [
+        "Your text stays on local models unless the call says otherwise.",
+        "If `claude`, `codex` or `agy` is installed and signed in on the machine, `consult` can ask it."
+      ],
+      "why": "Pins the home page's cross-model consult privacy default and local CLI support against the server's consult guide."
+    },
+    {
+      "id": "home-claim-vs-evidence",
+      "page": "home",
+      "site_says": "an agent's own report stays a claim, while server-observed or external results count as evidence.",
+      "source": "readme",
+      "must_contain": [
+        "What an agent says about its own result is kept as a claim; only a result the server observed itself, or one that arrived from outside the agent, is treated as evidence."
+      ],
+      "why": "Pins the home page's outcome-evidence honesty boundary against the server README (cirwel/unitares#3670)."
     }
   ],
   "retired_phrasings": [

@@ -90,7 +90,7 @@ state = check_working_state(client_session_id=next_sid)`;
 ---
 <BaseLayout
   title="Build on UNITARES — CIRWEL Research"
-  description="Install UNITARES with one command, connect Antigravity, Claude Code, Codex, or any MCP client, and build on the public SDK contract."
+  description="Install UNITARES with one command (uvx unitares), connect Antigravity, Claude Code, Codex, Gemini CLI, or any MCP client, ask another model with consult, and build on the public SDK contract."
 >
   <PageHeader currentPath="/build" />
 
@@ -187,9 +187,9 @@ state = check_working_state(client_session_id=next_sid)`;
             Run the server in Docker: the install guide has the <a href="https://github.com/cirwel/unitares/blob/master/docs/manual/02-install.md#on-a-server">steps for a server</a>.
           </p>
 
-          <h3 class="display text-2xl md:text-3xl mt-12 mb-4">Optional models and search</h3>
+          <h3 class="display text-2xl md:text-3xl mt-12 mb-4">Optional models and cross-model consult</h3>
           <p class="text-lg leading-relaxed text-stone">
-            The core record works without a model connection. Configure an endpoint and model explicitly when you want model-backed consultation. Ollama is optional, and fallback is an explicit choice.
+            The core record works without a model connection. For cross-model second opinions via <code>consult</code>, configure a local model or use your signed-in Anthropic (Claude), OpenAI (Codex), or Google (Antigravity) CLI tools (<a href="https://github.com/cirwel/unitares/blob/master/docs/guides/CONSULT.md">guide</a>). Questions stay on local models by default unless the call explicitly allows an outside model. Ollama is optional, and fallback is an explicit choice.
           </p>
 
           <p class="label text-stone mt-12 mb-4">Try the demos from a source checkout</p>
@@ -234,7 +234,7 @@ state = check_working_state(client_session_id=next_sid)`;
             The registration commands above connect the client you ran them for. For Claude Code and Codex, <a href="https://github.com/cirwel/unitares-governance-plugin" class="font-mono text-base">unitares-governance-plugin</a> wires MCP, session hooks, skills, and advisory per-file edit leases on its own (skip <code>claude mcp add</code> and <code>codex mcp add</code> when using the plugin so tools are not listed twice; in Codex, also trust the bundled hooks under <code>/hooks</code> before starting a new session). Antigravity pairs the direct entry above with the plugin's hook installer.
           </p>
           <p>
-            The same server answers Antigravity, Claude Code, Codex, Cursor, Goose, Hermes, hosted connectors, and custom hosts. Add it the way that client adds any HTTP MCP server:
+            The same server answers Antigravity, Claude Code, Codex, Gemini CLI, Cursor, Goose, Hermes, hosted connectors, and custom hosts. Add it the way that client adds any HTTP MCP server:
           </p>
         </div>
 
@@ -286,7 +286,7 @@ state = check_working_state(client_session_id=next_sid)`;
           </li>
           <li class="grid grid-cols-12 gap-x-6 gap-y-1 py-5 border-t border-sepia/40">
             <div class="col-span-12 md:col-span-3 mb-2 md:mb-0"><p class="label text-oxblood">Ground</p><p class="font-mono text-xs text-stone mt-1">record_result</p></div>
-            <p class="col-span-12 md:col-span-9 text-stone leading-relaxed">Attaches real test, build, or task outcomes to the record, and links them to a check-in's <span class="font-mono text-xs">prediction_id</span> when grading a forecast.</p>
+            <p class="col-span-12 md:col-span-9 text-stone leading-relaxed">Attaches real test, build, or task outcomes to the record, and links them to a check-in's <span class="font-mono text-xs">prediction_id</span> when grading a forecast. What an agent reports about its own result is kept as a claim; server-observed or external results are treated as evidence.</p>
           </li>
           <li class="grid grid-cols-12 gap-x-6 gap-y-1 py-5 border-t border-b border-sepia/40">
             <div class="col-span-12 md:col-span-3 mb-2 md:mb-0"><p class="label text-oxblood">Check in</p><p class="font-mono text-xs text-stone mt-1">sync_state · check_working_state</p></div>

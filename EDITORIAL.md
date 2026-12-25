@@ -41,8 +41,8 @@ Headline (display only; the site's, not the README's):
 Plain lead (the site's, not the README's; the home hero's two lines under the
 headline):
 
-> Your AI agents in Claude Code, Codex, Antigravity, Hermes, or any MCP client
-> share one record of what they found, what was corrected, what was
+> Your AI agents in Claude Code, Codex, Antigravity, Gemini CLI, Hermes, or any
+> MCP client share one record of what they found, what was corrected, what was
 > challenged, and what the tests showed. It survives restarts.
 >
 > For Claude Code, Codex, and Antigravity, the companion plugin adds advisory
@@ -50,8 +50,12 @@ headline):
 > check before editing, working beside Git, handoff notes, and scratchpads.
 
 Where each goes: the headline is the home hero and the share card; the plain
-lead follows the headline on the home page; the tagline is the page title,
-the JSON-LD description, the share card subline, and the `og:image:alt`; the
+lead follows the headline on the home page; the home page title pairs UNITARES
+with its product category (`UNITARES — open-source MCP server for shared agent
+memory & cross-model review — CIRWEL Research`, per KG `operator-decision`
+`2026-12-25T08:59:27.519850+00:00`, to disambiguate UNITARES from UN's UNITAR
+in search engines and LLMs); the tagline stays in the meta description, the
+JSON-LD description, the share card subline, and the `og:image:alt`; the
 definition's three sentences sit together, in order, in the home page's "In
 precise terms" block, where "federation" and "kernel" are both defined. In
 that block the second sentence's opening "Its" becomes "The UNITARES"; no
