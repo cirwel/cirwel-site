@@ -80,6 +80,7 @@ The server keeps the record needed to answer, for any piece of agent work:
 ## Optional
 
 - [Documentation index](https://raw.githubusercontent.com/cirwel/unitares/master/docs/README.md)
+- [Public site overview](https://cirwel.github.io/unitares/): interactive demo, decision-retrieval case study, and glossary viewer
 - [Operator manual](https://raw.githubusercontent.com/cirwel/unitares/master/docs/manual/README.md)
 - [Troubleshooting](https://raw.githubusercontent.com/cirwel/unitares/master/docs/guides/TROUBLESHOOTING.md)
 - [Public dataset](https://huggingface.co/datasets/hikewa/unitares-eisv-trajectories)
