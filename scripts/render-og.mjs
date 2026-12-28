@@ -19,7 +19,7 @@ const html = `<!doctype html><meta charset="utf-8"><style>
 @font-face{font-family:'Bodoni Moda Variable';font-style:italic;font-weight:400 900;src:url(${f('@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-opsz-italic.woff2')}) format('woff2-variations')}
 @font-face{font-family:'JetBrains Mono';font-weight:500;src:url(${f('@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2')}) format('woff2')}
 @font-face{font-family:'JetBrains Mono';font-weight:400;src:url(${f('@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2')}) format('woff2')}
-html,body{margin:0;background:#F5F1E8}svg{display:block}
+html,body{margin:0;background:#15110D}svg{display:block}
 </style><body>${svg}</body>`;
 
 const launch = process.env.CHROME ? { executablePath: process.env.CHROME } : {};
