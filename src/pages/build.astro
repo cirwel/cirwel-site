@@ -13,6 +13,7 @@ const oneCommandUvx = 'uvx unitares';
 const oneCommandAgy = 'agy mcp add unitares -- uvx unitares';
 const oneCommand = 'claude mcp add unitares -- uvx unitares';
 const oneCommandCodex = 'codex mcp add unitares -- uvx unitares';
+const oneCommandHermes = 'hermes plugins install cirwel/unitares-host-adapter';
 const mcpHttp = `{
   "mcpServers": {
     "unitares": {
@@ -90,7 +91,7 @@ state = check_working_state(client_session_id=next_sid)`;
 ---
 <BaseLayout
   title="Build on UNITARES — CIRWEL Research"
-  description="Install UNITARES with one command (uvx unitares), connect Antigravity, Claude Code, Codex, Gemini CLI, or any MCP client, ask another model with consult, and build on the public SDK contract."
+  description="Install UNITARES with one command (uvx unitares), connect Antigravity, Claude Code, Codex, Hermes Agent, Gemini CLI, or any MCP client, ask another model with consult, and build on the public SDK contract."
 >
   <PageHeader currentPath="/build" />
 
@@ -173,6 +174,11 @@ state = check_working_state(client_session_id=next_sid)`;
             <span class="cmd">{oneCommandCodex}</span>
             <span class="note">Codex</span>
           </div>
+          <div class="runcmd mt-4">
+            <span class="prompt">$</span>
+            <span class="cmd">{oneCommandHermes}</span>
+            <span class="note">Hermes Agent lifecycle plugin</span>
+          </div>
           <div class="space-y-5 text-lg leading-relaxed text-stone mt-8">
             <p class="dropcap">
               The first agent starts the server and later ones share it. If UNITARES already runs on this machine on port 8767, however it was installed, agents join that one.
@@ -231,7 +237,7 @@ state = check_working_state(client_session_id=next_sid)`;
 
         <div class="max-w-prose space-y-5 text-lg leading-relaxed text-stone">
           <p class="dropcap">
-            The registration commands above connect the client you ran them for. For Claude Code and Codex, <a href="https://github.com/cirwel/unitares-governance-plugin" class="font-mono text-base">unitares-governance-plugin</a> wires MCP, session hooks, skills, and advisory per-file edit leases on its own (skip <code>claude mcp add</code> and <code>codex mcp add</code> when using the plugin so tools are not listed twice; in Codex, also trust the bundled hooks under <code>/hooks</code> before starting a new session). Antigravity pairs the direct entry above with the plugin's hook installer.
+            The registration commands above connect the client you ran them for. For Claude Code and Codex, <a href="https://github.com/cirwel/unitares-governance-plugin" class="font-mono text-base">unitares-governance-plugin</a> wires MCP, session hooks, skills, and advisory per-file edit leases on its own (skip <code>claude mcp add</code> and <code>codex mcp add</code> when using the plugin so tools are not listed twice; in Codex, also trust the bundled hooks under <code>/hooks</code> before starting a new session). Antigravity pairs the direct entry above with the plugin's hook installer. Hermes Agent installs its lifecycle plugin via <a href="https://github.com/cirwel/unitares-host-adapter" class="font-mono text-base">unitares-host-adapter</a>, and can also add the HTTP MCP entry below when you want Hermes to call UNITARES tools directly.
           </p>
           <p>
             The same server answers Antigravity, Claude Code, Codex, Gemini CLI, Cursor, Goose, Hermes, hosted connectors, and custom hosts. Add it the way that client adds any HTTP MCP server:
