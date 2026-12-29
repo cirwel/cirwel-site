@@ -70,6 +70,18 @@ try {
       assert(!result.wrappedLink, `Wrapped header link on ${where}`);
       if (file === 'index.html') {
         assert.equal(result.titleRows, 2, `Headline on ${where}`);
+        // With reduced motion the hidden running head still occupies the top row.
+        await page.locator('#example').evaluate(el => scrollBy(0, el.getBoundingClientRect().top + 180));
+        await page.waitForSelector('#running-head.is-shown');
+        await page.evaluate(() => scrollTo(0, 0));
+        await page.waitForSelector('#running-head.is-shown', { state: 'detached' });
+        for (const control of ['.brand', '#impression']) {
+          const reachable = await page.locator(control).evaluate(el => {
+            const { x, y, width, height } = el.getBoundingClientRect();
+            return el.contains(document.elementFromPoint(x + width / 2, y + height / 2));
+          });
+          assert(reachable, `Blocked ${control} after scrolling on ${where}`);
+        }
         assert(result.readings.length > 0, 'Missing selected papers');
         for (const path of result.readings) assert(files.includes(path.slice(1)), `Missing ${path}`);
       }
