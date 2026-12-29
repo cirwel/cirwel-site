@@ -178,12 +178,13 @@ night, Bodoni Moda display over EB Garamond text with JetBrains Mono for data,
 hairlines and no cards. The palette lives in `tailwind.config.mjs` and
 `src/styles/global.css`. `cirwel.github.io` mirrors the colors and checks the mirror.
 
-Use the type scale in `src/styles/global.css`. Headings get their size from
-their level, paragraphs inherit body type, and `.lead`, `.label`, and `.note`
+Use the type scale in `src/styles/global.css`. Use the cover and paper title
+variants for those page types. Let other headings and paragraphs inherit
+their sizes. The classes `.lead`, `.label`, and `.note`
 cover introductions, labels, and secondary text. Use `PageIntro` for a title
 with references, `Chapter` for numbered sections, and `PaperList` for a
-bibliography. Set shared sizes and spacing there so a new section matches
-its neighbors.
+bibliography. Keep component layout in its scoped styles and use utilities
+for local spacing.
 
 Ornament must be load-bearing. Per page: one figure plate at most on the home
 page (a real record from the deployment where UNITARES itself captured the
@@ -209,7 +210,7 @@ renders it.
 - `node scripts/render-og.mjs` if the hero or tagline changed.
 - `python3 scripts/check-claims.py --self-test`, then the live check after
   deploy.
-- Build locally, run `node scripts/check-layout.mjs` (set `CHROME` to a browser
+- Build locally, run `npm run check:layout` (set `CHROME` to a browser
   executable if needed), and look at the home page at 390 px and 1440 px.
 - One PR per topic; the PR body names which of the sections above it touches.
 

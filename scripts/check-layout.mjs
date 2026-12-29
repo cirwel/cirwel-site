@@ -16,10 +16,12 @@ try {
   await page.route('**/*', route => {
     const url = new URL(route.request().url());
     if (url.origin !== 'https://cirwel.test') return route.abort();
-    return route.fulfill({ path: dist + url.pathname });
+    return route.fulfill({ path: resolve(dist, '.' + url.pathname) });
   });
 
   for (const width of [320, 390, 768, 1024, 1440]) {
+    const colorScheme = [768, 1440].includes(width) ? 'dark' : 'light';
+    await page.emulateMedia({ colorScheme });
     await page.setViewportSize({ width, height: 900 });
     const sizes = new Map();
     for (const file of files) {
@@ -36,6 +38,8 @@ try {
         return {
           overflow: document.documentElement.scrollWidth > innerWidth,
           missingAnchor: all('a[href^="#"]').find(a => !document.getElementById(a.hash.slice(1)))?.hash,
+          scheme: getComputedStyle(document.documentElement).colorScheme,
+          navLinks: nav.length,
           navRows: new Set(nav.map(a => a.offsetTop)).size,
           wrappedLink: nav.some(a => a.offsetHeight > parseFloat(getComputedStyle(a).lineHeight) * 2),
           titleRows: rows(document.querySelector('h1')),
@@ -49,6 +53,8 @@ try {
       const where = `${file} at ${width}px`;
       assert(!result.missingAnchor, `Missing ${result.missingAnchor} on ${where}`);
       assert(!result.overflow, `Horizontal overflow on ${where}`);
+      assert.equal(result.scheme, colorScheme, `Theme on ${where}`);
+      assert.equal(result.navLinks, width <= 640 ? 4 : 6, `Navigation links on ${where}`);
       assert.equal(result.navRows, 1, `Wrapped navigation on ${where}`);
       assert(!result.wrappedLink, `Wrapped header link on ${where}`);
       if (file === 'index.html') assert.equal(result.titleRows, 2, `Headline on ${where}`);
@@ -61,6 +67,13 @@ try {
       }
     }
     console.log(`${width}px — ${files.length} layouts checked`);
+  }
+
+  await page.emulateMedia({ media: 'print' });
+  for (const file of ['index.html', files.find(file => file.startsWith('papers/'))].filter(Boolean)) {
+    await page.goto('https://cirwel.test/' + file);
+    const size = await page.locator('h1').evaluate(el => parseFloat(getComputedStyle(el).fontSize));
+    assert(Math.abs(size * 0.75 - 28) < 0.01, `Unexpected print title size on ${file}`);
   }
 } finally {
   await browser.close();

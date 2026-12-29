@@ -40,7 +40,7 @@ const chapters = example ? ['II', 'III', 'IV', 'V'] : ['I', 'II', 'III', 'IV'];
           <a href="https://github.com/cirwel/unitares">GitHub <span aria-hidden="true">↗</span></a>
         </nav>
       </div>
-      {example && example.entries.length === 3 && <RecordFigure entries={example.entries} />}
+      {example && example.entries.length === 3 && <RecordFigure entries={example.entries} source={example.source_url} />}
     </section>
 
     <dl class="receipts" aria-label="The receipts">
@@ -54,8 +54,8 @@ const chapters = example ? ['II', 'III', 'IV', 'V'] : ['I', 'II', 'III', 'IV'];
       <Chapter id="example" number="I" label="Case record">
         <h2>One record, claim to outcome</h2>
         <ol class="case-record">
-          {example.entries.map((e) => (
-            <li>
+          {example.entries.map((e, i) => (
+            <li id={`record-${i + 1}`}>
               <p><span class="label text-oxblood">{e.kind}</span> <em class="text-stone">{e.who}</em></p>
               <p>{e.text}</p>
             </li>
@@ -139,7 +139,7 @@ const chapters = example ? ['II', 'III', 'IV', 'V'] : ['I', 'II', 'III', 'IV'];
     gap: 4%;
     padding-block: clamp(2.5rem, 4vw, 3.6rem);
   }
-  h1 { font-size: min(6.45vw, 5.65rem); }
+  .opening > div:only-child { grid-column: 1 / -1; max-width: var(--measure); margin-inline: auto; }
   h1 em { font-weight: 450; color: rgb(var(--c-oxblood)); }
   .actions span { color: rgb(var(--c-oxblood)); font-size: 0.85em; }
 
@@ -158,20 +158,21 @@ const chapters = example ? ['II', 'III', 'IV', 'V'] : ['I', 'II', 'III', 'IV'];
   li > :first-child { margin-bottom: 0.4rem; }
   li em { margin-left: 0.6rem; }
   .questions a { font-style: italic; color: rgb(var(--c-oxblood)); margin-left: 0.25rem; }
-  @media (max-width: 58rem) {
+  .case-record li:target { border-top-color: rgb(var(--c-oxblood)); }
+  @media (max-width: 60rem) {
     .opening { grid-template-columns: 1fr; gap: 2rem; }
     .opening > div { max-width: var(--measure); }
-    h1 { font-size: min(13.35vw, 4.8rem); }
     .receipts { grid-template-columns: 1fr 1fr; }
   }
-  @media (max-width: 22rem) {
-    .actions { font-size: var(--note); }
-    .actions a:not(.cta) span { display: none; }
-  }
-  @media (max-width: 39rem) {
+  @media (max-width: 40rem) {
     .actions { column-gap: 4vw; }
     .receipts { grid-template-columns: 1fr; gap: 1rem; }
-    .receipts > div { display: grid; grid-template-columns: 37% 1fr; }
+    .receipts > div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); column-gap: 0.75rem; }
     .receipts dt { padding-top: 0.22rem; }
+  }
+  @media (max-width: 23rem) {
+    .actions { font-size: var(--note); }
+    .actions a:not(.cta) span { display: none; }
+    .receipts > div { grid-template-columns: 1fr; }
   }
 </style>

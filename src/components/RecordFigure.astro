@@ -1,8 +1,9 @@
 ---
 /* Each lobe keys one entry in the source record. Draw a family of related
    trefoil curves at build time, repeating one third by rotational symmetry. */
-interface Props { entries: { kind: string }[] }
-const { entries } = Astro.props;
+interface Props { entries: { kind: string }[]; source: string }
+const { entries, source } = Astro.props;
+const pull = source.match(/\/pull\/(\d+)\/?$/)?.[1];
 const angles = [0, 120, 240];
 const strands = Array.from({ length: 37 }, (_, index) => {
   const u = index / 36;
@@ -24,54 +25,54 @@ const strands = Array.from({ length: 37 }, (_, index) => {
 });
 ---
 <figure>
-  <svg viewBox="-265 -250 530 490" aria-hidden="true" fill="none" stroke="currentColor">
-    <defs>
-      <g id="record-strands">
-        {strands.map(d => <path d={d} />)}
+  <div class="diagram">
+    <svg viewBox="-265 -250 530 490" aria-hidden="true" fill="none" stroke="currentColor">
+      <defs>
+        <g id="record-strands">
+          {strands.map(d => <path d={d} />)}
+        </g>
+        <path id="graduations" d="M0 -213v-6 M7.5 -213v-3 M15 -212.5v-3 M22.4 -212v-3 M29.7 -211v-3" />
+      </defs>
+      <g class="guides">
+        <circle r="213" />
+        <circle r="149" stroke-dasharray="2 4" />
+        <circle r="87" />
+        <path d="M-237 0H237 M0 -232V221" stroke-dasharray="4 5" />
+        {Array.from({length: 36}, (_, i) => <use href="#graduations" transform={`rotate(${i*10})`} />)}
       </g>
-      <path id="graduations" d="M0 -213v-6 M7.5 -213v-3 M15 -212.5v-3 M22.4 -212v-3 M29.7 -211v-3" />
-    </defs>
-    <g class="guides">
-      <circle r="213" />
-      <circle r="149" stroke-dasharray="2 4" />
-      <circle r="87" />
-      <path d="M-237 0H237 M0 -232V221" stroke-dasharray="4 5" />
-      {Array.from({length: 36}, (_, i) => <use href="#graduations" transform={`rotate(${i*10})`} />)}
-    </g>
-    <g class="knot" transform="rotate(16)">
-      {angles.map(a => <use href="#record-strands" transform={`rotate(${a})`} />)}
-    </g>
-    <g class="points">
-      <path d="M56 -195L88 -227H120 M141 147L172 178H201 M-198 52L-235 90V113"/>
-      <circle cx="56" cy="-195" r="4" />
-      <circle cx="141" cy="147" r="4" />
-      <circle cx="-198" cy="52" r="4" />
-    </g>
-    <g class="keys">
-      <text x="128" y="-221">{entries[0].kind}</text>
-      <text x="152" y="201">{entries[1].kind}</text>
-      <text x="-258" y="137">{entries[2].kind}</text>
-    </g>
-  </svg>
+      <g class="knot" transform="rotate(16)">
+        {angles.map(a => <use href="#record-strands" transform={`rotate(${a})`} />)}
+      </g>
+      <g class="points">
+        <path d="M56 -195L88 -227H120 M141 147L172 178H201 M-198 52L-235 90V113"/>
+        <circle cx="56" cy="-195" r="4" />
+        <circle cx="141" cy="147" r="4" />
+        <circle cx="-198" cy="52" r="4" />
+      </g>
+    </svg>
+    {entries.map((e, i) => <a href={`#record-${i + 1}`}>{e.kind}</a>)}
+  </div>
   <figcaption>
-    <a href="#example"><span class="label">Fig. I</span> One record, claim to outcome <span aria-hidden="true">↓</span></a>
+    <a href="#example"><span class="label">Fig. I</span> Read the case{pull && ` · PR #${pull}`} <span aria-hidden="true">↓</span></a>
   </figcaption>
 </figure>
 
 <style>
   figure { position: relative; width: 100%; max-width: 32rem; justify-self: center; }
-  a { text-decoration: none; }
-  a::after { content: ""; position: absolute; inset: 0; }
+  .diagram { position: relative; }
   svg { width: 100%; height: auto; color: rgb(var(--c-ink)); }
   .guides { stroke: rgb(var(--c-stone)); opacity: 0.68; stroke-width: 0.65; }
   .knot { stroke-width: 0.85; stroke: rgb(var(--c-oxblood)); }
   .points { stroke-width: 0.95; }
   .points circle { fill: currentColor; stroke: rgb(var(--c-cream)); stroke-width: 1.5; }
-  .keys { stroke: none; fill: currentColor; font: italic 21px theme(fontFamily.serif); }
+  a { text-decoration: none; }
+  a:is(:hover, :focus-visible) { text-decoration: underline; }
+  /* Keep the entry links at reading size and aligned with the three leaders. */
+  .diagram a { position: absolute; z-index: 1; font-style: italic; font-size: clamp(1rem, 1.45vw, 1.3rem); }
+  .diagram a:nth-of-type(1) { left: 74%; top: 4.7%; transform: translateY(-50%); }
+  .diagram a:nth-of-type(2) { right: 3%; top: 87.5%; }
+  .diagram a:nth-of-type(3) { left: 1%; top: 74.5%; }
   figcaption { text-align: center; font-size: var(--note); font-style: italic; }
+  figcaption a::after { content: ""; position: absolute; inset: 0; }
   figcaption span { color: rgb(var(--c-oxblood)); font-style: normal; margin-inline: 0.4rem; }
-  a:hover { text-decoration: underline; }
-  @media (max-width: 27rem) {
-    .keys { font-size: 25px; }
-  }
 </style>

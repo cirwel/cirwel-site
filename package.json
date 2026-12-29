@@ -13,6 +13,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "check:layout": "node scripts/check-layout.mjs",
     "og": "node scripts/render-og.mjs"
   },
   "dependencies": {
