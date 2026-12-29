@@ -38,6 +38,17 @@ try {
         return {
           overflow: document.documentElement.scrollWidth > innerWidth,
           missingAnchor: all('a[href^="#"]').find(a => !document.getElementById(a.hash.slice(1)))?.hash,
+          readings: all('#reading a[href^="/papers/"]').map(a => a.pathname + 'index.html'),
+          diagrams: all('.chapter figure.diagram').map(figure => {
+            const labels = [...figure.querySelectorAll('li span')];
+            const boxes = labels.map(el => el.getBoundingClientRect());
+            return {
+              id: figure.closest('section').id,
+              sizes: labels.map(el => parseFloat(getComputedStyle(el).fontSize)),
+              stacked: boxes.at(-1).top > boxes[0].bottom,
+              clipped: figure.scrollWidth > figure.clientWidth,
+            };
+          }),
           scheme: getComputedStyle(document.documentElement).colorScheme,
           navLinks: nav.length,
           navRows: new Set(nav.map(a => a.offsetTop)).size,
@@ -57,7 +68,33 @@ try {
       assert.equal(result.navLinks, width <= 640 ? 4 : 6, `Navigation links on ${where}`);
       assert.equal(result.navRows, 1, `Wrapped navigation on ${where}`);
       assert(!result.wrappedLink, `Wrapped header link on ${where}`);
-      if (file === 'index.html') assert.equal(result.titleRows, 2, `Headline on ${where}`);
+      if (file === 'index.html') {
+        assert.equal(result.titleRows, 2, `Headline on ${where}`);
+        // With reduced motion the hidden running head still occupies the top row.
+        await page.locator('#example').evaluate(el => scrollBy(0, el.getBoundingClientRect().top + 180));
+        await page.waitForSelector('#running-head.is-shown');
+        await page.evaluate(() => scrollTo(0, 0));
+        await page.waitForSelector('#running-head.is-shown', { state: 'detached' });
+        for (const control of ['.brand', '#impression']) {
+          const reachable = await page.locator(control).evaluate(el => {
+            const { x, y, width, height } = el.getBoundingClientRect();
+            return el.contains(document.elementFromPoint(x + width / 2, y + height / 2));
+          });
+          assert(reachable, `Blocked ${control} after scrolling on ${where}`);
+        }
+        assert(result.readings.length > 0, 'Missing selected papers');
+        for (const path of result.readings) assert(files.includes(path.slice(1)), `Missing ${path}`);
+      }
+      if (file === 'ecosystem/index.html') {
+        assert.deepEqual(result.diagrams.map(d => d.id), ['identity', 'knowledge']);
+        for (const d of result.diagrams) {
+          assert(d.sizes.every(size => size >= 16), `Small ${d.id} labels on ${where}`);
+          assert(!d.clipped, `Clipped ${d.id} diagram on ${where}`);
+          if (width <= 390 || width >= 1024) {
+            assert.equal(d.stacked, width <= 390, `Reflow of ${d.id} diagram on ${where}`);
+          }
+        }
+      }
       for (const name of ['Bodoni Moda Variable', 'EB Garamond Variable', 'JetBrains Mono']) {
         assert(result.fonts.includes(name), `Missing ${name} on ${where}`);
       }

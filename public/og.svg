@@ -1,54 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="'Bodoni Moda Variable', 'Bodoni Moda', Didot, Georgia, 'Times New Roman', serif">
-  <!-- Share card. Its text is set from the same three strings the site hero
-       uses (EDITORIAL.md): the headline, the tagline, the receipts. Rendered
-       to og.png with the house faces by scripts/render-og.mjs; viewed raw it
-       falls back to Georgia. Bistre ground, one accent: the site's night palette. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"
+     font-family="'Bodoni Moda Variable', Didot, Georgia, serif" fill="#DBD2BF">
+  <title>CIRWEL Research — What survives a handoff?</title>
   <rect width="1200" height="630" fill="#15110D"/>
-
-  <defs>
-    <filter id="grain" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
-      <feColorMatrix values="0 0 0 0 0.86  0 0 0 0 0.82  0 0 0 0 0.75  0 0 0 0.4 0"/>
-    </filter>
-  </defs>
-  <rect width="1200" height="630" fill="white" filter="url(#grain)" opacity="0.06"/>
-
-  <!-- Masthead -->
-  <line x1="120" y1="96" x2="380" y2="96" stroke="#554A3C" stroke-width="1"/>
-  <text x="600" y="101" text-anchor="middle"
-        font-family="'JetBrains Mono', ui-monospace, monospace"
-        font-size="14" letter-spacing="4" fill="#A89F90" font-weight="500">INDEPENDENT  RESEARCH  ·  EST.  2025</text>
-  <line x1="820" y1="96" x2="1080" y2="96" stroke="#554A3C" stroke-width="1"/>
-
-  <!-- Wordmark -->
-  <text x="600" y="182" text-anchor="middle"
-        font-size="44" font-weight="700" letter-spacing="5"
-        fill="#DBD2BF" font-variant="small-caps">Cirwel Research</text>
-
-  <!-- Headline: the site hero, verbatim -->
-  <text x="600" y="318" text-anchor="middle"
-        font-size="104" font-weight="600" letter-spacing="-2"
-        fill="#DBD2BF">Many agents,</text>
-  <text x="600" y="428" text-anchor="middle"
-        font-size="104" font-weight="600" letter-spacing="-2" font-style="italic"
-        fill="#DBD2BF">one record.</text>
-
-  <!-- Tagline: the server README's, verbatim -->
-  <text x="600" y="486" text-anchor="middle"
-        font-family="'JetBrains Mono', ui-monospace, monospace"
-        font-size="14" letter-spacing="3.2" fill="#7FAFA2" font-weight="500">ACCOUNTABILITY INFRASTRUCTURE FOR LONG-RUNNING AI AGENTS</text>
-
-  <!-- Receipts -->
-  <line x1="120" y1="530" x2="1080" y2="530" stroke="#554A3C" stroke-width="1"/>
-  <text x="120" y="566"
-        font-family="'JetBrains Mono', ui-monospace, monospace"
-        font-size="13" letter-spacing="2.4" fill="#A89F90" font-weight="500">UNITARES (WANG, 2026)</text>
-  <text x="600" y="566" text-anchor="middle"
-        font-family="'JetBrains Mono', ui-monospace, monospace"
-        font-size="13" letter-spacing="1" fill="#A89F90">DOI 10.5281/zenodo.19647159</text>
-  <text x="1080" y="566" text-anchor="end"
-        font-family="'JetBrains Mono', ui-monospace, monospace"
-        font-size="13" letter-spacing="1" fill="#A89F90">cirwel.org</text>
-  <text x="600" y="602" text-anchor="middle"
-        font-size="18" font-style="italic" fill="#7FAFA2" letter-spacing="1">fin.</text>
+  <path d="M72 116H1128M72 528H1128" stroke="#695E51"/>
+  <text x="72" y="84" font-size="34" font-weight="650">CIRWEL <tspan font-weight="450" font-style="italic">Research</tspan></text>
+  <text x="72" y="288" font-size="91" font-weight="550" letter-spacing="-2">What survives</text>
+  <text x="72" y="398" font-size="91" font-style="italic" font-weight="450" letter-spacing="-2" fill="#7FAFA2">a handoff<tspan dx="8">?</tspan></text>
+  <g font-family="'EB Garamond Variable', Georgia, serif" font-size="28">
+    <text x="1128" y="84" text-anchor="end">Kenny Wang</text>
+    <text x="72" y="583">Independent research on AI agents</text>
+    <text x="1128" y="583" text-anchor="end" fill="#7FAFA2">cirwel.org</text>
+  </g>
+  <!-- The rosette from the process diagrams, cut more finely for this size. -->
+  <g transform="translate(921 322)" stroke="#7FAFA2" fill="none">
+    <defs>
+      <ellipse id="leaf" rx="178" ry="66"/>
+      <g id="fan">
+        <use href="#leaf"/><use href="#leaf" transform="rotate(4)"/>
+        <use href="#leaf" transform="rotate(8)"/><use href="#leaf" transform="rotate(12)"/>
+        <use href="#leaf" transform="rotate(16)"/>
+      </g>
+      <g id="arc">
+        <use href="#fan"/><use href="#fan" transform="rotate(20)"/><use href="#fan" transform="rotate(40)"/>
+      </g>
+    </defs>
+    <circle r="191" stroke-dasharray="1 6.5"/>
+    <circle r="185" stroke-width=".5"/>
+    <use href="#arc"/><use href="#arc" transform="rotate(60)"/><use href="#arc" transform="rotate(120)"/>
+    <path d="M-49 0 -24.5 -42.44H24.5L49 0 24.5 42.44H-24.5Z" stroke-width="1.6"/>
+    <circle r="7" fill="#7FAFA2"/>
+  </g>
 </svg>

@@ -1,4 +1,12 @@
-# UNITARES — open-source MCP server for shared agent memory & cross-model review
+# CIRWEL Research
+
+Kenny Wang studies how AI agents check each other’s work, how identity persists across sessions and how to trace responsibility across operators.
+
+- [Papers and studies](https://cirwel.org/research/), with full texts and citations
+- [Data and models](https://huggingface.co/hikewa)
+- [A review that survived a handoff](https://cirwel.org/#example)
+
+## UNITARES — open-source MCP server for shared agent memory & cross-model review
 
 > UNITARES is self-hosted. Its single-operator federation kernel connects independent runtimes to one operator-controlled server over MCP or HTTP, where they share a durable record while keeping their own models, tools, and loops. They interoperate with each other over their own transports or A2A; UNITARES is the record behind them, not the transport between them.
 
@@ -30,7 +38,7 @@ The server keeps the record needed to answer, for any piece of agent work:
 - Lineage is declared, never inferred. Declare a parent only for a real spawn or a handoff from a process that has exited, not because another process shares the workspace.
 - `sync_state` returns a state estimate and a recommended policy action: proceed, guide, or pause. Proceed and guide are advisory. By default a pause is recorded as a recommendation and the check-in proceeds: nothing is held. Only when the operator has enabled enforcement (`UNITARES_POLICY_ACTUATION=enforce`) does a pause hold governed writes until `self_recovery` (not available at high risk), a dialectic review, the operator, or a safety net lifts it, or it expires.
 - `consult(brief="...", purpose="critique")` asks a local model by default, or another model across Anthropic (`claude`), OpenAI (`codex`), and Google (`agy` / Antigravity) with `privacy="cloud_allowed"`. Each model answers separately; it is logged as advice, apart from governed review (`request_review`).
-- `record_result` grades a check-in against a real outcome. What an agent says about its own result is kept as a claim; only a result the server observed itself, or one from an external verifier, is treated as evidence.
+- `record_result` grades a check-in against a real outcome. The server gives self-reports little weight, even with references. Higher grades require a result the server observed or received from outside the agent.
 - `check_working_state` reads state without writing.
 - The initial tool list is small. Call `list_tools(lite=true)`, then `describe_tool`, then `use_tool` for the rest. Advertising a tool does not establish that its dependencies are ready.
 

@@ -1,33 +1,36 @@
-// Render public/og.svg to public/og.png (1200×630) with the house faces.
-//
-// The SVG names the variable fonts first and falls back to Georgia, so a raw
-// view of og.svg is legible anywhere; this script wraps it in a page that
-// declares @font-face for the vendored fonts in node_modules and screenshots
-// it with headless Chromium, so the PNG that share cards actually use is set
-// in Bodoni Moda and JetBrains Mono like the site. Run after any change to
-// og.svg:  node scripts/render-og.mjs   (needs playwright-core and a Chromium;
-// set CHROME to a browser path, or let playwright-core find its own).
+// Render the public share art with the same variable fonts as the site.
+// Use data URLs so setContent works without access to local file:// resources.
 import { chromium } from 'playwright-core';
 import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const root = resolve(new URL('..', import.meta.url).pathname);
-const svg = readFileSync(resolve(root, 'public/og.svg'), 'utf8');
-const f = (p) => 'file://' + resolve(root, 'node_modules', p);
+const asset = path => fileURLToPath(new URL('../' + path, import.meta.url));
+const svg = readFileSync(asset('public/og.svg'), 'utf8');
+const face = (family, file, style = 'normal') => {
+  const data = readFileSync(asset('node_modules/@fontsource-variable/' + file), 'base64');
+  return `@font-face { font-family: '${family} Variable'; font-style: ${style}; font-weight: 400 900;
+    src: url(data:font/woff2;base64,${data}) format('woff2'); }`;
+};
 const html = `<!doctype html><meta charset="utf-8"><style>
-@font-face{font-family:'Bodoni Moda Variable';font-style:normal;font-weight:400 900;src:url(${f('@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-opsz-normal.woff2')}) format('woff2-variations')}
-@font-face{font-family:'Bodoni Moda Variable';font-style:italic;font-weight:400 900;src:url(${f('@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-opsz-italic.woff2')}) format('woff2-variations')}
-@font-face{font-family:'JetBrains Mono';font-weight:500;src:url(${f('@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2')}) format('woff2')}
-@font-face{font-family:'JetBrains Mono';font-weight:400;src:url(${f('@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2')}) format('woff2')}
-html,body{margin:0;background:#15110D}svg{display:block}
+${face('Bodoni Moda', 'bodoni-moda/files/bodoni-moda-latin-opsz-normal.woff2')}
+${face('Bodoni Moda', 'bodoni-moda/files/bodoni-moda-latin-opsz-italic.woff2', 'italic')}
+${face('EB Garamond', 'eb-garamond/files/eb-garamond-latin-wght-normal.woff2')}
+html,body{margin:0}svg{display:block}
 </style><body>${svg}</body>`;
 
-const launch = process.env.CHROME ? { executablePath: process.env.CHROME } : {};
-const browser = await chromium.launch({ ...launch, args: ['--no-sandbox'] });
-const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
-await page.setContent(html, { waitUntil: 'load' });
-await page.evaluate(() => document.fonts.ready);
-await page.waitForTimeout(200);
-await page.screenshot({ path: resolve(root, 'public/og.png'), clip: { x: 0, y: 0, width: 1200, height: 630 } });
-await browser.close();
-console.log('wrote public/og.png');
+const browser = await chromium.launch({ executablePath: process.env.CHROME });
+try {
+  const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+  await page.evaluate(name => { window.name = name; }, `cirwel-share-${process.pid}`);
+  await page.setContent(html);
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    for (const face of document.fonts) {
+      if (face.status !== 'loaded') throw new Error(`Missing ${face.family} ${face.style}`);
+    }
+  });
+  await page.screenshot({ path: asset('public/og.png') });
+  console.log('wrote public/og.png');
+} finally {
+  await browser.close();
+}

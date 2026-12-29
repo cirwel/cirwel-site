@@ -2,6 +2,24 @@
   "_note": "Corrections to what this site has said: figures, statuses, and claims only. Not a changelog, and not a place for copy edits. Newest first. `ref` is the commit or pull request that made the correction, or the upstream change that made it necessary.",
   "entries": [
     {
+      "date": "2026-12-29",
+      "where": "Architecture and structured data",
+      "note": "Distinguished the Hermes lifecycle plugin from the request proxy for OpenAI-compatible clients. Scoped advisory file leases to the three supported coding hosts.",
+      "ref": "https://github.com/cirwel/unitares-host-adapter#readme"
+    },
+    {
+      "date": "2026-12-29",
+      "where": "Home, Build and llms.txt",
+      "note": "Clarified how UNITARES grades results. Self-reports carry little weight even with references. Higher grades require server observation or a source outside the reporting agent. Removed advice to use an identifier alone to preserve identity across process restarts.",
+      "ref": "https://github.com/cirwel/unitares#reports-are-graded-not-trusted"
+    },
+    {
+      "date": "2026-12-29",
+      "where": "Build, Local installation",
+      "note": "Scoped the local search description to version 5.2.0. The development manual now describes a local model downloaded for semantic search. The one-command install still omits graph links between findings.",
+      "ref": "https://github.com/cirwel/unitares/blob/master/docs/manual/02-install.md"
+    },
+    {
       "date": "2026-11-28",
       "where": "Home, One record; Build, Run the server; Build, Where it fits",
       "note": "Replaced the home page's PR #1819 pause-label example with PR #2317 (an unresolved structured-review condition on #2128 cited and implemented ten days after the review opened), added make demo-record (from master) and advisory per-file edit leases for Claude Code and Codex via the plugin, and updated the browser walkthrough figure from four steps to five.",
