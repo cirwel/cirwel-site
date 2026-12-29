@@ -1,9 +1,8 @@
 ---
 /* Each lobe keys one entry in the source record. Draw a family of related
    trefoil curves at build time, repeating one third by rotational symmetry. */
-interface Props { entries: { kind: string }[]; source: string }
-const { entries, source } = Astro.props;
-const pull = source.match(/\/pull\/(\d+)\/?$/)?.[1];
+interface Props { entries: { kind: string }[] }
+const { entries } = Astro.props;
 const angles = [0, 120, 240];
 const strands = Array.from({ length: 37 }, (_, index) => {
   const u = index / 36;
@@ -53,7 +52,7 @@ const strands = Array.from({ length: 37 }, (_, index) => {
     {entries.map((e, i) => <a href={`#record-${i + 1}`}>{e.kind}</a>)}
   </div>
   <figcaption>
-    <a href="#example"><span class="label">Fig. I</span> Read the case{pull && ` · PR #${pull}`} <span aria-hidden="true">↓</span></a>
+    <a href="#example">Follow the review <span aria-hidden="true">↓</span></a>
   </figcaption>
 </figure>
 

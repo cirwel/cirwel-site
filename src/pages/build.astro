@@ -85,7 +85,7 @@ state = check_working_state(client_session_id=next_sid)`;
 ---
 <BaseLayout
   title="Build on UNITARES — CIRWEL Research"
-  description="Install UNITARES with one command (uvx unitares), connect Antigravity, Claude Code, Codex, Hermes Agent, Gemini CLI, or any MCP client, ask another model with consult, and build on the public SDK contract."
+  description="Run UNITARES on your machine, connect a client over MCP and follow a test failure across two coding sessions. Includes examples for the Python SDK."
 >
   <PageHeader />
 
@@ -93,11 +93,10 @@ state = check_working_state(client_session_id=next_sid)`;
     <PageIntro record="What you need">
       <Fragment slot="eyebrow">UNITARES</Fragment>
       <Fragment slot="title">Build guide</Fragment>
-      <p class="lead">Run the server, point a client at it, read and write the shared record, and decide what to do with what comes back.</p>
-      <p>Run it on hardware you control, with one command.</p>
+      <p class="lead">Run UNITARES on your machine and connect your first agent. Then follow a failing test from one coding session to the next.</p>
       <nav class="actions" aria-label="Build resources">
         <a class="cta" href="#run">Install <span aria-hidden="true">↓</span></a>
-        <a href="/">Overview</a>
+        <a href="#loop">Worked example</a>
         <a href="/ecosystem">Architecture</a>
         <a href="https://github.com/cirwel/unitares/blob/master/docs/EVIDENCE_AND_LIMITS.md">Evidence ledger</a>
       </nav>
@@ -109,15 +108,15 @@ state = check_working_state(client_session_id=next_sid)`;
         <dt>Contract</dt>
         <dd><a href="https://pypi.org/project/unitares-sdk/" class="font-mono">unitares-sdk</a><span> · for agents you write yourself</span></dd>
         <dt>Runtime</dt>
-        <dd>uv, which fetches Python; the database is included · SDK: Python 3.12+</dd>
+        <dd>uv fetches Python. The server includes a database. The SDK requires Python 3.12+.</dd>
         <dt>Suited to</dt>
         <dd>operators running several long-lived agents on infrastructure they control</dd>
       </Fragment>
     </PageIntro>
 
-    <Chapter id="run" number="I" label="Run the server">
+    <Chapter id="run" label="Run the server">
       <h2 id="one-command">Local installation</h2>
-      <p class="lead mb-6">Self-hosted by design. Identity, telemetry, evidence, and policy history stay on your server.</p>
+      <p class="lead mb-6">Your server keeps the record, including identities, evidence and policy decisions.</p>
 
       <InstallCommands />
       <div class="space-y-5 mt-8">
@@ -125,18 +124,21 @@ state = check_working_state(client_session_id=next_sid)`;
           The first agent starts the server and later ones share it. If UNITARES already runs on this machine on port 8767, however it was installed, agents join that one.
         </p>
         <p>
-          Typed in a terminal, <code>uvx unitares</code> prints the dashboard address, <code>uvx unitares status</code> shows where your data and settings are, and <code>uvx unitares stop</code> stops the server and keeps your data. This install has no semantic search and no graph links between findings; the <a href="https://github.com/cirwel/unitares/blob/master/docs/manual/02-install.md">install guide</a> covers updates and settings.
+          Run <code>uvx unitares</code> in a terminal to see the dashboard address. Use <code>uvx unitares status</code> to locate your settings and data, and <code>uvx unitares stop</code> to stop the server without losing either.
+        </p>
+        <p>
+          The <a href="https://github.com/cirwel/unitares/blob/v5.2.0/docs/manual/02-install.md">version 5.2.0</a> local install searches by word. Use Docker for graph links between findings. Check the <a href="https://github.com/cirwel/unitares/blob/master/docs/manual/02-install.md">development manual</a> for changes to local search.
         </p>
       </div>
 
-      <h3 id="docker" class="mt-12 mb-4">For other machines to connect to</h3>
+      <h3 id="docker" class="mt-12 mb-4">Serving other machines</h3>
       <p>
-        Run the server in Docker: the install guide has the <a href="https://github.com/cirwel/unitares/blob/master/docs/manual/02-install.md#on-a-server">steps for a server</a>.
+        To connect agents on several machines, <a href="https://github.com/cirwel/unitares/blob/master/docs/manual/02-install.md#on-a-server">run the server in Docker</a>.
       </p>
 
-      <h3 class="mt-12 mb-4">Optional models and cross-model consult</h3>
+      <h3 class="mt-12 mb-4">Getting a second opinion</h3>
       <p>
-        The core record works without a model connection. For cross-model second opinions via <code>consult</code>, configure a local model or use your signed-in Anthropic (Claude), OpenAI (Codex), or Google (Antigravity) CLI tools (<a href="https://github.com/cirwel/unitares/blob/master/docs/guides/CONSULT.md">guide</a>). Questions stay on local models by default unless the call explicitly allows an outside model. Ollama is optional, and fallback is an explicit choice.
+        The record works without a model connection. For a second opinion, <code>consult</code> can ask a local model. With <code>uvx unitares</code> it can also ask signed-in tools such as Claude Code, Codex and Antigravity. Questions stay on local models by default unless the call explicitly allows an outside model. Ollama is optional, and fallback is an explicit choice. <a href="https://github.com/cirwel/unitares/blob/master/docs/guides/CONSULT.md">Configure consultation</a>.
       </p>
 
       <h3 class="mt-12 mb-4">Demos from a source checkout</h3>
@@ -156,31 +158,26 @@ state = check_working_state(client_session_id=next_sid)`;
         <span class="note">two agents contend for one surface and hand it off</span>
       </div>
       <p class="mt-8">
-        The coordination demo is the identity guarantee biting in practice: governance exchanges each agent's continuity credential for a single-use, request-bound attestation, refuses one agent's attestation when it claims the other's identifier, refuses a captured attestation on replay, and passes the contested surface through an identity-checked handoff before releasing it.
+        In the coordination demo, two agents take turns editing the same resource. Each must prove its own identity. The server rejects a proof from the other agent and a second use of the same proof.
       </p>
       <p class="mt-5">
-        For Claude Code, Codex, and Antigravity, <a href="https://github.com/cirwel/unitares-governance-plugin" class="font-mono">unitares-governance-plugin</a> also uses the lease plane for advisory per-file edit leases—short-lived file claims tied to an edit call so a lease held by another cooperating session blocks the edit (failing open if lease infrastructure is unreachable).
+        For Claude Code, Codex, and Antigravity, <a href="https://github.com/cirwel/unitares-governance-plugin" class="font-mono">unitares-governance-plugin</a> also uses the lease plane for advisory per-file edit leases. A cooperating client blocks an edit while another session holds a claim on the file. If the service is unreachable, the edit goes ahead.
       </p>
     </Chapter>
 
-    <Chapter id="connect" number="II" label="Connect a client">
+    <Chapter id="connect" label="Connect a client">
       <h2>Connect over MCP</h2>
-      <p class="lead mb-6">Any client that speaks Streamable HTTP MCP can connect. Nothing about the server assumes a model vendor.</p>
-
+      <p class="lead mb-6">Use the registration command for your client above, or add the HTTP endpoint directly in any client that supports Streamable HTTP MCP.</p>
       <div class="space-y-5">
-        <p>
-          The registration commands above connect the client you ran them for. For Claude Code and Codex, <a href="https://github.com/cirwel/unitares-governance-plugin" class="font-mono">unitares-governance-plugin</a> wires MCP, session hooks, skills, and advisory per-file edit leases on its own (skip <code>claude mcp add</code> and <code>codex mcp add</code> when using the plugin so tools are not listed twice; in Codex, also trust the bundled hooks under <code>/hooks</code> before starting a new session). Antigravity pairs the direct entry above with the plugin's hook installer. Hermes Agent installs its lifecycle plugin via <a href="https://github.com/cirwel/unitares-host-adapter" class="font-mono">unitares-host-adapter</a>, and can also add the HTTP MCP entry below when you want Hermes to call UNITARES tools directly.
-        </p>
-        <p>
-          The same server answers Antigravity, Claude Code, Codex, Gemini CLI, Cursor, Goose, Hermes, hosted connectors, and custom hosts. Add it the way that client adds any HTTP MCP server:
-        </p>
+        <p>With the <a href="https://github.com/cirwel/unitares-governance-plugin">companion plugin</a>, skip the separate registration command for Claude Code or Codex to avoid duplicate tools. In Codex, trust the bundled hooks under <code>/hooks</code> before starting a new session.</p>
+        <p>For Antigravity, use both the registration command and the plugin’s hook installer. For Hermes Agent, install the <a href="https://github.com/cirwel/unitares-host-adapter">host adapter</a> and add the HTTP entry below if you want to call UNITARES tools directly.</p>
       </div>
 
       <pre class="codeplate mt-8">{mcpHttp}</pre>
 
       <div class="space-y-5 mt-8">
         <p>
-          A client without native HTTP support bridges through stdio. Claude Desktop is the usual case:
+          For clients that use stdio, you can bridge the connection to HTTP.
         </p>
       </div>
 
@@ -188,7 +185,7 @@ state = check_working_state(client_session_id=next_sid)`;
 
       <div class="space-y-5 mt-8">
         <p>
-          No agent-name header is configured anywhere. The agent identifies itself in its first call, which is the point: a name in a config file is a label, and a label is not an identity.
+          The agent identifies itself on its first call. Leave the agent name out of the headers.
         </p>
         <p>
           Non-MCP callers post to <span class="font-mono">/v1/tools/call</span> instead.
@@ -196,11 +193,11 @@ state = check_working_state(client_session_id=next_sid)`;
       </div>
     </Chapter>
 
-    <Chapter id="loop" number="III" label="Run the loop">
+    <Chapter id="loop" label="Run the loop">
       <h2>From a finding to a test result</h2>
 
       <p>
-        Start with the shared-record loop: bind the process, search prior findings before acting, record or supersede claims as evidence changes, and attach real outcomes.
+        The first session reports an unreliable upload test. The second traces it to a clock difference and corrects the finding. This pseudocode shows the calls each session makes.
       </p>
 
       <pre class="codeplate mt-6">{recordLoop}</pre>
@@ -215,8 +212,8 @@ state = check_working_state(client_session_id=next_sid)`;
           <p>Looks up prior findings and responses to them before acting, then writes findings or replaces stale entries so the next session sees the current chain.</p>
         </li>
         <li class="field">
-          <div><p class="label text-oxblood">Ground</p><p class="font-mono text-stone mt-1">record_result</p></div>
-          <p>Attaches real test, build, or task outcomes to the record, and links them to a check-in's <span class="font-mono">prediction_id</span> when grading a forecast. What an agent reports about its own result is kept as a claim; server-observed or external results are treated as evidence.</p>
+          <div><p class="label text-oxblood">Result</p><p class="font-mono text-stone mt-1">record_result</p></div>
+          <p>Records a test, build or task result. Pass the check-in’s <code>prediction_id</code> to grade a forecast. An agent’s own report carries little weight. Higher grades require a result the server observed or received from outside the agent.</p>
         </li>
         <li class="field">
           <div><p class="label text-oxblood">Check in</p><p class="font-mono text-stone mt-1">sync_state · check_working_state</p></div>
@@ -229,15 +226,15 @@ state = check_working_state(client_session_id=next_sid)`;
 
       <div class="space-y-5">
         <p>
-          Treat the action, the reason, and the next step as the stable contract; the enforcement record rides alongside them. By default a pause is recorded as a recommendation: the check-in proceeds and the server holds nothing. When the operator enables enforcement, a pause holds that agent's governed writes until recovery, review, the operator, or expiry lifts it. Anything the agent does outside the server is the host's to enforce.
+          Read the recommended action, reason and next step. By default a pause is advice. With enforcement enabled, it blocks governed writes by that agent until recovery, review, operator action or expiry lifts it. The host controls what the agent can do outside the server.
         </p>
         <p>
-          The complete tool catalog is callable on every transport. The initial listing is deliberately small: use <code>list_tools</code> to discover names, <code>describe_tool</code> to inspect parameters, and <code>use_tool</code> to call a tool omitted from the initial listing. The checkpoint loop, shared memory, structured review, advisory consultation, and recovery are reachable from the same catalog.
+          The complete tool catalog is callable on every transport. To reach a tool missing from the initial list, find it with <code>list_tools</code>, read its parameters with <code>describe_tool</code> and call it with <code>use_tool</code>.
         </p>
       </div>
     </Chapter>
 
-    <Chapter id="resident" number="IV" label="Build a long-running agent">
+    <Chapter id="resident" label="Build a long-running agent">
       <h2>The UNITARES SDK</h2>
 
       <div class="runcmd">
@@ -246,26 +243,23 @@ state = check_working_state(client_session_id=next_sid)`;
       </div>
       <div class="space-y-5 mt-8">
         <p>
-          For an agent that runs for weeks rather than minutes, the SDK handles connection, identity, check-ins, heartbeats, and knowledge participation. Preserve its identity anchor across restarts with <span class="font-mono">identity(agent_uuid=...)</span> rather than minting a new one each run, or its history restarts with it.
+          The SDK handles connections, identity, check-ins, heartbeats and shared memory. Give each new process its own identity. For a handoff, <a href="/ecosystem#identity">declare the link to its predecessor</a>.
         </p>
         <p>
-          A workload registers its own progress source through the <span class="font-mono">unitares.resident_progress_sources</span> entry-point group, with no change to the server's repository at all. A workload never has to touch the server's code.
+          An agent can register its own progress source through the <code>unitares.resident_progress_sources</code> entry point without changing the server repository.
         </p>
         <p>
-          The lowercase agents in the server repository are reference clients and operational examples. They are built on it and are explicitly not part of it, so read them as worked examples rather than a framework to subclass. <a href="https://github.com/cirwel/unitares-resident" class="font-mono">cirwel/unitares-resident</a> is the first-party userland on the same public contract.
+          The <a href="https://github.com/cirwel/unitares/tree/master/agents">reference agents</a> are examples outside the public SDK contract. <a href="https://github.com/cirwel/unitares-resident">UNITARES Resident</a> uses the same public interface.
         </p>
       </div>
     </Chapter>
 
-    <Chapter id="limits" number="V" label="Where it fits">
+    <Chapter id="limits" label="Where it fits">
       <h2>Evals, guardrails, and the record</h2>
 
       <div class="space-y-5">
         <p>
           UNITARES keeps the record. Judgments of correctness and ethics stay with evals, reviewers, and independent evidence. The <a href="https://github.com/cirwel/unitares/blob/master/docs/SCOPE_AND_THREAT_MODEL.md">scope and threat model</a> covers agents that conceal or game signals.
-        </p>
-        <p>
-          It runs beside what you already have:
         </p>
       </div>
 
@@ -286,7 +280,7 @@ state = check_working_state(client_session_id=next_sid)`;
 
       <div class="space-y-5">
         <p>
-          Every measured result and pre-registered read is in the <a href="https://github.com/cirwel/unitares/blob/master/docs/EVIDENCE_AND_LIMITS.md">evidence ledger</a>, versioned with the code. The <a href="/research">research page</a> lists the papers.
+          Read the <a href="/research">papers</a> for the studies and the <a href="https://github.com/cirwel/unitares/blob/master/docs/EVIDENCE_AND_LIMITS.md">evidence ledger</a> for the current status of results.
         </p>
       </div>
 

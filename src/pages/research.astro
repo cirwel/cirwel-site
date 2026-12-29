@@ -7,9 +7,7 @@ import PageHeader from '../components/PageHeader.astro';
 import PageFooter from '../components/PageFooter.astro';
 import papers from '../data/papers';
 
-// Deliberately holds no figures and no statuses. Results move with the data;
-// they live in the papers and in the server's evidence ledger, which is
-// versioned with the code. See EDITORIAL.md §4 before adding one here.
+// The ledger tracks current evidence. The catalog lists the questions and papers.
 const ledger = 'https://github.com/cirwel/unitares/blob/master/docs/EVIDENCE_AND_LIMITS.md';
 // Reading order is editorial: the named slugs lead, in this order; anything
 // else in the section follows, newest first, so a newly synced paper still
@@ -34,36 +32,35 @@ const otherStudies = inOrder('studies', []).filter((p) => !claimSlugs.includes(p
 const mainPapers = inOrder('papers', ['unitares', 'flat-coherence-score', 'accountability-without-a-trusted-center', 'trajectory-identity']);
 ---
 <BaseLayout
-  title="Research — CIRWEL Research"
-  description="The research program behind UNITARES: the papers, the data, and how results are reported."
+  title="Papers and studies by Kenny Wang — CIRWEL Research"
+  description="Independent research on how AI agents check a claim, review each other’s work and keep an identity over time. Papers, data and source code by Kenny Wang."
 >
   <PageHeader />
-
   <main>
-    <PageIntro record="Program details">
-      <Fragment slot="eyebrow">Papers and studies</Fragment>
-      <Fragment slot="title">Research</Fragment>
-      <p class="lead">I study what can be read from an agent while it works, what its claims are worth when it hands work on, and how accountability can hold between principals who share no root of trust.</p>
-      <p>The papers carry the results. The <a href={ledger}>evidence ledger</a> in the server repository carries their current status, and it changes with the data.</p>
+    <PageIntro record="Research materials">
+      <Fragment slot="eyebrow">Independent research</Fragment>
+      <Fragment slot="title">Papers &amp; studies</Fragment>
+      <p class="lead">An agent says the tests passed. Did it run them, read someone else’s report or simply repeat a line from the chat?</p>
+      <p>I study how agents tell the difference. My work also asks how to recognize an agent over time and how to hold agents accountable when their operators share no common authority.</p>
       <Fragment slot="facts">
-        <dt>Program</dt>
-        <dd>Longitudinal runtime-state measurement for AI agents <span>· begun September 2025</span></dd>
+        <dt>Index</dt>
+        <dd><a href="#studies">Claims</a> · <a href="#handoffs">Review</a> · <a href="#papers">Theory and systems</a></dd>
         <dt>Researcher</dt>
         <dd>Kenny Wang<span> · ORCID </span><a href="https://orcid.org/0009-0006-7544-2374" class="font-mono">0009-0006-7544-2374</a></dd>
         <dt>Data</dt>
-        <dd><a href="https://huggingface.co/hikewa">datasets &amp; models</a></dd>
-        <dt>Current status</dt>
-        <dd><a href={ledger} class="font-mono">EVIDENCE_AND_LIMITS.md</a><span> · versioned with the code</span></dd>
+        <dd><a href="https://huggingface.co/hikewa">Datasets &amp; models</a></dd>
+        <dt>Evidence</dt>
+        <dd><a href={ledger}>Current status of results</a></dd>
       </Fragment>
     </PageIntro>
 
-    <Chapter id="studies" number="I" label="Claims">
+    <Chapter id="studies" label="Claims">
       <h2>What is an agent&rsquo;s claim worth?</h2>
       <PaperList papers={claimPapers} />
     </Chapter>
 
-    <Chapter id="handoffs" number="II" label="Handoffs">
-      <h2>What do review and handoff between agents catch?</h2>
+    <Chapter id="handoffs" label="Handoffs">
+      <h2>What can a second agent catch?</h2>
       <PaperList papers={handoffPapers} />
     </Chapter>
 
@@ -73,14 +70,14 @@ const mainPapers = inOrder('papers', ['unitares', 'flat-coherence-score', 'accou
       </Chapter>
     )}
 
-    <Chapter id="papers" number="III" label="The system">
-      <h2>System papers</h2>
+    <Chapter id="papers" label="Theory and systems">
+      <h2>Identity, measurement and accountability</h2>
       <PaperList papers={mainPapers} />
     </Chapter>
 
-    <Chapter id="contact" number="IV" label="Working together">
-      <h2>The code and data are open.</h2>
-      <p>If you work on evaluations, multi-agent systems, or runtime oversight and want to run it on your own agents, I would like to hear from you at <a href="mailto:founder@cirwel.org">founder@cirwel.org</a>.</p>
+    <Chapter id="contact" label="Working together">
+      <h2>Replicating a study</h2>
+      <p>If you’re trying one of these experiments with your own agents, I’d like to hear what you see. Write to <a href="mailto:founder@cirwel.org">founder@cirwel.org</a>.</p>
     </Chapter>
   </main>
 

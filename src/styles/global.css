@@ -187,7 +187,7 @@
   --gutter: clamp(1.1rem, 5vw, 4rem);
   --measure: 44rem;
   --section-space: clamp(2.5rem, 5vw, 4.75rem);
-  --cover: clamp(2.5rem, 2.1rem + 4vw, 5.65rem);
+  --cover: clamp(2.45rem, 1.8rem + 4.35vw, 5.4rem);
   --paper-title: clamp(2rem, 1rem + 2.5vw, 3.25rem);
   --title: clamp(2.6rem, 5.2vw, 4.65rem);
   --heading: clamp(2rem, 3.2vw, 2.85rem);
@@ -223,7 +223,7 @@ body::before {
   margin-inline: auto;
 }
 
-h1, h2, h3, .display, .wordmark, .sm-num, .cta {
+h1, h2, h3, .display, .wordmark, .cta {
   font-family: theme(fontFamily.display);
   font-weight: 550;
   font-optical-sizing: auto;
@@ -276,19 +276,17 @@ a[href^="https://orcid.org/"] { display: inline-block; max-width: 100%; }
 }
 
 .chapter {
+  border-top: var(--line);
   display: grid;
   grid-template-columns: 22.5% minmax(0, var(--measure));
   column-gap: 4%;
   padding-block: var(--section-space);
 }
-.section-mark { display: flex; flex-direction: column; gap: 0.75rem; }
-.sm-num { font-size: var(--heading); color: rgb(var(--c-oxblood)); font-weight: 450; }
-.sm-name { color: rgb(var(--c-stone)); }
+.section-mark { color: rgb(var(--c-oxblood)); padding-top: 0.65rem; }
 .chapter-body > :last-child { margin-bottom: 0; }
 @media (max-width: 48rem) {
-  .chapter { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
-  .section-mark { flex-direction: row; align-items: baseline; }
-  .sm-num { font-size: var(--subheading); }
+  .chapter { grid-template-columns: minmax(0, 1fr); gap: 0.8rem; }
+  .section-mark { padding-top: 0; }
 }
 @media (max-width: 23rem) {
   .wordmark { font-size: 1rem; }
@@ -405,31 +403,6 @@ a:hover { color: rgb(var(--c-oxblood)); text-decoration-color: currentColor; }
 @media print { #running-head { display: none !important; } }
 
 /* ---------------------------------------------------------------------------
-   PLATE INK-IN
-   Each figure plate "inks in" left-to-right as it scrolls into view, the way
-   a press lays an engraving onto the sheet. Progressive enhancement: the hide
-   is scoped to .js so a no-script reader sees every plate immediately, and the
-   whole effect is suppressed under reduced-motion. An IntersectionObserver in
-   BaseLayout adds .is-inked when each plate enters the viewport.
-   --------------------------------------------------------------------------- */
-@media (prefers-reduced-motion: no-preference) {
-  /* Clip the inner <svg>, not the <figure>: a fully-clipped element reports
-     zero intersection to IntersectionObserver, which would deadlock the
-     observer that's supposed to reveal it. The <figure> stays unclipped so
-     it's detectable; the wipe runs on its child. */
-  .js .figure-svg > svg {
-    clip-path: inset(0 100% 0 0);
-    opacity: 0.001;
-    transition: clip-path 1.05s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.5s ease-out;
-    will-change: clip-path;
-  }
-  .js .figure-svg.is-inked > svg {
-    clip-path: inset(0 0 0 0);
-    opacity: 1;
-  }
-}
-
-/* ---------------------------------------------------------------------------
    PRINT STYLESHEET
    The page literally pretends to be a publication; Cmd-P should give you a
    typeset article, not a screenshot of a webpage. Keep cream-and-ink on
@@ -465,16 +438,14 @@ a:hover { color: rgb(var(--c-oxblood)); text-decoration-color: currentColor; }
   }
 
   body::before, nav[aria-label="Primary"] { display: none !important; }
-  .figure-svg > svg { clip-path: none !important; opacity: 1 !important; }
   .masthead, main, footer { width: 100%; }
   h1, .opening h1, .paper h1 { font-size: 28pt; }
   h2 { font-size: 18pt; }
-  h3 { font-size: 13pt; }
+  h3, .display { font-size: 13pt; }
   .chapter { display: block; padding-block: 1.5rem; }
-  .section-mark { flex-direction: row; align-items: baseline; margin-bottom: 0.8rem; }
-  .sm-num { font-size: 13pt; }
+  .section-mark { padding-top: 0; margin-bottom: 0.8rem; break-after: avoid; }
   /* Restore uniform ink for paper. */
-  .label, .sm-num, .text-oxblood, .text-stone, .text-ink { color: #000 !important; }
+  .label, .text-oxblood, .text-stone, .text-ink { color: #000 !important; }
   a, a:visited          { color: #000 !important; text-decoration: none; }
 
   /* runcmd as displayed equation, sober */

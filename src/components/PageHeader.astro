@@ -4,9 +4,9 @@ import markSvg from '../../public/mark-c-illuminated.svg?raw';
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 const contactHref = ['/', '/research', '/build'].includes(currentPath) ? '#contact' : '/#contact';
 const links = [
+  { href: '/research', title: 'Research' },
   { href: '/ecosystem', title: 'Architecture' },
   { href: '/build', title: 'Build' },
-  { href: '/research', title: 'Research' },
 ];
 ---
 <header class="masthead">
@@ -19,7 +19,7 @@ const links = [
       <a href={href} aria-current={currentPath === href ? 'page' :
         href === '/research' && currentPath.startsWith('/papers/') ? 'location' : undefined}>{title}</a>
     ))}
-    <a class="external" href="https://doi.org/10.5281/zenodo.19647159">Paper<span aria-hidden="true">↗</span></a>
+    <a class="external" href="https://huggingface.co/hikewa">Data<span aria-hidden="true">↗</span></a>
     <a class="external" href="https://github.com/cirwel/unitares">Source<span aria-hidden="true">↗</span></a>
     <a href={contactHref}>Contact</a>
   </nav>
