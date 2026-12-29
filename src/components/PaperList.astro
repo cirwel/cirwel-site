@@ -1,0 +1,24 @@
+---
+import type catalog from '../data/papers';
+interface Props { papers: typeof catalog }
+const { papers } = Astro.props;
+---
+<dl>
+  {papers.map((paper) => (
+    <div>
+      <dt class="display">
+        <a href={`/papers/${paper.slug}/`}>{paper.researchTitle}</a>
+      </dt>
+      {paper.summary && <dd>{paper.summary}</dd>}
+    </div>
+  ))}
+</dl>
+
+<style>
+  div { border-top: var(--line); padding-block: 1.5rem; }
+  div:last-child { padding-bottom: 0; }
+  dt { text-wrap: pretty; }
+  a { color: rgb(var(--c-oxblood)); text-decoration: none; }
+  a:is(:hover, :focus-visible) { text-decoration: underline; }
+  dd { margin-top: 0.6rem; }
+</style>

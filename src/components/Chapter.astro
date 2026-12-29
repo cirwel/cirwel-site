@@ -1,0 +1,13 @@
+---
+import SectionRule from './SectionRule.astro';
+interface Props { id: string; number?: string; label: string }
+const { id, number, label } = Astro.props;
+---
+<SectionRule />
+<section id={id} class="chapter">
+  <p class="section-mark">
+    {number && <span class="sm-num">§&#8201;{number}</span>}
+    <span class="sm-name label">{label}</span>
+  </p>
+  <div class="chapter-body"><slot /></div>
+</section>

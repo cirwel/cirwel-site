@@ -1,9 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Chapter from '../../components/Chapter.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import PageFooter from '../../components/PageFooter.astro';
-import SectionRule from '../../components/SectionRule.astro';
-import Tailpiece from '../../components/Tailpiece.astro';
 import papers from '../../data/papers';
 
 export function getStaticPaths() {
@@ -54,83 +54,62 @@ const recordUrl = `https://doi.org/${paper.doi}`;
     {paper.rights.map((right) => <meta name="DC.rights" content={right.url || right.label} />)}
   </Fragment>
 
-  <PageHeader currentPath="/research" />
+  <PageHeader />
 
-  <main class="px-6 lg:px-12 max-w-screen-xl mx-auto">
-
-    <section class="pt-16 pb-16 lg:pt-24 lg:pb-20 grid grid-cols-12 gap-6">
-      <div class="col-span-12 lg:col-span-10">
-        <p class="label text-oxblood mb-6 reveal reveal-1">
-          <a href="/research" class="no-underline hover:underline">Research</a> &middot; {paper.publicationType} ({paper.displayVersion})
-        </p>
-        <h1 class="display text-3xl md:text-5xl lg:text-6xl mb-8 leading-tight reveal reveal-2">
-          {paper.title}
-        </h1>
-        {paper.summary && <p class="text-lg md:text-xl leading-relaxed text-stone max-w-prose mb-8 reveal reveal-3">
-          {paper.summary}
-        </p>}
-        <p class="font-mono text-sm text-stone reveal reveal-3">
-          <a href={pdfPath}>Full text (PDF)</a>
-          {paper.doi && (
-            <>
-              &nbsp;&middot;&nbsp;
-              <a href={`https://doi.org/${paper.doi}`}>{paper.conceptDoi ? 'Version DOI' : 'DOI'} {paper.doi}</a>
-            </>
-          )}
-          {paper.repo && <Fragment>&nbsp;&middot;&nbsp;<a href={paper.repo}>Source repository</a></Fragment>}
-        </p>
-      </div>
-    </section>
-
-    <hr class="hairline mb-2" />
-
-    <section class="py-10 grid grid-cols-12 gap-6 reveal reveal-4">
-      <div class="col-span-12 lg:col-span-3 mb-4 lg:mb-0"><p class="label text-oxblood">Bibliographic record</p></div>
-      <dl class="col-span-12 lg:col-span-9 grid grid-cols-12 gap-y-5 gap-x-6">
-        <dt class="col-span-4 md:col-span-3 label text-stone pt-1">{paper.creators.length === 1 ? 'Author' : 'Authors'}</dt>
-        <dd class="col-span-8 md:col-span-9">{paper.creators.map((creator) =>
-          <div><span class="smcp">{creator.name}</span>{creator.orcid && <Fragment>
-            <span class="text-stone"> &middot; ORCID </span><a href={`https://orcid.org/${creator.orcid}`} class="font-mono text-sm">{creator.orcid}</a>
+  <main class="paper">
+    <PageIntro record="Bibliographic record">
+      <Fragment slot="eyebrow">
+        <a href="/research">Research</a> &middot; {paper.publicationType} ({paper.displayVersion})
+      </Fragment>
+      <Fragment slot="title">{paper.title}</Fragment>
+      {paper.summary && <p class="lead">{paper.summary}</p>}
+      <nav class="actions" aria-label="Paper resources">
+        <a class="cta" href={pdfPath}>Full text (PDF)</a>
+        {paper.doi && (
+          <a href={recordUrl}>{paper.conceptDoi ? 'Version DOI' : 'DOI'} <span class="font-mono">{paper.doi}</span></a>
+        )}
+        {paper.repo && <a href={paper.repo}>Source repository</a>}
+      </nav>
+      <Fragment slot="facts">
+        <dt>{paper.creators.length === 1 ? 'Author' : 'Authors'}</dt>
+        <dd>{paper.creators.map((creator) =>
+          <div>{creator.name}{creator.orcid && <Fragment>
+            <span> &middot; ORCID </span><a href={`https://orcid.org/${creator.orcid}`} class="font-mono">{creator.orcid}</a>
           </Fragment>}</div>
         )}</dd>
-        <dt class="col-span-4 md:col-span-3 label text-stone pt-1">Published</dt>
-        <dd class="col-span-8 md:col-span-9">{paper.displayDate} <span class="text-stone">&middot; {paper.displayVersion}</span></dd>
+        <dt>Published</dt>
+        <dd>{paper.displayDate} <span>&middot; {paper.displayVersion}</span></dd>
         {conceptDoi && (
           <>
-            <dt class="col-span-4 md:col-span-3 label text-stone pt-1">Concept DOI</dt>
-            <dd class="col-span-8 md:col-span-9"><a href={`https://doi.org/${conceptDoi}`} class="font-mono text-sm">{conceptDoi}</a></dd>
+            <dt>Concept DOI</dt>
+            <dd><a href={`https://doi.org/${conceptDoi}`} class="font-mono">{conceptDoi}</a></dd>
           </>
         )}
-        <dt class="col-span-4 md:col-span-3 label text-stone pt-1">Full text</dt>
-        <dd class="col-span-8 md:col-span-9"><a href={pdfPath} class="font-mono text-sm">{paper.pdfFile}</a></dd>
+        <dt>Full text</dt>
+        <dd><a href={pdfPath} class="font-mono">{paper.pdfFile}</a></dd>
         {paper.repo && <Fragment>
-          <dt class="col-span-4 md:col-span-3 label text-stone pt-1">Source</dt>
-          <dd class="col-span-8 md:col-span-9"><a href={paper.repo} class="font-mono text-sm">{paper.repo.replace('https://github.com/', '')}</a></dd>
+          <dt>Source</dt>
+          <dd><a href={paper.repo} class="font-mono">{paper.repo.replace('https://github.com/', '')}</a></dd>
         </Fragment>}
         {paper.rights.length > 0 && <Fragment>
-          <dt class="col-span-4 md:col-span-3 label text-stone pt-1">License</dt>
-          <dd class="col-span-8 md:col-span-9">{paper.rights.map((right) =>
-            <div>{right.url ? <a href={right.url} class="font-mono text-sm">{right.label}</a> : right.label}</div>
+          <dt>License</dt>
+          <dd>{paper.rights.map((right) =>
+            <div>{right.url ? <a href={right.url}>{right.label}</a> : right.label}</div>
           )}</dd>
         </Fragment>}
-      </dl>
-    </section>
+      </Fragment>
+    </PageIntro>
 
-    <SectionRule class="mt-2 mb-16" />
-
-    {paper.abstract.length > 0 ? <section id="abstract" class="py-12 lg:py-16 grid grid-cols-12 gap-6">
-      <div class="col-span-12 lg:col-span-3 mb-6 lg:mb-0"><p class="section-mark"><span class="sm-num">§&#8201;I</span><span class="sm-name">Abstract</span></p></div>
-      <div class="col-span-12 lg:col-span-9 max-w-prose space-y-6">
-        {paper.abstract.map((paragraph) => (
-          <p class="text-lg leading-relaxed text-ink">{paragraph}</p>
-        ))}
-        <p class="text-base leading-relaxed text-stone pt-4 border-t border-sepia/40">
-          Dated measurements, tables, and proofs are in the <a href={pdfPath}>full PDF</a>. Current evidence status across the live deployment lives in <a href={ledger} class="font-mono text-sm">EVIDENCE_AND_LIMITS.md</a>.
-        </p>
-      </div>
-    </section> : <p class="py-12"><a href={recordUrl}>Publication details on Zenodo</a></p>}
-
-    <div class="flex justify-center pt-10 pb-4"><Tailpiece class="opacity-80" /></div>
+    {paper.abstract.length > 0 ? (
+      <Chapter id="abstract" number="I" label="Abstract">
+        <div class="space-y-5">
+          {paper.abstract.map((paragraph) => <p>{paragraph}</p>)}
+          <p class="note pt-4 border-t border-sepia">
+            Dated measurements, tables, and proofs are in the <a href={pdfPath}>full PDF</a>. Current evidence status across the live deployment lives in <a href={ledger} class="font-mono">EVIDENCE_AND_LIMITS.md</a>.
+          </p>
+        </div>
+      </Chapter>
+    ) : <p class="pb-12"><a href={recordUrl}>Publication details on Zenodo</a></p>}
   </main>
 
   <PageFooter />

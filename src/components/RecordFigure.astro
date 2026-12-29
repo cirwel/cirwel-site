@@ -1,0 +1,78 @@
+---
+/* Each lobe keys one entry in the source record. Draw a family of related
+   trefoil curves at build time, repeating one third by rotational symmetry. */
+interface Props { entries: { kind: string }[]; source: string }
+const { entries, source } = Astro.props;
+const pull = source.match(/\/pull\/(\d+)\/?$/)?.[1];
+const angles = [0, 120, 240];
+const strands = Array.from({ length: 37 }, (_, index) => {
+  const u = index / 36;
+  const a = 66 + 31 * Math.cos(Math.PI * u);
+  const b = 114 + 17 * Math.sin(Math.PI * u);
+  const point = (x: number, y: number) => `${x.toFixed(2)} ${y.toFixed(2)}`;
+  // Cubic segments match both position and tangent at each join.
+  const step = Math.PI / 9;
+  const at = (t: number, offset = 0) => point(
+    b * Math.sin(2*t) - a * Math.sin(t) + offset * (2*b * Math.cos(2*t) - a * Math.cos(t)),
+    -b * Math.cos(2*t) - a * Math.cos(t) + offset * (2*b * Math.sin(2*t) + a * Math.sin(t)),
+  );
+  let d = 'M' + at(0);
+  for (let n = 0; n < 6; n++) {
+    const t = n * step;
+    d += `C${at(t, step/3)} ${at(t+step, -step/3)} ${at(t+step)}`;
+  }
+  return d;
+});
+---
+<figure>
+  <div class="diagram">
+    <svg viewBox="-265 -250 530 490" aria-hidden="true" fill="none" stroke="currentColor">
+      <defs>
+        <g id="record-strands">
+          {strands.map(d => <path d={d} />)}
+        </g>
+        <path id="graduations" d="M0 -213v-6 M7.5 -213v-3 M15 -212.5v-3 M22.4 -212v-3 M29.7 -211v-3" />
+      </defs>
+      <g class="guides">
+        <circle r="213" />
+        <circle r="149" stroke-dasharray="2 4" />
+        <circle r="87" />
+        <path d="M-237 0H237 M0 -232V221" stroke-dasharray="4 5" />
+        {Array.from({length: 36}, (_, i) => <use href="#graduations" transform={`rotate(${i*10})`} />)}
+      </g>
+      <g class="knot" transform="rotate(16)">
+        {angles.map(a => <use href="#record-strands" transform={`rotate(${a})`} />)}
+      </g>
+      <g class="points">
+        <path d="M56 -195L88 -227H120 M141 147L172 178H201 M-198 52L-235 90V113"/>
+        <circle cx="56" cy="-195" r="4" />
+        <circle cx="141" cy="147" r="4" />
+        <circle cx="-198" cy="52" r="4" />
+      </g>
+    </svg>
+    {entries.map((e, i) => <a href={`#record-${i + 1}`}>{e.kind}</a>)}
+  </div>
+  <figcaption>
+    <a href="#example"><span class="label">Fig. I</span> Read the case{pull && ` · PR #${pull}`} <span aria-hidden="true">↓</span></a>
+  </figcaption>
+</figure>
+
+<style>
+  figure { position: relative; width: 100%; max-width: 32rem; justify-self: center; }
+  .diagram { position: relative; }
+  svg { width: 100%; height: auto; color: rgb(var(--c-ink)); }
+  .guides { stroke: rgb(var(--c-stone)); opacity: 0.68; stroke-width: 0.65; }
+  .knot { stroke-width: 0.85; stroke: rgb(var(--c-oxblood)); }
+  .points { stroke-width: 0.95; }
+  .points circle { fill: currentColor; stroke: rgb(var(--c-cream)); stroke-width: 1.5; }
+  a { text-decoration: none; }
+  a:is(:hover, :focus-visible) { text-decoration: underline; }
+  /* Keep the entry links at reading size and aligned with the three leaders. */
+  .diagram a { position: absolute; z-index: 1; font-style: italic; font-size: clamp(1rem, 1.45vw, 1.3rem); }
+  .diagram a:nth-of-type(1) { left: 74%; top: 4.7%; transform: translateY(-50%); }
+  .diagram a:nth-of-type(2) { right: 3%; top: 87.5%; }
+  .diagram a:nth-of-type(3) { left: 1%; top: 74.5%; }
+  figcaption { text-align: center; font-size: var(--note); font-style: italic; }
+  figcaption a::after { content: ""; position: absolute; inset: 0; }
+  figcaption span { color: rgb(var(--c-oxblood)); font-style: normal; margin-inline: 0.4rem; }
+</style>

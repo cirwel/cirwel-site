@@ -2,11 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import PageFooter from '../components/PageFooter.astro';
-import Plate from '../components/Plate.astro';
-import Tailpiece from '../components/Tailpiece.astro';
-
-// The server README's install command, verbatim; src/data/claims.json pins it.
-const oneCommand = 'uvx unitares';
+import RecordFigure from '../components/RecordFigure.astro';
+import InstallCommands from '../components/InstallCommands.astro';
+import Chapter from '../components/Chapter.astro';
 
 // One real record from the deployment, shown as the home page's figure plate
 // (EDITORIAL.md §6). The section renders only when src/data/example-record.json
@@ -17,148 +15,164 @@ const exampleModules = import.meta.glob('../data/example-record.json', { eager: 
 const example = Object.values(exampleModules)[0] as
   | { caption: string; source_url: string; entries: { kind: string; who: string; text: string }[] }
   | undefined;
+const chapters = example ? ['II', 'III', 'IV', 'V'] : ['I', 'II', 'III', 'IV'];
 ---
 <BaseLayout
   title="UNITARES — open-source MCP server for shared agent memory & cross-model review — CIRWEL Research"
   description="Many agents, one record. Accountability infrastructure for long-running AI agents: an open-source, self-hosted MCP server where Anthropic, OpenAI, Google, and local agents share findings, advisory edit leases, cross-model review, and recorded outcomes."
 >
-  <PageHeader currentPath="/" />
+  <PageHeader />
 
-  <main class="px-6 lg:px-12 max-w-screen-xl mx-auto">
-
-    <!-- HERO: what it is, why it matters, two ways in. Plain words for a first-time
-         reader (EDITORIAL.md §1); the canonical definition sits under "In precise terms". -->
-    <section class="pt-16 pb-12 lg:pt-28 lg:pb-16">
-      <p class="label text-oxblood mb-8 reveal reveal-1">UNITARES</p>
-      <h1 class="display text-5xl md:text-7xl lg:text-8xl !leading-[1.14] mb-10 reveal reveal-2">
-        Many agents,<br/>
-        one record.
-      </h1>
-      <p class="text-xl md:text-2xl leading-relaxed text-ink max-w-prose reveal reveal-3">
-        Your AI agents in Claude Code, Codex, Antigravity, Gemini CLI, Hermes, or any MCP client share one record of what they found, what was corrected, what was challenged, and what the tests showed. It survives restarts.
-      </p>
-      <p class="text-lg md:text-xl leading-relaxed text-stone max-w-prose reveal reveal-3 mt-4">
-        For Claude Code, Codex, and Antigravity, the companion plugin adds advisory per-file edit leases: short-lived file claims that cooperating sessions check before editing, working beside Git, handoff notes, and scratchpads.
-      </p>
-      <nav aria-label="Ways into UNITARES" class="mt-10 flex flex-wrap items-baseline gap-x-8 gap-y-4 reveal reveal-4">
-        <a href="#install" class="cta">Install</a>
-        <a href="https://cirwel.github.io/unitares/demo.html" class="label text-oxblood no-underline hover:underline">Walkthrough</a>
-        <a href="https://github.com/cirwel/unitares" class="label text-oxblood no-underline hover:underline">Source on GitHub</a>
-      </nav>
+  <main>
+    <section class="opening">
+      <div>
+        <p class="eyebrow label">UNITARES</p>
+        <h1>Many agents,<br/> <em>one record.</em></h1>
+        <p class="lead">
+          Your AI agents in Claude Code, Codex, Antigravity, Gemini CLI, Hermes, or any MCP client share one record of what they found, what was corrected, what was challenged, and what the tests showed. It survives restarts.
+        </p>
+        <p class="text-stone">
+          For Claude Code, Codex, and Antigravity, the companion plugin adds advisory per-file edit leases: short-lived file claims that cooperating sessions check before editing, working beside Git, handoff notes, and scratchpads.
+        </p>
+        <nav aria-label="Ways into UNITARES" class="actions">
+          <a href="#install" class="cta">Install <span aria-hidden="true">↓</span></a>
+          <a href="https://cirwel.github.io/unitares/demo.html">Walkthrough <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/cirwel/unitares">GitHub <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+      {example && example.entries.length === 3 && <RecordFigure entries={example.entries} source={example.source_url} />}
     </section>
 
-    <!-- RECEIPTS: facts a stranger can check without reading further. -->
-    <section class="py-8 border-t border-b border-sepia reveal reveal-5" aria-label="The receipts">
-      <dl class="grid grid-cols-2 md:grid-cols-4 gap-6 text-base">
-        <div><dt class="label text-stone mb-1">Open source</dt><dd><a href="https://github.com/cirwel/unitares">Apache 2.0</a></dd></div>
-        <div><dt class="label text-stone mb-1">Self-hosted</dt><dd>on your own infrastructure</dd></div>
-        <div><dt class="label text-stone mb-1">Works with</dt><dd>Claude Code, Codex, Antigravity, Gemini CLI, Hermes Agent, any MCP client</dd></div>
-        <div><dt class="label text-stone mb-1">In use</dt><dd>since November 2025 <span class="text-stone">· CIRWEL's long-running development environment</span></dd></div>
-      </dl>
-    </section>
+    <dl class="receipts" aria-label="The receipts">
+      <div><dt class="label">Open source</dt><dd><a href="https://github.com/cirwel/unitares">Apache 2.0</a></dd></div>
+      <div><dt class="label">Self-hosted</dt><dd>on your own infrastructure</dd></div>
+      <div><dt class="label">Works with</dt><dd>Claude Code, Codex, Antigravity, Gemini CLI, Hermes Agent, any MCP client</dd></div>
+      <div><dt class="label">In use</dt><dd>since November 2025 <span class="text-stone">· CIRWEL's long-running development environment</span></dd></div>
+    </dl>
 
     {example && (
-      <!-- EXAMPLE: one real record, claim to outcome. -->
-      <section id="example" class="py-16 lg:py-20">
-        <h2 class="display text-3xl md:text-5xl mb-8 leading-tight">One record, claim to outcome</h2>
-        <div class="max-w-prose">
-          <Plate>
-            <ol class="space-y-6">
-              {example.entries.map((e) => (
-                <li>
-                  <p class="label text-oxblood mb-1">{e.kind} · <span class="text-stone">{e.who}</span></p>
-                  <p class="text-base leading-relaxed">{e.text}</p>
-                </li>
-              ))}
-            </ol>
-          </Plate>
-          <p class="text-sm text-stone mt-4">{example.caption} <a href={example.source_url}>See the original.</a></p>
-        </div>
-      </section>
+      <Chapter id="example" number="I" label="Case record">
+        <h2>One record, claim to outcome</h2>
+        <ol class="case-record">
+          {example.entries.map((e, i) => (
+            <li id={`record-${i + 1}`}>
+              <p><span class="label text-oxblood">{e.kind}</span> <em class="text-stone">{e.who}</em></p>
+              <p>{e.text}</p>
+            </li>
+          ))}
+        </ol>
+        <p class="note">{example.caption} <a href={example.source_url}>See the original.</a></p>
+      </Chapter>
     )}
 
-    <!-- WHAT IT ANSWERS: the five questions (EDITORIAL.md §2), one plain line each;
-         the links carry the mechanism. -->
-    <section id="what" class="py-16 lg:py-20">
-      <h2 class="display text-3xl md:text-5xl mb-6 leading-tight">What the record answers</h2>
-      <p class="text-lg leading-relaxed text-stone max-w-prose mb-10">
+    <Chapter id="what" number={chapters[0]} label="Architecture">
+      <h2>What the record answers</h2>
+      <p>
         Across coding sessions, research runs, and background agents, findings get revised and changes get challenged. The record links each claim to its author, its review, and its outcome.
       </p>
-      <div class="register" role="list" aria-label="What the record answers">
-        <div class="reg-col" role="listitem">
-          <h3 class="reg-q">Who said it?</h3>
-          <p class="reg-body">Each write is tied to the process that made it.</p>
-          <a href="/ecosystem#identity" class="reg-link">Identity &amp; lineage</a>
-        </div>
-        <div class="reg-col" role="listitem">
-          <h3 class="reg-q">What supports it?</h3>
-          <p class="reg-body">Findings and corrections are kept, with their sources.</p>
-          <a href="/ecosystem#knowledge" class="reg-link">Shared memory</a>
-        </div>
-        <div class="reg-col" role="listitem">
-          <h3 class="reg-q">Who challenged it?</h3>
-          <p class="reg-body">Reviews and disagreements stay on the record.</p>
-          <a href="/ecosystem#verdicts" class="reg-link">Policy &amp; review</a>
-        </div>
-        <div class="reg-col" role="listitem">
-          <h3 class="reg-q">What happened?</h3>
-          <p class="reg-body">Test and task results are recorded with their source: an agent's own report stays a claim, while server-observed or external results count as evidence.</p>
-          <a href="/build#loop" class="reg-link">The loop</a>
-        </div>
-        <div class="reg-col" role="listitem">
-          <h3 class="reg-q">What can a successor recover?</h3>
-          <p class="reg-body">Findings, reviews, and outcomes, by search.</p>
-          <a href="/ecosystem#layers" class="reg-link">Architecture</a>
-        </div>
-      </div>
-      <p class="text-lg leading-relaxed text-stone max-w-prose mt-10">
-        It runs beside evals, guardrails, and sandboxes.
-      </p>
-    </section>
+      <ol class="questions">
+        <li>
+          <h3>Who said it?</h3>
+          <p>Each write is tied to the process that made it. <a href="/ecosystem#identity">Identity &amp; lineage</a></p>
+        </li>
+        <li>
+          <h3>What supports it?</h3>
+          <p>Findings and corrections are kept, with their sources. <a href="/ecosystem#knowledge">Shared memory</a></p>
+        </li>
+        <li>
+          <h3>Who challenged it?</h3>
+          <p>Reviews and disagreements stay on the record. <a href="/ecosystem#verdicts">Policy &amp; review</a></p>
+        </li>
+        <li>
+          <h3>What happened?</h3>
+          <p>Test and task results are recorded with their source: an agent's own report stays a claim, while server-observed or external results count as evidence. <a href="/build#loop">The loop</a></p>
+        </li>
+        <li>
+          <h3>What can a successor recover?</h3>
+          <p>Findings, reviews, and outcomes, by search. <a href="/ecosystem#layers">Architecture</a></p>
+        </li>
+      </ol>
+      <p>It runs beside evals, guardrails, and sandboxes.</p>
+    </Chapter>
 
-    <!-- ASK ANOTHER MODEL: cross-model second opinions via consult -->
-    <section id="consult" class="py-12 border-t border-sepia">
-      <h2 class="display text-3xl md:text-4xl mb-6 leading-tight">Ask another model</h2>
-      <p class="text-lg leading-relaxed text-ink max-w-prose">
+    <Chapter id="consult" number={chapters[1]} label="Consultation">
+      <h2>Ask another model</h2>
+      <p>
         Before committing to a plan or a diff, an agent can call <code>consult</code> to ask a different model — across Anthropic (Claude), OpenAI (Codex), Google (Antigravity and Gemini), or a local model — and get each answer back separately in the same session.
       </p>
-      <p class="text-base leading-relaxed text-stone mt-4 max-w-prose">
+      <p class="mt-4">
         Questions stay on local models by default unless the call explicitly allows an outside model. With <code>uvx unitares</code>, it can ask the Claude, Codex, and Antigravity command-line tools already signed in on your machine, using your existing plans. <a href="https://github.com/cirwel/unitares/blob/master/docs/guides/CONSULT.md">See a real answer and setup</a>.
       </p>
-    </section>
+    </Chapter>
 
-    <!-- INSTALL -->
-    <section id="install" class="py-12">
-      <h2 class="display text-3xl md:text-4xl mb-6 leading-tight">Install</h2>
-      <div class="runcmd max-w-prose"><span class="prompt">$</span><span class="cmd">{oneCommand}</span></div>
-      <p class="text-base text-stone mt-4 mb-8 max-w-prose">
-        Runs UNITARES as a local (stdio) MCP server command on macOS or Linux (on Windows, inside WSL), or register it directly with <code>agy mcp add unitares -- uvx unitares</code>, <code>claude mcp add unitares -- uvx unitares</code>, <code>codex mcp add unitares -- uvx unitares</code>, or <code>hermes plugins install cirwel/unitares-host-adapter</code> for Hermes Agent. The first agent starts the server, with its own database and nothing to set up, and later agents on the machine share it. If UNITARES already runs there, it joins that one. Needs <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>, which fetches Python for you. More options in the <a href="https://github.com/cirwel/unitares#install">README</a>.
+    <Chapter id="install" number={chapters[2]} label="Setup">
+      <h2>Install</h2>
+      <InstallCommands />
+      <p>The first agent starts the server, with its own database and nothing to set up, and later agents on the machine share it. If UNITARES already runs there, it joins that one. More options in the <a href="https://github.com/cirwel/unitares#install">README</a>.</p>
+      <p class="mt-5">
+        <a href="/build#run">Setup details</a> · <a href="/ecosystem">How it fits together</a> · <a href="/research">Research</a>
       </p>
-      <p class="text-base text-stone max-w-prose">
-        <a href="/build#run">Setup details</a> · <a href="/ecosystem">How it fits together</a> · <a href="/research">Research</a> · <a href="mailto:founder@cirwel.org">founder@cirwel.org</a>
-      </p>
-    </section>
+    </Chapter>
 
-    <!-- IN PRECISE TERMS: the README's three definition sentences, verbatim
-         (EDITORIAL.md §1); "federation" and "kernel" are defined in the sentence that uses them. -->
-    <section id="contact" class="pt-10 pb-6 border-t border-sepia">
-      <p class="label text-stone mb-3">In precise terms</p>
-      <p class="text-sm leading-relaxed text-stone max-w-prose">
+    <Chapter id="definition" number={chapters[3]} label="Definition">
+      <h2>In precise terms</h2>
+      <p>
         UNITARES is self-hosted. The UNITARES single-operator federation kernel connects independent runtimes to one operator-controlled server over MCP or HTTP, where they share a durable record while keeping their own models, tools, and loops. They interoperate with each other over their own transports or A2A; UNITARES is the record behind them, not the transport between them.
       </p>
-      <p class="text-sm leading-relaxed text-stone max-w-prose mt-3">
+      <p class="mt-4">
         The operator is whoever administers a deployment, one person or a team holding its operator credentials, so "single-operator" means one administrative root, not one user.
       </p>
-      <p class="text-sm text-stone mt-3">
-        By <span class="smcp">Kenny Wang</span>, Independent Researcher · ORCID <a href="https://orcid.org/0009-0006-7544-2374" class="font-mono">0009-0006-7544-2374</a> · <a href="https://doi.org/10.5281/zenodo.19647159">Paper</a> · <a href="mailto:founder@cirwel.org" class="font-mono">founder@cirwel.org</a>
+      <p id="contact" class="note mt-6">
+        By Kenny Wang, Independent Researcher · ORCID <a href="https://orcid.org/0009-0006-7544-2374" class="font-mono">0009-0006-7544-2374</a> · <a href="https://doi.org/10.5281/zenodo.19647159">Paper</a> · <a href="mailto:founder@cirwel.org" class="font-mono">founder@cirwel.org</a>
       </p>
-    </section>
-
-    <div class="flex justify-center pt-10 pb-2">
-      <Tailpiece class="opacity-90" />
-    </div>
-
+    </Chapter>
   </main>
 
   <PageFooter publishersMark />
 </BaseLayout>
+
+<style>
+  .opening {
+    display: grid;
+    grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 4%;
+    padding-block: clamp(2.5rem, 4vw, 3.6rem);
+  }
+  .opening > div:only-child { grid-column: 1 / -1; max-width: var(--measure); margin-inline: auto; }
+  h1 em { font-weight: 450; color: rgb(var(--c-oxblood)); }
+  .actions span { color: rgb(var(--c-oxblood)); font-size: 0.85em; }
+
+  .receipts {
+    display: grid;
+    grid-template-columns: minmax(7.75rem, 0.8fr) 1.15fr 2fr 1.65fr;
+    gap: 1.5rem;
+    border-top: var(--line);
+    padding-block: 1.5rem;
+    font-size: var(--note);
+  }
+  .receipts dt { color: rgb(var(--c-oxblood)); margin-bottom: 0.45rem; }
+  .case-record, .questions { margin-block: 1.5rem; }
+  li { border-block-start: var(--line); padding-block: 1.25rem; }
+  li:last-child { border-bottom: var(--line); }
+  li > :first-child { margin-bottom: 0.4rem; }
+  li em { margin-left: 0.6rem; }
+  .questions a { font-style: italic; color: rgb(var(--c-oxblood)); margin-left: 0.25rem; }
+  .case-record li:target { border-top-color: rgb(var(--c-oxblood)); }
+  @media (max-width: 60rem) {
+    .opening { grid-template-columns: 1fr; gap: 2rem; }
+    .opening > div { max-width: var(--measure); }
+    .receipts { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 40rem) {
+    .actions { column-gap: 4vw; }
+    .receipts { grid-template-columns: 1fr; gap: 1rem; }
+    .receipts > div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); column-gap: 0.75rem; }
+    .receipts dt { padding-top: 0.22rem; }
+  }
+  @media (max-width: 23rem) {
+    .actions { font-size: var(--note); }
+    .actions a:not(.cta) span { display: none; }
+    .receipts > div { grid-template-columns: 1fr; }
+  }
+</style>

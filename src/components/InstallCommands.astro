@@ -1,0 +1,40 @@
+---
+// Keep both install sections in step with the commands pinned in claims.json.
+const clients = [
+  ['Antigravity CLI', 'agy mcp add unitares -- uvx unitares'],
+  ['Claude Code', 'claude mcp add unitares -- uvx unitares'],
+  ['Codex', 'codex mcp add unitares -- uvx unitares'],
+  ['Hermes Agent', 'hermes plugins install cirwel/unitares-host-adapter'],
+];
+---
+<div class="runcmd">
+  <span class="prompt">$</span>
+  <code>uvx unitares</code>
+  <span class="note">Any MCP client (local stdio server command)</span>
+</div>
+<p class="my-5">You need <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> on macOS or Linux (on Windows, inside WSL). It fetches Python for you.</p>
+<p>Or register UNITARES directly with your client.</p>
+<dl>
+  {clients.map(([client, command]) => (
+    <div>
+      <dt>{client}</dt>
+      <dd><code>{command}</code></dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  dl { margin-block: 1.5rem; font-size: var(--note); }
+  dl div {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    align-items: baseline;
+    border-top: var(--line);
+    padding-block: 0.7rem;
+  }
+  dl div:last-child { border-bottom: var(--line); }
+  dt { font-style: italic; }
+  @media (max-width: 40rem) {
+    dl div { grid-template-columns: 1fr; }
+  }
+</style>

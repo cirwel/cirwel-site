@@ -2,59 +2,30 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import PageFooter from '../components/PageFooter.astro';
-import Tailpiece from '../components/Tailpiece.astro';
 ---
 <BaseLayout
+  canonicalPath="/404.html"
   title="Not found — CIRWEL Research"
   description="The page you requested is not on cirwel.org. Return to the home page or read how UNITARES fits together."
 >
-  <PageHeader currentPath="/404" />
+  <PageHeader />
 
-  <main class="px-6 lg:px-12 max-w-screen-xl mx-auto">
-
-    <section class="pt-24 pb-32 lg:pt-40 lg:pb-48 grid grid-cols-12 gap-6">
-      <div class="col-span-12 lg:col-span-9">
-        <p class="label text-oxblood mb-8">A page that is not here</p>
-        <h1 class="display text-5xl md:text-7xl lg:text-8xl !leading-[1.14] mb-10">
-          404.<br/>
-          Not found.
-        </h1>
-        <p class="text-lg md:text-xl leading-relaxed text-stone max-w-prose mb-10">
-          The address you requested does not match a page. The link may
-          be stale, a typo, or pointing at a section that has since moved.
-        </p>
-
-        <hr class="hairline mb-10 max-w-prose"/>
-
-        <ul class="space-y-5 text-lg max-w-prose">
-          <li class="grid grid-cols-12 gap-4 items-baseline">
-            <span class="col-span-12 md:col-span-3 label text-stone">Return</span>
-            <span class="col-span-12 md:col-span-9">
-              to the home page at <a href="/" class="font-medium">cirwel.org</a>.
-            </span>
-          </li>
-          <li class="grid grid-cols-12 gap-4 items-baseline">
-            <span class="col-span-12 md:col-span-3 label text-stone">Read deeper</span>
-            <span class="col-span-12 md:col-span-9">
-              how <a href="/ecosystem" class="font-medium">UNITARES fits together</a>.
-            </span>
-          </li>
-          <li class="grid grid-cols-12 gap-4 items-baseline">
-            <span class="col-span-12 md:col-span-3 label text-stone">Report</span>
-            <span class="col-span-12 md:col-span-9">
-              the broken link to
-              <a href="mailto:founder@cirwel.org" class="font-mono text-base">founder@cirwel.org</a>.
-            </span>
-          </li>
-        </ul>
-      </div>
+  <main>
+    <section>
+      <p class="label eyebrow">404</p>
+      <h1>Not found</h1>
+      <p class="lead">The address you requested does not match a page. The link may be stale, a typo, or pointing at a section that has since moved.</p>
+      <nav class="actions" aria-label="Find a page">
+        <a href="/" class="cta">Home</a>
+        <a href="/ecosystem">How UNITARES fits together</a>
+        <a href="mailto:founder@cirwel.org">Report a broken link</a>
+      </nav>
     </section>
-
-    <div class="flex justify-center pt-10 pb-2">
-      <Tailpiece class="opacity-90" />
-    </div>
-
   </main>
 
   <PageFooter />
 </BaseLayout>
+
+<style>
+  section { max-width: var(--measure); padding-block: var(--section-space); }
+</style>

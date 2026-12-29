@@ -1,119 +1,77 @@
 ---
-interface Props {
-  /**
-   * Pathname of the current page, used to (a) emit cross-page hash links from
-   * non-home pages and (b) highlight the active section in the nav.
-   * Examples: '/', '/ecosystem'.
-   */
-  currentPath: string;
-}
 import markSvg from '../../public/mark-c-illuminated.svg?raw';
 
-const { currentPath } = Astro.props;
-const onHome = currentPath === '/';
-const isEcosystem = currentPath === '/ecosystem';
-const isResearch  = currentPath === '/research';
-const isBuild     = currentPath === '/build';
-const contactHref = (onHome || isResearch || isBuild) ? '#contact' : '/#contact';
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const contactHref = ['/', '/research', '/build'].includes(currentPath) ? '#contact' : '/#contact';
+const links = [
+  { href: '/ecosystem', title: 'Architecture' },
+  { href: '/build', title: 'Build' },
+  { href: '/research', title: 'Research' },
+];
 ---
-<!--
-  Header: row layout at sm+ (wordmark left, nav right).
-  At <sm: column layout — wordmark centered on its own line, nav wrapping
-  below. Paper and Source are hidden there: both are one tap away in the
-  receipts and the colophon, and eight items in three rows was the whole
-  first screen on a phone.
--->
-<header class="px-6 lg:px-12 pt-5 pb-4 max-w-screen-xl mx-auto flex flex-col items-center gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-  <a href="/" class="no-underline shrink-0 flex items-center gap-2.5">
-    <!-- The device is inlined rather than linked so it is re-inked by the same
-         tokens as the rest of the page. As an <img> it would keep its cream
-         plate and sit as a lit tile on a mezzotint ground. -->
-    <span class="mark-device block w-[30px] h-[30px] sm:w-[36px] sm:h-[36px]" aria-hidden="true"><Fragment set:html={markSvg} /></span>
-    <span class="display smcp text-lg sm:text-xl font-medium">CIRWEL Research</span>
+<header class="masthead">
+  <a href="/" class="brand">
+    <span class="mark-device" aria-hidden="true"><Fragment set:html={markSvg} /></span>
+    <span class="wordmark">CIRWEL <em>Research</em></span>
   </a>
-  <nav aria-label="Primary"
-       class="flex flex-wrap items-center justify-center sm:justify-end gap-x-5 gap-y-2 sm:gap-5 md:gap-7 label text-stone">
-    <a href="/ecosystem"
-       class:list={[
-         "no-underline transition-colors",
-         isEcosystem ? "text-oxblood nav-current" : "hover:text-oxblood",
-       ]}
-       aria-current={isEcosystem ? "page" : undefined}>
-      Architecture
-    </a>
-    <a href="/build"
-       class:list={[
-         "no-underline transition-colors",
-         isBuild ? "text-oxblood nav-current" : "hover:text-oxblood",
-       ]}
-       aria-current={isBuild ? "page" : undefined}>
-      Build
-    </a>
-    <a href="/research"
-       class:list={[
-         "no-underline transition-colors",
-         isResearch ? "text-oxblood nav-current" : "hover:text-oxblood",
-       ]}
-       aria-current={isResearch ? "page" : undefined}>
-      Research
-    </a>
-    <a href={contactHref}
-       class="no-underline hover:text-oxblood transition-colors">
-      Contact
-    </a>
-    <!-- Paper and Source leave the site; the separator and ↗ say so, in the
-         same mark the corrections log already uses for an outside reference. -->
-    <span class="nav-sep hidden sm:inline-block" aria-hidden="true"></span>
-    <a href="https://doi.org/10.5281/zenodo.19647159"
-       class="hidden sm:inline no-underline hover:text-oxblood transition-colors">
-      Paper<span class="ext" aria-hidden="true">↗</span>
-    </a>
-    <a href="https://github.com/cirwel/unitares"
-       class="hidden sm:inline no-underline hover:text-oxblood transition-colors">
-      Source<span class="ext" aria-hidden="true">↗</span>
-    </a>
-
-    <!--
-      Theme control. The house register is a line engraving pulled on cream;
-      the dark register is the same plate pulled as a mezzotint. Which one a
-      reader gets is theirs to say, so the control is stated rather than
-      inferred. Its label is literal (Auto / Light / Dark) because a visitor
-      does not know the print trade's word for it. Hidden without JS, where
-      it could not do anything.
-    -->
-    <span class="impression-sep" aria-hidden="true"></span>
-    <button id="impression" type="button" aria-label="Theme: automatic"
-            class="impression no-underline hover:text-oxblood transition-colors">
-      <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
-        <circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1"/>
-        <path d="M 8 1.4 A 6.6 6.6 0 0 1 8 14.6 Z" fill="currentColor"/>
-        <g stroke="currentColor" stroke-width="0.6" opacity="0.85">
-          <line x1="3.2" y1="5.4" x2="6.4" y2="5.4"/>
-          <line x1="2.2" y1="8"   x2="6.4" y2="8"/>
-          <line x1="3.2" y1="10.6" x2="6.4" y2="10.6"/>
-        </g>
-      </svg>
-      <span data-impression-state>Auto</span>
-    </button>
+  <nav aria-label="Primary">
+    {links.map(({href, title}) => (
+      <a href={href} aria-current={currentPath === href ? 'page' :
+        href === '/research' && currentPath.startsWith('/papers/') ? 'location' : undefined}>{title}</a>
+    ))}
+    <a class="external" href="https://doi.org/10.5281/zenodo.19647159">Paper<span aria-hidden="true">↗</span></a>
+    <a class="external" href="https://github.com/cirwel/unitares">Source<span aria-hidden="true">↗</span></a>
+    <a href={contactHref}>Contact</a>
   </nav>
+  <button id="impression" type="button" aria-label="Theme follows your system">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+      <circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor"/>
+      <path d="M 8 1.4 A 6.6 6.6 0 0 1 8 14.6 Z" fill="currentColor"/>
+    </svg>
+    <span class="label" data-impression-state>Auto</span>
+  </button>
 </header>
 
-<style is:global>
-  /* The device carries its own 200x200 viewBox; let it fill the sized span. */
-  .mark-device > svg { display: block; width: 100%; height: 100%; }
-
-  /* Quiet by default: the control is apparatus, not a call to action. It sits
-     in the nav's own voice and only earns colour on hover or focus. */
-  .impression { display: none; align-items: center; gap: 0.42em; cursor: pointer;
-                background: none; border: 0; padding: 0; color: inherit;
-                font: inherit; letter-spacing: inherit; line-height: 1; }
-  .js .impression { display: inline-flex; }
-  .impression [data-impression-state] { font-variant-numeric: tabular-nums; min-width: 3.1em; text-align: left; }
-  .impression:focus-visible { outline: 2px solid rgb(var(--c-oxblood)); outline-offset: 3px; border-radius: 1px; }
-  .nav-sep { width: 1px; height: 0.9em; background: rgb(var(--c-sepia)); }
-  .ext { font-size: 0.8em; margin-left: 0.15em; opacity: 0.7; }
-  .nav-current { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.35em; }
-  .impression-sep { display: none; width: 1px; height: 0.9em; background: rgb(var(--c-sepia)); }
-  .js .impression-sep { display: inline-block; }
-  @media print { .impression, .impression-sep { display: none !important; } }
+<style>
+  .masthead {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: clamp(1rem, 2.5vw, 2.5rem);
+    padding-block: 1.25rem;
+    border-bottom: 1px solid rgb(var(--c-ink) / 0.6);
+  }
+  .brand, nav, #impression { display: flex; align-items: center; }
+  .brand { gap: 0.6rem; }
+  .mark-device { width: 2.75rem; }
+  .mark-device :global(svg) { display: block; width: 100%; height: auto; }
+  nav { justify-content: end; gap: clamp(1.25rem, 2.25vw, 2.2rem); }
+  a { text-decoration: none; }
+  nav a { padding-block: 0.35rem; }
+  nav a[aria-current] { text-decoration: underline; text-underline-offset: 0.4em; }
+  nav a[aria-current], a:hover, button:hover { color: rgb(var(--c-oxblood)); }
+  .external span { font-size: 0.78em; margin-left: 0.18em; color: rgb(var(--c-oxblood)); }
+  #impression {
+    display: none;
+    grid-column: 3;
+    gap: 0.45rem;
+    padding-left: clamp(1rem, 2.5vw, 2.5rem);
+    border-left: 1px solid rgb(var(--c-sepia));
+    min-height: 1.75rem;
+  }
+  :global(.js) #impression { display: flex; }
+  #impression span { min-width: 3.8em; text-align: left; }
+  @media (max-width: 60rem) {
+    .masthead { grid-template-columns: 1fr auto; gap: 0.4rem; padding-block: 0.9rem 0.45rem; }
+    .mark-device { width: 2.2rem; }
+    #impression { grid-area: 1 / 2; border: none; padding-left: 0; justify-self: end; }
+    nav { grid-area: 2 / 1 / 3 / -1; justify-content: space-between; gap: 0.4rem; }
+  }
+  @media (max-width: 40rem) {
+    .external { display: none; }
+  }
+  @media (max-width: 23rem) {
+    nav { font-size: var(--note); }
+  }
+  @media print { :global(.js) #impression { display: none; } }
 </style>
