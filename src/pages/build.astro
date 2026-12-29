@@ -1,19 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import InstallCommands from '../components/InstallCommands.astro';
+import Chapter from '../components/Chapter.astro';
 import PageHeader from '../components/PageHeader.astro';
 import PageFooter from '../components/PageFooter.astro';
-import SectionRule from '../components/SectionRule.astro';
-import Ornament from '../components/Ornament.astro';
-import Tailpiece from '../components/Tailpiece.astro';
 
 // Code plates are held here rather than inline so the braces never collide
 // with Astro's expression syntax, and so the exact strings are diffable.
-// The server README's install commands, verbatim; pinned against the README by src/data/claims.json.
-const oneCommandUvx = 'uvx unitares';
-const oneCommandAgy = 'agy mcp add unitares -- uvx unitares';
-const oneCommand = 'claude mcp add unitares -- uvx unitares';
-const oneCommandCodex = 'codex mcp add unitares -- uvx unitares';
-const oneCommandHermes = 'hermes plugins install cirwel/unitares-host-adapter';
 const mcpHttp = `{
   "mcpServers": {
     "unitares": {
@@ -95,321 +89,230 @@ state = check_working_state(client_session_id=next_sid)`;
 >
   <PageHeader currentPath="/build" />
 
-  <main class="px-6 lg:px-12 max-w-screen-xl mx-auto">
+  <main>
+    <PageIntro record="What you need">
+      <Fragment slot="eyebrow">UNITARES</Fragment>
+      <Fragment slot="title">Build guide</Fragment>
+      <p class="lead">Run the server, point a client at it, read and write the shared record, and decide what to do with what comes back.</p>
+      <p>Run it on hardware you control, with one command.</p>
+      <nav class="actions" aria-label="Build resources">
+        <a class="cta" href="#run">Install <span aria-hidden="true">↓</span></a>
+        <a href="/">Overview</a>
+        <a href="/ecosystem">Architecture</a>
+        <a href="https://github.com/cirwel/unitares/blob/master/docs/EVIDENCE_AND_LIMITS.md">Evidence ledger</a>
+      </nav>
+      <Fragment slot="facts">
+        <dt>Server</dt>
+        <dd><a href="https://github.com/cirwel/unitares" class="font-medium">cirwel/unitares</a><span> · Apache 2.0 · </span><a href="https://pypi.org/project/unitares/">PyPI</a></dd>
+        <dt>Endpoint</dt>
+        <dd><span class="font-mono">http://localhost:8767/mcp/</span><span> · Streamable HTTP · REST at <span class="font-mono">/v1/tools/call</span></span></dd>
+        <dt>Contract</dt>
+        <dd><a href="https://pypi.org/project/unitares-sdk/" class="font-mono">unitares-sdk</a><span> · for agents you write yourself</span></dd>
+        <dt>Runtime</dt>
+        <dd>uv, which fetches Python; the database is included · SDK: Python 3.12+</dd>
+        <dt>Suited to</dt>
+        <dd>operators running several long-lived agents on infrastructure they control</dd>
+      </Fragment>
+    </PageIntro>
 
-    <section class="pt-16 pb-20 lg:pt-28 lg:pb-28 grid grid-cols-12 gap-6">
-      <div class="col-span-12 lg:col-span-9">
-        <p class="label text-oxblood mb-8 reveal reveal-1">The working path</p>
-        <h1 class="display text-5xl md:text-7xl lg:text-8xl !leading-[1.14] mb-10 reveal reveal-2">
-          Build on it.
-        </h1>
-        <p class="text-lg md:text-xl leading-relaxed text-stone max-w-prose reveal reveal-3">
-          Four steps: run the server, point a client at it, read and write the shared record, and decide what to do with what comes back.
-          <span class="font-medium text-ink">Run it on hardware you control, with one command.</span>
+    <Chapter id="run" number="I" label="Run the server">
+      <h2 id="one-command">Local installation</h2>
+      <p class="lead mb-6">Self-hosted by design. Identity, telemetry, evidence, and policy history stay on your server.</p>
+
+      <InstallCommands />
+      <div class="space-y-5 mt-8">
+        <p>
+          The first agent starts the server and later ones share it. If UNITARES already runs on this machine on port 8767, however it was installed, agents join that one.
         </p>
-        <p class="text-base md:text-lg leading-relaxed text-ink max-w-prose reveal reveal-3 mt-6">
-          The <a href="/">home page</a> says what UNITARES is and <a href="/ecosystem">How UNITARES fits together</a> shows how it is put together.
-          Here is the part you type. Every measured result's status is in the server's <a href="https://github.com/cirwel/unitares/blob/master/docs/EVIDENCE_AND_LIMITS.md">evidence ledger</a>.
+        <p>
+          Typed in a terminal, <code>uvx unitares</code> prints the dashboard address, <code>uvx unitares status</code> shows where your data and settings are, and <code>uvx unitares stop</code> stops the server and keeps your data. This install has no semantic search and no graph links between findings; the <a href="https://github.com/cirwel/unitares/blob/master/docs/manual/02-install.md">install guide</a> covers updates and settings.
         </p>
-        <Ornament size="floret" class="mt-14 opacity-70 reveal reveal-3" />
       </div>
-    </section>
 
-    <hr class="hairline mb-2"/>
+      <h3 id="docker" class="mt-12 mb-4">For other machines to connect to</h3>
+      <p>
+        Run the server in Docker: the install guide has the <a href="https://github.com/cirwel/unitares/blob/master/docs/manual/02-install.md#on-a-server">steps for a server</a>.
+      </p>
 
-    <section class="py-10 grid grid-cols-12 gap-6 reveal reveal-4">
-      <div class="col-span-12 lg:col-span-3 mb-4 lg:mb-0">
-        <p class="label text-oxblood">What you need</p>
+      <h3 class="mt-12 mb-4">Optional models and cross-model consult</h3>
+      <p>
+        The core record works without a model connection. For cross-model second opinions via <code>consult</code>, configure a local model or use your signed-in Anthropic (Claude), OpenAI (Codex), or Google (Antigravity) CLI tools (<a href="https://github.com/cirwel/unitares/blob/master/docs/guides/CONSULT.md">guide</a>). Questions stay on local models by default unless the call explicitly allows an outside model. Ollama is optional, and fallback is an explicit choice.
+      </p>
+
+      <h3 class="mt-12 mb-4">Demos from a source checkout</h3>
+      <div class="runcmd">
+        <span class="prompt">$</span>
+        <span class="cmd">make demo-record</span>
+        <span class="note">three agents write, supersede, and search one shared record (from the master branch)</span>
       </div>
-      <dl class="col-span-12 lg:col-span-9 grid grid-cols-12 gap-y-5 gap-x-6">
-        <dt class="col-span-4 md:col-span-3 label text-stone pt-1">Server</dt>
-        <dd class="col-span-8 md:col-span-9"><a href="https://github.com/cirwel/unitares" class="font-medium">cirwel/unitares</a><span class="text-stone"> · Apache 2.0 · </span><a href="https://pypi.org/project/unitares/">PyPI</a></dd>
-        <dt class="col-span-4 md:col-span-3 label text-stone pt-1">Endpoint</dt>
-        <dd class="col-span-8 md:col-span-9"><span class="font-mono text-sm">http://localhost:8767/mcp/</span><span class="text-stone"> · Streamable HTTP · REST at <span class="font-mono text-sm">/v1/tools/call</span></span></dd>
-        <dt class="col-span-4 md:col-span-3 label text-stone pt-1">Contract</dt>
-        <dd class="col-span-8 md:col-span-9"><a href="https://pypi.org/project/unitares-sdk/" class="font-mono text-sm">unitares-sdk</a><span class="text-stone"> · for agents you write yourself</span></dd>
-        <dt class="col-span-4 md:col-span-3 label text-stone pt-1">Runtime</dt>
-        <dd class="col-span-8 md:col-span-9 text-stone">uv, which fetches Python; the database is included · SDK: Python 3.12+</dd>
-        <dt class="col-span-4 md:col-span-3 label text-stone pt-1">Suited to</dt>
-        <dd class="col-span-8 md:col-span-9 text-stone">operators running several long-lived agents on infrastructure they control</dd>
+      <div class="runcmd">
+        <span class="prompt">$</span>
+        <span class="cmd">make demo</span>
+        <span class="note">onboards a process, sends six check-ins</span>
+      </div>
+      <div class="runcmd">
+        <span class="prompt">$</span>
+        <span class="cmd">make coordination-demo</span>
+        <span class="note">two agents contend for one surface and hand it off</span>
+      </div>
+      <p class="mt-8">
+        The coordination demo is the identity guarantee biting in practice: governance exchanges each agent's continuity credential for a single-use, request-bound attestation, refuses one agent's attestation when it claims the other's identifier, refuses a captured attestation on replay, and passes the contested surface through an identity-checked handoff before releasing it.
+      </p>
+      <p class="mt-5">
+        For Claude Code, Codex, and Antigravity, <a href="https://github.com/cirwel/unitares-governance-plugin" class="font-mono">unitares-governance-plugin</a> also uses the lease plane for advisory per-file edit leases—short-lived file claims tied to an edit call so a lease held by another cooperating session blocks the edit (failing open if lease infrastructure is unreachable).
+      </p>
+    </Chapter>
+
+    <Chapter id="connect" number="II" label="Connect a client">
+      <h2>Connect over MCP</h2>
+      <p class="lead mb-6">Any client that speaks Streamable HTTP MCP can connect. Nothing about the server assumes a model vendor.</p>
+
+      <div class="space-y-5">
+        <p>
+          The registration commands above connect the client you ran them for. For Claude Code and Codex, <a href="https://github.com/cirwel/unitares-governance-plugin" class="font-mono">unitares-governance-plugin</a> wires MCP, session hooks, skills, and advisory per-file edit leases on its own (skip <code>claude mcp add</code> and <code>codex mcp add</code> when using the plugin so tools are not listed twice; in Codex, also trust the bundled hooks under <code>/hooks</code> before starting a new session). Antigravity pairs the direct entry above with the plugin's hook installer. Hermes Agent installs its lifecycle plugin via <a href="https://github.com/cirwel/unitares-host-adapter" class="font-mono">unitares-host-adapter</a>, and can also add the HTTP MCP entry below when you want Hermes to call UNITARES tools directly.
+        </p>
+        <p>
+          The same server answers Antigravity, Claude Code, Codex, Gemini CLI, Cursor, Goose, Hermes, hosted connectors, and custom hosts. Add it the way that client adds any HTTP MCP server:
+        </p>
+      </div>
+
+      <pre class="codeplate mt-8">{mcpHttp}</pre>
+
+      <div class="space-y-5 mt-8">
+        <p>
+          A client without native HTTP support bridges through stdio. Claude Desktop is the usual case:
+        </p>
+      </div>
+
+      <pre class="codeplate mt-8">{mcpStdio}</pre>
+
+      <div class="space-y-5 mt-8">
+        <p>
+          No agent-name header is configured anywhere. The agent identifies itself in its first call, which is the point: a name in a config file is a label, and a label is not an identity.
+        </p>
+        <p>
+          Non-MCP callers post to <span class="font-mono">/v1/tools/call</span> instead.
+        </p>
+      </div>
+    </Chapter>
+
+    <Chapter id="loop" number="III" label="Run the loop">
+      <h2>From a finding to a test result</h2>
+
+      <p>
+        Start with the shared-record loop: bind the process, search prior findings before acting, record or supersede claims as evidence changes, and attach real outcomes.
+      </p>
+
+      <pre class="codeplate mt-6">{recordLoop}</pre>
+
+      <ol class="mt-10 mb-10">
+        <li class="field">
+          <div><p class="label text-oxblood">Identify</p><p class="font-mono text-stone mt-1">start_session</p></div>
+          <p>Binds every later write to this process instance. A fresh process mints fresh identity; continuity across a restart is declared, never inferred from a reused display name.</p>
+        </li>
+        <li class="field">
+          <div><p class="label text-oxblood">Record</p><p class="font-mono text-stone mt-1">search_shared_memory · store_finding</p></div>
+          <p>Looks up prior findings and responses to them before acting, then writes findings or replaces stale entries so the next session sees the current chain.</p>
+        </li>
+        <li class="field">
+          <div><p class="label text-oxblood">Ground</p><p class="font-mono text-stone mt-1">record_result</p></div>
+          <p>Attaches real test, build, or task outcomes to the record, and links them to a check-in's <span class="font-mono">prediction_id</span> when grading a forecast. What an agent reports about its own result is kept as a claim; server-observed or external results are treated as evidence.</p>
+        </li>
+        <li class="field">
+          <div><p class="label text-oxblood">Check in</p><p class="font-mono text-stone mt-1">sync_state · check_working_state</p></div>
+          <p>Records milestone state and returns a recommended policy action (proceed, guide, or pause) with a named reason and next step; <span class="font-mono">check_working_state</span> reads the current state without writing.</p>
+        </li>
+      </ol>
+
+      <h3 class="mb-4">Milestone check-ins and forecasts</h3>
+      <pre class="codeplate mb-10">{loop}</pre>
+
+      <div class="space-y-5">
+        <p>
+          Treat the action, the reason, and the next step as the stable contract; the enforcement record rides alongside them. By default a pause is recorded as a recommendation: the check-in proceeds and the server holds nothing. When the operator enables enforcement, a pause holds that agent's governed writes until recovery, review, the operator, or expiry lifts it. Anything the agent does outside the server is the host's to enforce.
+        </p>
+        <p>
+          The complete tool catalog is callable on every transport. The initial listing is deliberately small: use <code>list_tools</code> to discover names, <code>describe_tool</code> to inspect parameters, and <code>use_tool</code> to call a tool omitted from the initial listing. The checkpoint loop, shared memory, structured review, advisory consultation, and recovery are reachable from the same catalog.
+        </p>
+      </div>
+    </Chapter>
+
+    <Chapter id="resident" number="IV" label="Build a long-running agent">
+      <h2>The UNITARES SDK</h2>
+
+      <div class="runcmd">
+        <span class="prompt">$</span>
+        <span class="cmd">pip install unitares-sdk</span>
+      </div>
+      <div class="space-y-5 mt-8">
+        <p>
+          For an agent that runs for weeks rather than minutes, the SDK handles connection, identity, check-ins, heartbeats, and knowledge participation. Preserve its identity anchor across restarts with <span class="font-mono">identity(agent_uuid=...)</span> rather than minting a new one each run, or its history restarts with it.
+        </p>
+        <p>
+          A workload registers its own progress source through the <span class="font-mono">unitares.resident_progress_sources</span> entry-point group, with no change to the server's repository at all. A workload never has to touch the server's code.
+        </p>
+        <p>
+          The lowercase agents in the server repository are reference clients and operational examples. They are built on it and are explicitly not part of it, so read them as worked examples rather than a framework to subclass. <a href="https://github.com/cirwel/unitares-resident" class="font-mono">cirwel/unitares-resident</a> is the first-party userland on the same public contract.
+        </p>
+      </div>
+    </Chapter>
+
+    <Chapter id="limits" number="V" label="Where it fits">
+      <h2>Evals, guardrails, and the record</h2>
+
+      <div class="space-y-5">
+        <p>
+          UNITARES keeps the record. Judgments of correctness and ethics stay with evals, reviewers, and independent evidence. The <a href="https://github.com/cirwel/unitares/blob/master/docs/SCOPE_AND_THREAT_MODEL.md">scope and threat model</a> covers agents that conceal or game signals.
+        </p>
+        <p>
+          It runs beside what you already have:
+        </p>
+      </div>
+
+      <dl class="mt-10 mb-10">
+        <div class="field">
+          <dt><p class="label text-oxblood">Evals</p><p class="note mt-1">between runs</p></dt>
+          <dd>Is this model good enough for a defined task?</dd>
+        </div>
+        <div class="field">
+          <dt><p class="label text-oxblood">Guardrails</p><p class="note mt-1">per action</p></dt>
+          <dd>Is this action allowed, and is it contained?</dd>
+        </div>
+        <div class="field">
+          <dt><p class="label text-oxblood">UNITARES</p><p class="note mt-1">continuously</p></dt>
+          <dd>What has this running process been doing, what evidence supports its claims, who challenged them, and what happened?</dd>
+        </div>
       </dl>
-    </section>
 
-    <SectionRule class="mt-2 mb-20" />
-
-    <!-- §01 RUN IT -->
-    <section id="run" class="py-16 lg:py-24 grid grid-cols-12 gap-6">
-      <div class="col-span-12 lg:col-span-3 mb-6 lg:mb-0">
-        <p class="section-mark"><span class="sm-num">§&#8201;I</span><span class="sm-name">Run the server</span></p>
-      </div>
-      <div class="col-span-12 lg:col-span-9">
-        <h2 class="display text-3xl md:text-5xl mb-6 leading-tight max-w-prose">One command.</h2>
-        <p class="text-xl leading-snug text-ink max-w-prose mb-8 font-medium">Self-hosted by design. Identity, telemetry, evidence, and policy history stay on your server.</p>
-
-        <div class="max-w-prose">
-          <h3 id="one-command" class="display text-2xl md:text-3xl mb-4">On your own machine</h3>
-          <p class="text-lg leading-relaxed text-stone mb-6">
-            You need <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>, on macOS or Linux (on Windows, inside WSL).
-          </p>
-          <div class="runcmd">
-            <span class="prompt">$</span>
-            <span class="cmd">{oneCommandUvx}</span>
-            <span class="note">Any MCP client (local stdio server command)</span>
-          </div>
-          <p class="text-base leading-relaxed text-stone mt-6 mb-3">
-            Or register it directly from a supported CLI:
-          </p>
-          <div class="runcmd">
-            <span class="prompt">$</span>
-            <span class="cmd">{oneCommandAgy}</span>
-            <span class="note">Antigravity CLI</span>
-          </div>
-          <div class="runcmd mt-4">
-            <span class="prompt">$</span>
-            <span class="cmd">{oneCommand}</span>
-            <span class="note">Claude Code</span>
-          </div>
-          <div class="runcmd mt-4">
-            <span class="prompt">$</span>
-            <span class="cmd">{oneCommandCodex}</span>
-            <span class="note">Codex</span>
-          </div>
-          <div class="runcmd mt-4">
-            <span class="prompt">$</span>
-            <span class="cmd">{oneCommandHermes}</span>
-            <span class="note">Hermes Agent lifecycle plugin</span>
-          </div>
-          <div class="space-y-5 text-lg leading-relaxed text-stone mt-8">
-            <p class="dropcap">
-              The first agent starts the server and later ones share it. If UNITARES already runs on this machine on port 8767, however it was installed, agents join that one.
-            </p>
-            <p>
-              Typed in a terminal, <code>uvx unitares</code> prints the dashboard address, <code>uvx unitares status</code> shows where your data and settings are, and <code>uvx unitares stop</code> stops the server and keeps your data. This install has no semantic search and no graph links between findings; the <a href="https://github.com/cirwel/unitares/blob/master/docs/manual/02-install.md">install guide</a> covers updates and settings.
-            </p>
-          </div>
-
-          <h3 id="docker" class="display text-2xl md:text-3xl mt-12 mb-4">For other machines to connect to</h3>
-          <p class="text-lg leading-relaxed text-stone">
-            Run the server in Docker: the install guide has the <a href="https://github.com/cirwel/unitares/blob/master/docs/manual/02-install.md#on-a-server">steps for a server</a>.
-          </p>
-
-          <h3 class="display text-2xl md:text-3xl mt-12 mb-4">Optional models and cross-model consult</h3>
-          <p class="text-lg leading-relaxed text-stone">
-            The core record works without a model connection. For cross-model second opinions via <code>consult</code>, configure a local model or use your signed-in Anthropic (Claude), OpenAI (Codex), or Google (Antigravity) CLI tools (<a href="https://github.com/cirwel/unitares/blob/master/docs/guides/CONSULT.md">guide</a>). Questions stay on local models by default unless the call explicitly allows an outside model. Ollama is optional, and fallback is an explicit choice.
-          </p>
-
-          <p class="label text-stone mt-12 mb-4">Try the demos from a source checkout</p>
-          <div class="runcmd">
-            <span class="prompt">$</span>
-            <span class="cmd">make demo-record</span>
-            <span class="note">three agents write, supersede, and search one shared record (from the master branch)</span>
-          </div>
-          <div class="runcmd mt-4">
-            <span class="prompt">$</span>
-            <span class="cmd">make demo</span>
-            <span class="note">onboards a process, sends six check-ins</span>
-          </div>
-          <div class="runcmd mt-4">
-            <span class="prompt">$</span>
-            <span class="cmd">make coordination-demo</span>
-            <span class="note">two agents contend for one surface and hand it off</span>
-          </div>
-          <p class="text-lg leading-relaxed text-stone mt-8">
-            The coordination demo is the identity guarantee biting in practice: governance exchanges each agent's continuity credential for a single-use, request-bound attestation, refuses one agent's attestation when it claims the other's identifier, refuses a captured attestation on replay, and passes the contested surface through an identity-checked handoff before releasing it.
-          </p>
-          <p class="text-lg leading-relaxed text-stone mt-5">
-            For Claude Code, Codex, and Antigravity, <a href="https://github.com/cirwel/unitares-governance-plugin" class="font-mono text-base">unitares-governance-plugin</a> also uses the lease plane for advisory per-file edit leases—short-lived file claims tied to an edit call so a lease held by another cooperating session blocks the edit (failing open if lease infrastructure is unreachable).
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <SectionRule />
-
-    <!-- §02 CONNECT -->
-    <section id="connect" class="py-16 lg:py-24 grid grid-cols-12 gap-6">
-      <div class="col-span-12 lg:col-span-3 mb-6 lg:mb-0">
-        <p class="section-mark"><span class="sm-num">§&#8201;II</span><span class="sm-name">Connect a client</span></p>
-      </div>
-      <div class="col-span-12 lg:col-span-9">
-        <h2 class="display text-3xl md:text-5xl mb-6 leading-tight max-w-prose">Client-neutral at the boundary.</h2>
-        <p class="text-xl leading-snug text-ink max-w-prose mb-8 font-medium">Any client that speaks Streamable HTTP MCP can connect. Nothing about the server assumes a model vendor.</p>
-
-        <div class="max-w-prose space-y-5 text-lg leading-relaxed text-stone">
-          <p class="dropcap">
-            The registration commands above connect the client you ran them for. For Claude Code and Codex, <a href="https://github.com/cirwel/unitares-governance-plugin" class="font-mono text-base">unitares-governance-plugin</a> wires MCP, session hooks, skills, and advisory per-file edit leases on its own (skip <code>claude mcp add</code> and <code>codex mcp add</code> when using the plugin so tools are not listed twice; in Codex, also trust the bundled hooks under <code>/hooks</code> before starting a new session). Antigravity pairs the direct entry above with the plugin's hook installer. Hermes Agent installs its lifecycle plugin via <a href="https://github.com/cirwel/unitares-host-adapter" class="font-mono text-base">unitares-host-adapter</a>, and can also add the HTTP MCP entry below when you want Hermes to call UNITARES tools directly.
-          </p>
-          <p>
-            The same server answers Antigravity, Claude Code, Codex, Gemini CLI, Cursor, Goose, Hermes, hosted connectors, and custom hosts. Add it the way that client adds any HTTP MCP server:
-          </p>
-        </div>
-
-        <div class="max-w-prose mt-8"><pre class="codeplate">{mcpHttp}</pre></div>
-
-        <div class="max-w-prose space-y-5 text-lg leading-relaxed text-stone mt-8">
-          <p>
-            A client without native HTTP support bridges through stdio. Claude Desktop is the usual case:
-          </p>
-        </div>
-
-        <div class="max-w-prose mt-8"><pre class="codeplate">{mcpStdio}</pre></div>
-
-        <div class="max-w-prose space-y-5 text-lg leading-relaxed text-stone mt-8">
-          <p>
-            No agent-name header is configured anywhere. The agent identifies itself in its first call, which is the point: a name in a config file is a label, and a label is not an identity.
-          </p>
-          <p>
-            Non-MCP callers post to <span class="font-mono text-base text-ink">/v1/tools/call</span> instead.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <SectionRule />
-
-    <!-- §03 THE LOOP -->
-    <section id="loop" class="py-16 lg:py-24 grid grid-cols-12 gap-6">
-      <div class="col-span-12 lg:col-span-3 mb-6 lg:mb-0">
-        <p class="section-mark"><span class="sm-num">§&#8201;III</span><span class="sm-name">Run the loop</span></p>
-      </div>
-      <div class="col-span-12 lg:col-span-9">
-        <h2 class="display text-3xl md:text-5xl mb-6 leading-tight max-w-prose">Search, record, supersede, and check in.</h2>
-
-        <p class="text-lg leading-relaxed text-stone max-w-prose">
-          Start with the shared-record loop: bind the process, search prior findings before acting, record or supersede claims as evidence changes, and attach real outcomes.
+      <div class="space-y-5">
+        <p>
+          Every measured result and pre-registered read is in the <a href="https://github.com/cirwel/unitares/blob/master/docs/EVIDENCE_AND_LIMITS.md">evidence ledger</a>, versioned with the code. The <a href="/research">research page</a> lists the papers.
         </p>
-
-        <div class="max-w-prose mt-6"><pre class="codeplate">{recordLoop}</pre></div>
-
-        <ol class="max-w-prose mt-10 mb-10">
-          <li class="grid grid-cols-12 gap-x-6 gap-y-1 py-5 border-t border-sepia/40">
-            <div class="col-span-12 md:col-span-3 mb-2 md:mb-0"><p class="label text-oxblood">Identify</p><p class="font-mono text-xs text-stone mt-1">start_session</p></div>
-            <p class="col-span-12 md:col-span-9 text-stone leading-relaxed">Binds every later write to this process instance. A fresh process mints fresh identity; continuity across a restart is declared, never inferred from a reused display name.</p>
-          </li>
-          <li class="grid grid-cols-12 gap-x-6 gap-y-1 py-5 border-t border-sepia/40">
-            <div class="col-span-12 md:col-span-3 mb-2 md:mb-0"><p class="label text-oxblood">Record</p><p class="font-mono text-xs text-stone mt-1">search_shared_memory · store_finding</p></div>
-            <p class="col-span-12 md:col-span-9 text-stone leading-relaxed">Looks up prior findings and responses to them before acting, then writes findings or replaces stale entries so the next session sees the current chain.</p>
-          </li>
-          <li class="grid grid-cols-12 gap-x-6 gap-y-1 py-5 border-t border-sepia/40">
-            <div class="col-span-12 md:col-span-3 mb-2 md:mb-0"><p class="label text-oxblood">Ground</p><p class="font-mono text-xs text-stone mt-1">record_result</p></div>
-            <p class="col-span-12 md:col-span-9 text-stone leading-relaxed">Attaches real test, build, or task outcomes to the record, and links them to a check-in's <span class="font-mono text-xs">prediction_id</span> when grading a forecast. What an agent reports about its own result is kept as a claim; server-observed or external results are treated as evidence.</p>
-          </li>
-          <li class="grid grid-cols-12 gap-x-6 gap-y-1 py-5 border-t border-b border-sepia/40">
-            <div class="col-span-12 md:col-span-3 mb-2 md:mb-0"><p class="label text-oxblood">Check in</p><p class="font-mono text-xs text-stone mt-1">sync_state · check_working_state</p></div>
-            <p class="col-span-12 md:col-span-9 text-stone leading-relaxed">Records milestone state and returns a recommended policy action (proceed, guide, or pause) with a named reason and next step; <span class="font-mono text-xs">check_working_state</span> reads the current state without writing.</p>
-          </li>
-        </ol>
-
-        <p class="label text-stone mb-4">When you also want milestone check-ins and forecasts</p>
-        <div class="max-w-prose mb-10"><pre class="codeplate">{loop}</pre></div>
-
-        <div class="max-w-prose space-y-5 text-lg leading-relaxed text-stone">
-          <p>
-            Treat the action, the reason, and the next step as the stable contract; the enforcement record rides alongside them. By default a pause is recorded as a recommendation: the check-in proceeds and the server holds nothing. When the operator enables enforcement, a pause holds that agent's governed writes until recovery, review, the operator, or expiry lifts it. Anything the agent does outside the server is the host's to enforce.
-          </p>
-          <p>
-            The complete tool catalog is callable on every transport. The initial listing is deliberately small: use <code>list_tools</code> to discover names, <code>describe_tool</code> to inspect parameters, and <code>use_tool</code> to call a tool omitted from the initial listing. The checkpoint loop, shared memory, structured review, advisory consultation, and recovery are reachable from the same catalog.
-          </p>
-        </div>
       </div>
-    </section>
 
-    <SectionRule />
-
-    <!-- §04 RESIDENT -->
-    <section id="resident" class="py-16 lg:py-24 grid grid-cols-12 gap-6">
-      <div class="col-span-12 lg:col-span-3 mb-6 lg:mb-0">
-        <p class="section-mark"><span class="sm-num">§&#8201;IV</span><span class="sm-name">Build a long-running agent</span></p>
-      </div>
-      <div class="col-span-12 lg:col-span-9">
-        <h2 class="display text-3xl md:text-5xl mb-6 leading-tight max-w-prose">The contract is a package, not the server repository.</h2>
-
-        <div class="max-w-prose">
-          <div class="runcmd">
-            <span class="prompt">$</span>
-            <span class="cmd">pip install unitares-sdk</span>
-          </div>
-          <div class="space-y-5 text-lg leading-relaxed text-stone mt-8">
-            <p class="dropcap">
-              For an agent that runs for weeks rather than minutes, the SDK handles connection, identity, check-ins, heartbeats, and knowledge participation. Preserve its identity anchor across restarts with <span class="font-mono text-base text-ink">identity(agent_uuid=...)</span> rather than minting a new one each run, or its history restarts with it.
-            </p>
-            <p>
-              A workload registers its own progress source through the <span class="font-mono text-base text-ink">unitares.resident_progress_sources</span> entry-point group, with no change to the server's repository at all. A workload never has to touch the server's code.
-            </p>
-            <p>
-              The lowercase agents in the server repository are reference clients and operational examples. They are built on it and are explicitly not part of it, so read them as worked examples rather than a framework to subclass. <a href="https://github.com/cirwel/unitares-resident" class="font-mono text-base">cirwel/unitares-resident</a> is the first-party userland on the same public contract.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <SectionRule />
-
-    <!-- §05 LIMITS -->
-    <section id="limits" class="py-16 lg:py-24 grid grid-cols-12 gap-6">
-      <div class="col-span-12 lg:col-span-3 mb-6 lg:mb-0">
-        <p class="section-mark"><span class="sm-num">§&#8201;V</span><span class="sm-name">Where it fits</span></p>
-      </div>
-      <div class="col-span-12 lg:col-span-9">
-        <h2 class="display text-3xl md:text-5xl mb-6 leading-tight max-w-prose">Where it sits beside evals and guardrails.</h2>
-
-        <div class="max-w-prose space-y-5 text-lg leading-relaxed text-stone">
-          <p class="dropcap">
-            UNITARES keeps the record. Judgments of correctness and ethics stay with evals, reviewers, and independent evidence. The <a href="https://github.com/cirwel/unitares/blob/master/docs/SCOPE_AND_THREAT_MODEL.md">scope and threat model</a> covers agents that conceal or game signals.
-          </p>
-          <p>
-            It runs beside what you already have:
-          </p>
-        </div>
-
-        <dl class="max-w-prose mt-10 mb-10">
-          <div class="grid grid-cols-12 gap-x-6 gap-y-1 py-5 border-t border-sepia/40">
-            <dt class="col-span-12 md:col-span-3 mb-2 md:mb-0"><p class="label text-oxblood">Evals</p><p class="font-mono text-xs text-stone mt-1">between runs</p></dt>
-            <dd class="col-span-12 md:col-span-9 text-stone leading-relaxed">Is this model good enough for a defined task?</dd>
-          </div>
-          <div class="grid grid-cols-12 gap-x-6 gap-y-1 py-5 border-t border-sepia/40">
-            <dt class="col-span-12 md:col-span-3 mb-2 md:mb-0"><p class="label text-oxblood">Guardrails</p><p class="font-mono text-xs text-stone mt-1">per action</p></dt>
-            <dd class="col-span-12 md:col-span-9 text-stone leading-relaxed">Is this action allowed, and is it contained?</dd>
-          </div>
-          <div class="grid grid-cols-12 gap-x-6 gap-y-1 py-5 border-t border-b border-sepia/40">
-            <dt class="col-span-12 md:col-span-3 mb-2 md:mb-0"><p class="label text-oxblood">UNITARES</p><p class="font-mono text-xs text-stone mt-1">continuously</p></dt>
-            <dd class="col-span-12 md:col-span-9 text-stone leading-relaxed">What has this running process been doing, what evidence supports its claims, who challenged them, and what happened?</dd>
-          </div>
-        </dl>
-
-        <div class="max-w-prose space-y-5 text-lg leading-relaxed text-stone">
-          <p>
-            Every measured result and pre-registered read is in the <a href="https://github.com/cirwel/unitares/blob/master/docs/EVIDENCE_AND_LIMITS.md">evidence ledger</a>, versioned with the code. The <a href="/research">research page</a> lists the papers.
-          </p>
-        </div>
-
-        <ul class="space-y-7 text-lg max-w-prose mt-12">
-          <li class="grid grid-cols-12 gap-4 items-baseline">
-            <span class="col-span-12 md:col-span-2 label text-stone">Walkthrough</span>
-            <span class="col-span-12 md:col-span-10"><a href="https://cirwel.github.io/unitares/demo.html" class="font-medium">Five-step browser walkthrough</a> · <a href="https://cirwel.github.io/unitares/" class="font-medium">Site overview</a> · <a href="https://cirwel.github.io/unitares/decision-retrieval.html" class="font-medium">Decision-retrieval case study</a> · <a href="https://github.com/cirwel/unitares/blob/master/docs/guides/AGENT_SESSION_WALKTHROUGH.md" class="font-medium">Two-process session capture</a></span>
-          </li>
-          <li class="grid grid-cols-12 gap-4 items-baseline">
-            <span class="col-span-12 md:col-span-2 label text-stone">Manual</span>
-            <span class="col-span-12 md:col-span-10"><a href="https://github.com/cirwel/unitares/blob/master/docs/manual/README.md" class="font-medium">Install, operate, and configure</a></span>
-          </li>
-          <li class="grid grid-cols-12 gap-4 items-baseline">
-            <span class="col-span-12 md:col-span-2 label text-stone">Evidence</span>
-            <span class="col-span-12 md:col-span-10"><a href="https://github.com/cirwel/unitares/blob/master/docs/EVIDENCE_AND_LIMITS.md" class="font-medium">Evidence and limits, in full</a></span>
-          </li>
-          <li class="grid grid-cols-12 gap-4 items-baseline">
-            <span class="col-span-12 md:col-span-2 label text-stone">Vocabulary</span>
-            <span class="col-span-12 md:col-span-10"><a href="https://cirwel.github.io/unitares/glossary.html" class="font-medium">Public glossary</a></span>
-          </li>
-          <li id="contact" class="grid grid-cols-12 gap-4 items-baseline">
-            <span class="col-span-12 md:col-span-2 label text-stone">Contact</span>
-            <span class="col-span-12 md:col-span-10"><a href="mailto:founder@cirwel.org" class="font-mono text-base">founder@cirwel.org</a></span>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <div class="flex justify-center pt-10 pb-2"><Tailpiece class="opacity-90" /></div>
+      <ul class="space-y-7 mt-12">
+        <li class="resource">
+          <span class="label text-stone">Walkthrough</span>
+          <span><a href="https://cirwel.github.io/unitares/demo.html" class="font-medium">Five-step browser walkthrough</a> · <a href="https://cirwel.github.io/unitares/" class="font-medium">Site overview</a> · <a href="https://cirwel.github.io/unitares/decision-retrieval.html" class="font-medium">Decision-retrieval case study</a> · <a href="https://github.com/cirwel/unitares/blob/master/docs/guides/AGENT_SESSION_WALKTHROUGH.md" class="font-medium">Two-process session capture</a></span>
+        </li>
+        <li class="resource">
+          <span class="label text-stone">Manual</span>
+          <span><a href="https://github.com/cirwel/unitares/blob/master/docs/manual/README.md" class="font-medium">Install, operate, and configure</a></span>
+        </li>
+        <li class="resource">
+          <span class="label text-stone">Evidence</span>
+          <span><a href="https://github.com/cirwel/unitares/blob/master/docs/EVIDENCE_AND_LIMITS.md" class="font-medium">Evidence and limits, in full</a></span>
+        </li>
+        <li class="resource">
+          <span class="label text-stone">Vocabulary</span>
+          <span><a href="https://cirwel.github.io/unitares/glossary.html" class="font-medium">Public glossary</a></span>
+        </li>
+        <li id="contact" class="resource">
+          <span class="label text-stone">Contact</span>
+          <span><a href="mailto:founder@cirwel.org" class="font-mono">founder@cirwel.org</a></span>
+        </li>
+      </ul>
+    </Chapter>
   </main>
 
   <PageFooter />

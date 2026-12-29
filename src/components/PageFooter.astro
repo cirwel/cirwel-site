@@ -1,68 +1,75 @@
 ---
 import logoEngravedSvg from '../../public/logo-engraved.svg?raw';
-
-interface Props {
-  /**
-   * Render the publisher's mark (engraved hex device + flanking hairlines)
-   * above the colophon. Convention is to show it once per volume — on the
-   * homepage colophon — not on interior pages. Default: false.
-   */
-  publishersMark?: boolean;
-}
+import Tailpiece from './Tailpiece.astro';
+interface Props { publishersMark?: boolean }
 const { publishersMark = false } = Astro.props;
-
-// PageFooter — single source of truth for the colophon + records block.
-// Build-time provenance is computed here so all five pages that mount
-// this component (/, /ecosystem, /build, /research, /404) cannot drift apart on rebuild.
 const buildSha  = (process.env.CF_PAGES_COMMIT_SHA ?? '').slice(0, 8) || 'local';
 const buildTime = new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
 ---
-<footer class="px-6 lg:px-12 max-w-screen-xl mx-auto py-12 grid grid-cols-12 gap-6 text-sm text-stone">
-  <div class="col-span-12 md:col-span-4">
-    <p class="display smcp text-base font-medium text-ink mb-2">CIRWEL Research</p>
-    <p>
-      The research program of CIRWEL&nbsp;Systems. It builds accountable
-      infrastructure for the people and AI agents who share long-running work.
-    </p>
-  </div>
-  <div class="col-span-12 md:col-span-4">
-    <p class="label mb-3 text-ink">Records</p>
-    <p>
-      ORCID <a href="https://orcid.org/0009-0006-7544-2374" class="font-mono">0009-0006-7544-2374</a><br/>
-      DOI <a href="https://doi.org/10.5281/zenodo.19647159" class="font-mono">10.5281/zenodo.19647159</a><br/>
-      Index <a href="https://cirwel.github.io/" class="font-mono">cirwel.github.io</a>
-    </p>
-  </div>
-  <div class="col-span-12 md:col-span-4 md:text-right">
-    <p class="label mb-3 text-ink">© 2026</p>
-    <p>All rights reserved unless noted.<br/>Plugin and paper carry their own licenses.</p>
-  </div>
-
-  {publishersMark && (
-    <div class="col-span-12 mt-12 flex items-center justify-center gap-5">
-      <hr class="hairline flex-1 max-w-[140px]" />
-      <!-- Inlined rather than loaded via <img> so global.css token rules
-           re-ink the ground, strokes, and cross-hatching in dark mode. -->
-      <span class="publishers-mark block w-20 h-20 shrink-0" role="img"
-            aria-label="CIRWEL Research publisher's device">
+<footer>
+  <div class="colophon">
+    {publishersMark ? (
+      <span class="publishers-mark" role="img" aria-label="CIRWEL Research publisher's device">
         <Fragment set:html={logoEngravedSvg} />
       </span>
-      <hr class="hairline flex-1 max-w-[140px]" />
+    ) : <Tailpiece />}
+  </div>
+  <div class="publisher">
+    <div>
+      <p class="wordmark">CIRWEL <em>Research</em></p>
+      <p>
+        The research program of CIRWEL&nbsp;Systems. It builds accountable
+        infrastructure for the people and AI agents who share long-running work.
+      </p>
     </div>
-  )}
-
-  <div class:list={[
-    "col-span-12 label text-stone text-center leading-loose",
-    publishersMark ? "mt-6" : "mt-8 pt-6 border-t border-sepia/40",
-  ]}>
-    Set in <span class="text-ink">Bodoni Moda</span>, <span class="text-ink">EB Garamond</span> &amp; <span class="text-ink">JetBrains Mono</span>
-    &middot; cream and oxblood
-    &middot; rendered from <span class="text-ink">{buildSha}</span> at <span class="text-ink">{buildTime}</span>
+    <div>
+      <p class="label">Records</p>
+      <p>
+        ORCID <a href="https://orcid.org/0009-0006-7544-2374" class="font-mono">0009-0006-7544-2374</a><br/>
+        DOI <a href="https://doi.org/10.5281/zenodo.19647159" class="font-mono">10.5281/zenodo.19647159</a><br/>
+        Index <a href="https://cirwel.github.io/">cirwel.github.io</a>
+      </p>
+    </div>
+    <div>
+      <p class="label">© 2026</p>
+      <p>All rights reserved unless noted.<br/>Plugin and paper carry their own licenses.</p>
+    </div>
+  </div>
+  <div class="edition">
+    <p>Set in Bodoni Moda, EB Garamond &amp; JetBrains Mono</p>
+    <p>Rendered from {buildSha} at {buildTime}</p>
   </div>
 </footer>
 
-<style is:global>
-  /* logo-engraved.svg carries a 200x200 viewBox with width/height=600;
-     fit it to the 80x80 container just as .mark-device fits the header mark. */
-  .publishers-mark > svg { display: block; width: 100%; height: 100%; }
+<style>
+  footer { color: rgb(var(--c-stone)); font-size: var(--note); }
+  .colophon { display: flex; align-items: center; gap: 1.25rem; }
+  .colophon::before, .colophon::after {
+    content: '';
+    flex: 1;
+    border-top: 1px solid rgb(var(--c-sepia));
+  }
+  .colophon :global(svg) { width: 8rem; height: auto; }
+  .publishers-mark :global(svg) { width: 4.5rem; }
+  .publisher {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 2rem 6%;
+    padding: 2rem 0;
+  }
+  .wordmark, .label { color: rgb(var(--c-ink)); margin-bottom: 0.75rem; }
+  .wordmark { font-size: 1.15rem; }
+  .publisher div:last-child { text-align: right; }
+  .edition {
+    border-top: 1px solid rgb(var(--c-sepia));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding-block: 1rem 2rem;
+    font-style: italic;
+  }
+  @media (max-width: 53rem) {
+    .publisher { grid-template-columns: 1fr; }
+    .publisher div:last-child { text-align: left; }
+  }
 </style>

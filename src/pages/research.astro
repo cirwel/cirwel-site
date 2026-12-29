@@ -1,10 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PaperList from '../components/PaperList.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Chapter from '../components/Chapter.astro';
 import PageHeader from '../components/PageHeader.astro';
 import PageFooter from '../components/PageFooter.astro';
-import SectionRule from '../components/SectionRule.astro';
-import Ornament from '../components/Ornament.astro';
-import Tailpiece from '../components/Tailpiece.astro';
 import papers from '../data/papers';
 
 // Deliberately holds no figures and no statuses. Results move with the data;
@@ -39,114 +39,49 @@ const mainPapers = inOrder('papers', ['unitares', 'flat-coherence-score', 'accou
 >
   <PageHeader currentPath="/research" />
 
-  <main class="px-6 lg:px-12 max-w-screen-xl mx-auto">
+  <main>
+    <PageIntro record="Program details">
+      <Fragment slot="eyebrow">UNITARES</Fragment>
+      <Fragment slot="title">Research</Fragment>
+      <p class="lead">I study what can be read from an agent while it works, what its claims are worth when it hands work on, and how accountability can hold between principals who share no root of trust.</p>
+      <p>The papers carry the results. The <a href={ledger}>evidence ledger</a> in the server repository carries their current status, and it changes with the data.</p>
+      <Fragment slot="facts">
+        <dt>Program</dt>
+        <dd>Longitudinal runtime-state measurement for AI agents <span>· begun September 2025</span></dd>
+        <dt>Researcher</dt>
+        <dd>Kenny Wang<span> · ORCID </span><a href="https://orcid.org/0009-0006-7544-2374" class="font-mono">0009-0006-7544-2374</a></dd>
+        <dt>Data</dt>
+        <dd><a href="https://huggingface.co/hikewa">datasets &amp; models</a></dd>
+        <dt>Current status</dt>
+        <dd><a href={ledger} class="font-mono">EVIDENCE_AND_LIMITS.md</a><span> · versioned with the code</span></dd>
+      </Fragment>
+    </PageIntro>
 
-    <section class="pt-16 pb-20 lg:pt-28 lg:pb-28 grid grid-cols-12 gap-6">
-      <div class="col-span-12 lg:col-span-9">
-        <p class="label text-oxblood mb-8 reveal reveal-1">The research program behind UNITARES</p>
-        <h1 class="display text-5xl md:text-7xl lg:text-8xl mb-10 reveal reveal-2">
-          Research.
-        </h1>
-        <p class="text-lg md:text-xl leading-relaxed text-stone max-w-prose reveal reveal-3">
-          I study what can be read from an agent while it works, what its claims are worth when it hands work on, and how accountability can hold between principals who share no root of trust. The papers carry the results. The <a href={ledger}>evidence ledger</a> in the server repository carries their current status, and it changes with the data.
-        </p>
-        <Ornament size="floret" class="mt-14 opacity-70 reveal reveal-3" />
-      </div>
-    </section>
+    <Chapter id="studies" number="I" label="Claims">
+      <h2>What is an agent&rsquo;s claim worth?</h2>
+      <PaperList papers={claimPapers} />
+    </Chapter>
 
-    <hr class="hairline mb-2"/>
-
-    <section class="py-10 grid grid-cols-12 gap-6 reveal reveal-4">
-      <div class="col-span-12 lg:col-span-3 mb-4 lg:mb-0"><p class="label text-oxblood">The receipts</p></div>
-      <dl class="col-span-12 lg:col-span-9 grid grid-cols-12 gap-y-5 gap-x-6">
-        <dt class="col-span-4 md:col-span-3 label text-stone pt-1">Program</dt>
-        <dd class="col-span-8 md:col-span-9">Longitudinal runtime-state measurement for AI agents <span class="text-stone">· begun September 2025</span></dd>
-        <dt class="col-span-4 md:col-span-3 label text-stone pt-1">Researcher</dt>
-        <dd class="col-span-8 md:col-span-9"><span class="smcp">Kenny Wang</span><span class="text-stone"> · ORCID </span><a href="https://orcid.org/0009-0006-7544-2374" class="font-mono text-sm">0009-0006-7544-2374</a></dd>
-        <dt class="col-span-4 md:col-span-3 label text-stone pt-1">Data</dt>
-        <dd class="col-span-8 md:col-span-9"><a href="https://huggingface.co/hikewa" class="font-mono text-sm">datasets &amp; models</a></dd>
-        <dt class="col-span-4 md:col-span-3 label text-stone pt-1">Current status</dt>
-        <dd class="col-span-8 md:col-span-9"><a href={ledger} class="font-mono text-sm">EVIDENCE_AND_LIMITS.md</a><span class="text-stone"> · versioned with the code</span></dd>
-      </dl>
-    </section>
-
-    <SectionRule class="mt-2 mb-20" />
-
-    <section id="studies" class="py-16 lg:py-24 grid grid-cols-12 gap-6">
-      <div class="col-span-12 lg:col-span-3 mb-6 lg:mb-0"><p class="section-mark"><span class="sm-num">§&#8201;I</span><span class="sm-name">Claims</span></p></div>
-      <div class="col-span-12 lg:col-span-9">
-        <h2 class="display text-3xl md:text-4xl mb-10 leading-tight max-w-prose">What is an agent&rsquo;s claim worth?</h2>
-        <dl class="max-w-prose space-y-8">
-          {claimPapers.map((p) => (
-            <div>
-              <dt class="display text-xl mb-2 leading-snug"><a href={`/papers/${p.slug}/`} class="title-link">{p.researchTitle}</a></dt>
-              {p.summary && <dd class="text-stone leading-relaxed">{p.summary}</dd>}
-            </div>
-          ))}
-        </dl>
-      </div>
-    </section>
-
-    <SectionRule class="my-8" />
-
-    <section id="handoffs" class="py-16 lg:py-24 grid grid-cols-12 gap-6">
-      <div class="col-span-12 lg:col-span-3 mb-6 lg:mb-0"><p class="section-mark"><span class="sm-num">§&#8201;II</span><span class="sm-name">Handoffs</span></p></div>
-      <div class="col-span-12 lg:col-span-9">
-        <h2 class="display text-3xl md:text-4xl mb-10 leading-tight max-w-prose">What do review and handoff between agents catch?</h2>
-        <dl class="max-w-prose space-y-8">
-          {handoffPapers.map((p) => (
-            <div>
-              <dt class="display text-xl mb-2 leading-snug"><a href={`/papers/${p.slug}/`} class="title-link">{p.researchTitle}</a></dt>
-              {p.summary && <dd class="text-stone leading-relaxed">{p.summary}</dd>}
-            </div>
-          ))}
-        </dl>
-      </div>
-    </section>
-
-    <SectionRule class="my-8" />
+    <Chapter id="handoffs" number="II" label="Handoffs">
+      <h2>What do review and handoff between agents catch?</h2>
+      <PaperList papers={handoffPapers} />
+    </Chapter>
 
     {otherStudies.length > 0 && (
-      <section id="other-studies" class="py-16 lg:py-24 grid grid-cols-12 gap-6">
-        <div class="col-span-12 lg:col-span-3 mb-6 lg:mb-0"><p class="section-mark"><span class="sm-name">Other studies</span></p></div>
-        <div class="col-span-12 lg:col-span-9">
-          <dl class="max-w-prose space-y-8">
-            {otherStudies.map((p) => (
-              <div>
-                <dt class="display text-xl mb-2 leading-snug"><a href={`/papers/${p.slug}/`} class="title-link">{p.researchTitle}</a></dt>
-                {p.summary && <dd class="text-stone leading-relaxed">{p.summary}</dd>}
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
+      <Chapter id="other-studies" label="Other studies">
+        <PaperList papers={otherStudies} />
+      </Chapter>
     )}
 
-    <section id="papers" class="py-16 lg:py-24 grid grid-cols-12 gap-6">
-      <div class="col-span-12 lg:col-span-3 mb-6 lg:mb-0"><p class="section-mark"><span class="sm-num">§&#8201;III</span><span class="sm-name">The system</span></p></div>
-      <div class="col-span-12 lg:col-span-9">
-        <dl class="max-w-prose space-y-8">
-          {mainPapers.map((p) => (
-            <div>
-              <dt class="display text-xl mb-2 leading-snug"><a href={`/papers/${p.slug}/`} class="title-link">{p.researchTitle}</a></dt>
-              {p.summary && <dd class="text-stone leading-relaxed">{p.summary}</dd>}
-            </div>
-          ))}
-        </dl>
-      </div>
-    </section>
+    <Chapter id="papers" number="III" label="The system">
+      <h2>System papers</h2>
+      <PaperList papers={mainPapers} />
+    </Chapter>
 
-    <SectionRule class="my-8" />
-
-    <section id="contact" class="py-16 lg:py-24 grid grid-cols-12 gap-6">
-      <div class="col-span-12 lg:col-span-3 mb-6 lg:mb-0"><p class="section-mark"><span class="sm-num">§&#8201;IV</span><span class="sm-name">Working together</span></p></div>
-      <div class="col-span-12 lg:col-span-9">
-        <h2 class="display text-3xl md:text-5xl mb-8 leading-tight max-w-prose">The code and data are open.</h2>
-        <p class="text-lg leading-relaxed text-stone max-w-prose">If you work on evaluations, multi-agent systems, or runtime oversight and want to run it on your own agents, I would like to hear from you at <a href="mailto:founder@cirwel.org" class="font-mono text-base">founder@cirwel.org</a>.</p>
-      </div>
-    </section>
-
-    <div class="flex justify-center pt-10 pb-4"><Tailpiece class="opacity-80" /></div>
+    <Chapter id="contact" number="IV" label="Working together">
+      <h2>The code and data are open.</h2>
+      <p>If you work on evaluations, multi-agent systems, or runtime oversight and want to run it on your own agents, I would like to hear from you at <a href="mailto:founder@cirwel.org">founder@cirwel.org</a>.</p>
+    </Chapter>
   </main>
 
   <PageFooter />

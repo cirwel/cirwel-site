@@ -180,16 +180,31 @@
   line-gap-override: 0%;
 }
 
-html {
-  font-feature-settings: 'kern', 'liga', 'onum', 'pnum';
-  font-size: 17px;
-  text-rendering: geometricPrecision;
-  /* clear the running head when an in-page anchor lands */
-  scroll-padding-top: 3.4rem;
-  -webkit-font-smoothing: antialiased;
+/* Every page uses this scale. Leave the root at the reader's chosen size.
+   Bodoni's optical axis follows size, including on the smaller headings. */
+:root {
+  --page: 74rem;
+  --gutter: clamp(1.1rem, 5vw, 4rem);
+  --measure: 44rem;
+  --section-space: clamp(2.5rem, 5vw, 4.75rem);
+  --title: clamp(2.6rem, 5.2vw, 4.65rem);
+  --heading: clamp(2rem, 3.2vw, 2.85rem);
+  --subheading: clamp(1.5rem, 2vw, 1.75rem);
+  --lead: clamp(1.3rem, 1.65vw, 1.48rem);
+  --body: clamp(1.16rem, 1.45vw, 1.275rem);
+  --note: 1.09rem;
+  --label: 0.875rem;
+  --code: 0.9rem;
+  --line: 1px solid rgb(var(--c-sepia));
 }
 
-/* Paper grain overlay */
+html { scroll-padding-top: 3rem; }
+body {
+  font-size: var(--body);
+  line-height: 1.5;
+  font-kerning: normal;
+  overflow-wrap: anywhere;
+}
 body::before {
   content: '';
   position: fixed;
@@ -201,132 +216,134 @@ body::before {
   mix-blend-mode: var(--grain-blend);
 }
 
-.display {
-  font-family: "Bodoni Moda Variable", "Bodoni Fallback", Didot, Georgia, serif;
-  font-variation-settings: 'opsz' 96;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  line-height: 1.14;
+.masthead, main, footer {
+  width: min(var(--page), 100% - 2 * var(--gutter));
+  margin-inline: auto;
 }
 
-/* The wordmark lockup is display-role but set at ~18px, where an optical size
-   of 96 leaves Bodoni's hairlines too fine to hold. Drop to the small optical
-   master, which thickens the thins, and add weight to match. */
-.display.smcp {
-  font-variation-settings: 'opsz' 16;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+h1, h2, h3, .display, .wordmark, .sm-num, .cta {
+  font-family: theme(fontFamily.display);
+  font-weight: 550;
+  font-optical-sizing: auto;
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
-/* Labels are set the way a printed register sets its field names: text-face
-   small capitals, capitals kept as capitals. Monospace is reserved for things
-   a reader might type or match (commands, identifiers, DOIs). */
+h1 { font-size: var(--title); margin-bottom: 1.5rem; }
+h2 { font-size: var(--heading); margin-bottom: 1.5rem; }
+h3, .display { font-size: var(--subheading); line-height: 1.25; letter-spacing: -0.012em; }
+.wordmark { font-size: clamp(1.15rem, 2vw, 1.55rem); font-weight: 650; letter-spacing: 0.015em; white-space: nowrap; }
+.wordmark em { font-weight: 450; letter-spacing: -0.02em; }
+p { text-wrap: pretty; }
+.lead { font-size: var(--lead); line-height: 1.39; }
+.lead + p { margin-top: 1rem; }
+.intro p { max-width: var(--measure); }
+.note { font-size: var(--note); color: rgb(var(--c-stone)); }
+
+/* The Latin subset has no small-cap glyphs. Set the capitals directly so
+   acronyms and mixed-case labels share the same cap height. */
 .label {
-  font-family: "EB Garamond Variable", "Garamond Fallback", Garamond, Georgia, serif;
-  font-size: 1rem;
-  font-variant-caps: small-caps;
-  font-variant-numeric: oldstyle-nums;
-  letter-spacing: 0.045em;
-  text-transform: none;
-  font-weight: 500;
+  font-family: theme(fontFamily.serif);
+  font-size: var(--label);
+  font-weight: 550;
+  letter-spacing: 0.115em;
+  text-transform: uppercase;
+  line-height: 1.4;
 }
-
-/* Section mark — the one piece of structural apparatus in each section's
-   margin. A hanging section sign and number in the display face, the section's
-   short name beneath it in small capitals. It replaced a "§01 — Name" label
-   plus a numeral roundel, which said the same thing twice. */
-.section-mark { display: flex; flex-direction: column; gap: 0.35rem; }
-.section-mark .sm-num {
-  font-family: "Bodoni Moda Variable", "Bodoni Fallback", Didot, Georgia, serif;
-  font-variation-settings: "opsz" 96;
-  font-size: clamp(2.75rem, 5vw, 4.5rem);
-  line-height: 1;
-  color: rgb(var(--c-oxblood));
-  font-feature-settings: "lnum";
-}
-.section-mark .sm-name {
-  font-family: "EB Garamond Variable", "Garamond Fallback", Garamond, Georgia, serif;
-  font-variant-caps: small-caps;
-  letter-spacing: 0.045em;
-  font-size: 1rem;
-  color: rgb(var(--c-stone));
-  max-width: 12rem;
-  line-height: 1.3;
-}
-@media (max-width: 1023px) {
-  .section-mark { flex-direction: row; align-items: baseline; gap: 0.9rem; }
-  .section-mark .sm-num { font-size: 2.5rem; }
-  .section-mark .sm-name { max-width: none; }
-}
-
-/* The one call to action on a page. Set in the display face at reading size
-   rather than as a 13px tracked label, because the way into the product must
-   not be the least visible thing on the screen. */
-.cta {
-  font-family: "Bodoni Moda Variable", "Bodoni Fallback", Didot, Georgia, serif;
-  font-variation-settings: 'opsz' 40;
-  font-weight: 600;
-  font-size: 1.35rem;
-  letter-spacing: -0.005em;
-  color: rgb(var(--c-oxblood));
-  text-decoration: none;
-}
-.cta:hover { text-decoration: underline; text-decoration-color: rgb(var(--c-oxblood)); text-underline-offset: 0.18em; }
-
-/* Small caps for proper-noun lockups (wordmark, byline) — old-book typography */
-.smcp {
-  font-variant-caps: all-small-caps;
-  font-variant-numeric: oldstyle-nums;
-  letter-spacing: 0.06em;
-}
-
-/* ---------------------------------------------------------------------------
-   REFERENCE MARKS
-   An engraved plate keys its parts to a legend beneath the rule. Here the same
-   apparatus carries provenance: a measured figure states which meter produced
-   it. Ornamental in form, load-bearing in function — the page's whole claim is
-   that assumptions stay visible, and an unsourced number would violate it.
-   The mark itself is aria-hidden; the figure carries aria-describedby so a
-   screen reader gets the note rather than a floating letter.
-   --------------------------------------------------------------------------- */
-.refmark {
-  font-family: "Bodoni Moda Variable", "Bodoni Fallback", Didot, Georgia, serif;
-  font-variation-settings: 'opsz' 16;
-  font-style: italic;
-  font-weight: 500;
-  font-size: 0.4em;
-  line-height: 1;
-  vertical-align: 0.85em;
-  margin-left: 0.1em;
-  letter-spacing: 0;
+.eyebrow {
+  margin-bottom: 1.2rem;
   color: rgb(var(--c-oxblood));
 }
+.eyebrow::before { display: inline-block; vertical-align: middle; margin-right: 0.85rem; content: ''; width: 2.7rem; height: 1px; background: currentColor; }
 
-/* Legend row: the reference letter sits in its own narrow column so the notes
-   align on a single left edge, as a plate legend does. */
-.legend {
+a[href^="https://orcid.org/"] { display: inline-block; max-width: 100%; }
+.paper h1 { font-size: clamp(2rem, 3.6vw, 3.25rem); text-wrap: pretty; }
+.field, .resource {
   display: grid;
-  grid-template-columns: 1.15rem 1fr;
-  gap: 0.5rem 0.35rem;
+  grid-template-columns: 31% minmax(0, 1fr);
+  column-gap: 1.5rem;
+  align-items: baseline;
 }
-.legend dt {
-  font-family: "Bodoni Moda Variable", "Bodoni Fallback", Didot, Georgia, serif;
-  font-variation-settings: 'opsz' 16;
-  font-style: italic;
-  color: rgb(var(--c-oxblood));
-  line-height: 1.55;
+.field { border-top: var(--line); padding-block: 1rem; }
+.field:last-child { border-bottom: var(--line); }
+@media (max-width: 41rem) {
+  .field, .resource { grid-template-columns: 1fr; row-gap: 0.5rem; }
 }
-.legend dd {
-  margin: 0;
-  line-height: 1.55;
+
+.chapter {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, var(--measure)) 0.45fr;
+  column-gap: 4%;
+  padding-block: var(--section-space);
 }
+.section-mark { display: flex; flex-direction: column; gap: 0.75rem; }
+.sm-num { font-size: var(--heading); color: rgb(var(--c-oxblood)); font-weight: 450; }
+.sm-name { color: rgb(var(--c-stone)); }
+.chapter-body > :last-child { margin-bottom: 0; }
+@media (max-width: 69rem) {
+  .chapter { grid-template-columns: 1fr minmax(0, 3fr); }
+}
+@media (max-width: 49rem) {
+  .chapter { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+  .section-mark { flex-direction: row; align-items: baseline; }
+  .sm-num { font-size: var(--subheading); }
+}
+@media (max-width: 23rem) {
+  .wordmark { font-size: 1rem; }
+  .masthead nav { font-size: var(--note); }
+}
+
+/* Primary links use the display face on the same baseline as the other actions. */
+.actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.8rem 1.6rem; margin-top: 1.8rem; }
+.actions a { text-decoration: none; }
+.actions a:hover { text-decoration: underline; }
+.cta { color: rgb(var(--c-oxblood)); font-size: 1.35rem; font-weight: 600; letter-spacing: 0; }
+.actions .cta { border-bottom: 1px solid; padding-bottom: 0.25rem; }
+.actions .cta:hover { text-decoration: none; box-shadow: 0 1px; }
+
+code, .font-mono, .codeplate, .runcmd {
+  font-family: theme(fontFamily.mono);
+  font-size: var(--code);
+  font-variant-ligatures: none;
+}
+.runcmd {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 0.35em 0.7em;
+  padding-block: 1rem;
+  border-block: var(--line);
+}
+.runcmd + .runcmd { border-top: none; }
+.runcmd .prompt { color: rgb(var(--c-oxblood)); user-select: none; }
+.runcmd .note { grid-column: 2; font-family: theme(fontFamily.serif); font-style: italic; }
+.codeplate {
+  line-height: 1.65;
+  padding-block: 1.25rem;
+  border-block: var(--line);
+  overflow-x: auto;
+  tab-size: 2;
+}
+
+.hairline { height: 1px; background: rgb(var(--c-sepia)); border: 0; }
+.plate-rule { border: 1px solid var(--plate-outer); }
+.plate-rule-inner { border: 1px solid var(--plate-inner); }
+a {
+  color: inherit;
+  text-decoration: underline rgb(var(--c-oxblood) / 0.5) 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover { color: rgb(var(--c-oxblood)); text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid rgb(var(--c-oxblood)); outline-offset: 4px; }
+
 
 /* Shoulder note — a citation set in the gutter beside its passage rather than
    as a parenthetical inside it. Below the gutter breakpoint there is no margin
    to sit in, so it falls back to a ruled note under the passage. */
 .shoulder-note {
   display: block;
-  font-size: 0.82rem;
+  font-size: var(--note);
   line-height: 1.5;
   color: rgb(var(--c-stone));
   border-top: 1px solid rgb(var(--c-sepia));
@@ -335,7 +352,6 @@ body::before {
 }
 .shoulder-note .label {
   display: block;
-  font-size: 0.6rem;
   margin-bottom: 0.35rem;
 }
 @media (min-width: 1024px) {
@@ -364,14 +380,11 @@ body::before {
   display: none;
   align-items: baseline;
   gap: 0.6em;
-  padding: 0.62rem 1.5rem 0.55rem;
+  padding: 0.62rem max(var(--gutter), (100% - var(--page)) / 2) 0.55rem;
   background: var(--running-head-bg);
   backdrop-filter: saturate(120%) blur(2px);
   border-bottom: 1px solid rgb(var(--c-sepia));
-  font-family: "EB Garamond Variable", "Garamond Fallback", Garamond, Georgia, serif;
-  font-size: 0.92rem;
-  font-variant-caps: small-caps;
-  letter-spacing: 0.045em;
+  font-size: var(--note);
   color: rgb(var(--c-stone));
   opacity: 0;
   transform: translateY(-100%);
@@ -379,14 +392,9 @@ body::before {
 }
 .js #running-head { display: flex; }
 #running-head.is-shown { opacity: 1; transform: translateY(0); }
-#running-head .rh-mark {
-  font-family: "Bodoni Moda Variable", "Bodoni Fallback", Didot, Georgia, serif;
-  font-variation-settings: 'opsz' 16;
-  font-weight: 700;
-  font-size: 0.86rem;
-  letter-spacing: 0.08em;
-  text-transform: none;
-  color: rgb(var(--c-ink));
+#running-head .rh-mark { color: rgb(var(--c-ink)); }
+@media (max-width: 36rem) {
+  #running-head .rh-mark, #running-head .rh-sep { display: none; }
 }
 #running-head .rh-sep { color: rgb(var(--c-sepia)); }
 #running-head .rh-section { color: rgb(var(--c-oxblood)); }
@@ -394,114 +402,6 @@ body::before {
   #running-head { transition: opacity 0.28s ease; transform: none; }
 }
 @media print { #running-head { display: none !important; } }
-
-/* Force oldstyle figures inside serif text contexts */
-.fnums {
-  font-variant-numeric: oldstyle-nums proportional-nums;
-}
-
-/* Editorial drop cap — applied to first paragraph of §01 */
-.dropcap::first-letter {
-  float: left;
-  font-family: "Bodoni Moda Variable", "Bodoni Fallback", Didot, Georgia, serif;
-  font-variation-settings: 'opsz' 96;
-  font-size: 5.4em;
-  line-height: 0.86;
-  font-weight: 600;
-  color: rgb(var(--c-oxblood));
-  margin-right: 0.08em;
-  margin-top: 0.02em;
-  margin-bottom: -0.06em;
-  padding-top: 0.04em;
-}
-
-/* First-line small caps — the classic 18th-c book opening, paired with drop cap */
-.dropcap::first-line {
-  font-variant-caps: all-small-caps;
-  font-variant-numeric: oldstyle-nums;
-  letter-spacing: 0.06em;
-  font-weight: 500;
-}
-
-/* Hero run command — set as a typographic displayed element
-   (hairline rules above + below, no background tint, no border-left).
-   Reads as "publication displayed equation/quote", not "tech-demo code block". */
-.runcmd {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.55em 0.7em;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.95rem;
-  padding: 0.9em 0.1em;
-  border-top: 1px solid rgb(var(--c-sepia));
-  border-bottom: 1px solid rgb(var(--c-sepia));
-  user-select: text;
-}
-.runcmd .prompt { color: rgb(var(--c-oxblood)); user-select: none; }
-.runcmd .cmd    { color: rgb(var(--c-ink)); }
-.runcmd .note   { color: rgb(var(--c-stone)); font-size: 0.78rem; margin-left: auto; }
-
-/* Multi-line sibling of .runcmd — a configuration or call sequence that cannot
-   be said in one line. Same rules for the same reason: hairlines, no tint, no
-   chrome. A block of code on this page is a displayed figure, not a terminal
-   screenshot, so it must not import a code editor's colour scheme. Scrolls on
-   its own rather than widening the measure. */
-.codeplate {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.82rem;
-  line-height: 1.75;
-  color: rgb(var(--c-ink));
-  padding: 1.1em 0.1em;
-  border-top: 1px solid rgb(var(--c-sepia));
-  border-bottom: 1px solid rgb(var(--c-sepia));
-  overflow-x: auto;
-  white-space: pre;
-  tab-size: 2;
-}
-.codeplate .dim { color: rgb(var(--c-stone)); }
-
-.plate-rule       { border: 1px solid var(--plate-outer); }
-.plate-rule-inner { border: 1px solid var(--plate-inner); }
-
-.hairline {
-  height: 1px;
-  background: rgb(var(--c-sepia));
-  border: 0;
-}
-
-a {
-  color: inherit;
-  text-decoration-line: underline;
-  text-decoration-color: rgb(var(--c-oxblood) / 0.35);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.22em;
-  transition: text-decoration-color 0.2s ease;
-}
-a:hover {
-  text-decoration-color: rgb(var(--c-oxblood));
-}
-a:focus-visible {
-  outline: 2px solid rgb(var(--c-oxblood));
-  outline-offset: 3px;
-  border-radius: 1px;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .reveal {
-    opacity: 0;
-    transform: translateY(8px);
-    animation: fade-up 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
-  }
-  .reveal-1 { animation-delay: 0.03s; }
-  .reveal-2 { animation-delay: 0.08s; }
-  .reveal-3 { animation-delay: 0.14s; }
-  .reveal-4 { animation-delay: 0.22s; }
-  .reveal-5 { animation-delay: 0.30s; }
-}
-@keyframes fade-up {
-  to { opacity: 1; transform: translateY(0); }
-}
 
 /* ---------------------------------------------------------------------------
    PLATE INK-IN
@@ -563,34 +463,16 @@ a:focus-visible {
     line-height: 1.45;
   }
 
-  /* Kill paper-grain, motion, animations */
-  body::before          { display: none !important; }
-  .reveal, .reveal-1,
-  .reveal-2, .reveal-3,
-  .reveal-4, .reveal-5  { opacity: 1 !important; transform: none !important; animation: none !important; }
-  .figure-svg > svg     { clip-path: none !important; opacity: 1 !important; }
-
-  /* Hide interactive chrome */
-  nav[aria-label="Primary"],
-  header a[href="/"]    { /* keep wordmark */ }
-  nav[aria-label="Primary"] { display: none !important; }
-
-  /* Keep masthead but recede the rules */
-  .hairline             { background: #888; }
-
-  /* Display hierarchy — tighten for paper */
-  .display              { font-variation-settings: 'opsz' 40; }
-  h1.display            { font-size: 28pt; line-height: 1.05; }
-  h2.display            { font-size: 18pt; line-height: 1.15; }
-  h3.display            { font-size: 13pt; line-height: 1.2; }
-
-  /* Drop cap proportional for print */
-  .dropcap::first-letter {
-    font-size: 4.4em;
-    color: #000;
-  }
-
-  /* Section labels in oxblood read as colored gray on cheap printers; force black */
+  body::before, nav[aria-label="Primary"] { display: none !important; }
+  .figure-svg > svg { clip-path: none !important; opacity: 1 !important; }
+  .masthead, main, footer { width: 100%; }
+  h1 { font-size: 28pt; }
+  h2 { font-size: 18pt; }
+  h3 { font-size: 13pt; }
+  .chapter { display: block; padding-block: 1.5rem; }
+  .section-mark { flex-direction: row; align-items: baseline; margin-bottom: 0.8rem; }
+  .sm-num { font-size: 13pt; }
+  /* Restore uniform ink for paper. */
   .label, .sm-num, .text-oxblood, .text-stone, .text-ink { color: #000 !important; }
   a, a:visited          { color: #000 !important; text-decoration: none; }
 
@@ -621,94 +503,8 @@ a:focus-visible {
   a.font-mono[href^="http"]::after { content: ""; }
 
   /* Section breaks shouldn't split mid-paragraph if avoidable */
-  section, article      { break-inside: avoid-page; }
+  article               { break-inside: avoid-page; }
   h1, h2, h3            { break-after: avoid-page; }
 
-  /* Page footer: print the build SHA + URL on every page */
   footer .label         { font-size: 8pt; }
-}
-
-/* ---------------------------------------------------------------------------
-   REGISTER — the home page's five questions, ruled like the head of a ledger
-   page. Double rule above and below (the register's frame), hairline column
-   rules between the questions. Stacks to single entries under lg.
-   --------------------------------------------------------------------------- */
-.register {
-  display: grid;
-  grid-template-columns: 1fr;
-  border-top: 3px double rgb(var(--c-ink) / 0.55);
-  border-bottom: 3px double rgb(var(--c-ink) / 0.55);
-}
-.reg-col {
-  display: flex;
-  flex-direction: column;
-  padding: 1.5rem 0;
-  border-top: 1px solid rgb(var(--c-sepia) / 0.6);
-}
-.reg-col:first-child { border-top: 0; }
-.reg-q {
-  font-family: "Bodoni Moda Variable", "Bodoni Fallback", Didot, Georgia, serif;
-  font-size: 1.5rem;
-  line-height: 1.14;
-  color: rgb(var(--c-ink));
-  padding-bottom: 0.9rem;
-  margin-bottom: 0.9rem;
-  border-bottom: 1px solid rgb(var(--c-sepia) / 0.6);
-}
-.reg-body { color: rgb(var(--c-stone)); line-height: 1.55; flex: 1; }
-.reg-link {
-  margin-top: 1rem;
-  font-variant-caps: small-caps;
-  letter-spacing: 0.045em;
-  color: rgb(var(--c-oxblood));
-  text-decoration: none;
-}
-.reg-link:hover { text-decoration: underline; }
-/* Titles in a list of works: the list itself says they are links, so the
-   underline waits for hover or focus instead of striking every title. */
-.title-link { text-decoration-color: transparent; }
-.title-link:hover, .title-link:focus-visible { text-decoration-color: rgb(var(--c-oxblood)); }
-@media (min-width: 1024px) {
-  .register { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .reg-col { padding: 1.75rem 1.4rem 1.5rem; border-top: 0; border-left: 1px solid rgb(var(--c-sepia) / 0.6); }
-  .reg-col:first-child { border-left: 0; padding-left: 0; }
-  .reg-col:last-child { padding-right: 0; }
-  .reg-q { min-height: calc(3 * 1.14em + 0.9rem); display: flex; align-items: flex-end; }
-  .reg-body { font-size: 0.97rem; }
-}
-
-/* A command is one long unbroken token (a raw.githubusercontent URL); without
-   this it set the phone layout viewport to ~750px and zoomed the page out. */
-.runcmd .cmd { overflow-wrap: anywhere; }
-
-/* CASE RECORD — one real episode from the development record, set as a short
-   ruled docket: the step on the left in small capitals, what happened on the
-   right. Same frame as the register (double rule above and below). */
-.case-record {
-  border-top: 3px double rgb(var(--c-ink) / 0.55);
-  border-bottom: 3px double rgb(var(--c-ink) / 0.55);
-}
-.case-record > div {
-  display: grid;
-  grid-template-columns: 7.5rem minmax(0, 1fr);
-  gap: 1.25rem;
-  padding: 1.1rem 0;
-  border-top: 1px solid rgb(var(--c-sepia) / 0.6);
-}
-.case-record > div:first-child { border-top: 0; }
-.case-record dt {
-  font-variant-caps: small-caps;
-  letter-spacing: 0.045em;
-  color: rgb(var(--c-oxblood));
-  padding-top: 0.1rem;
-}
-.case-record dd { color: rgb(var(--c-ink)); line-height: 1.55; }
-.case-source {
-  padding: 0.9rem 0 1rem;
-  border-top: 1px solid rgb(var(--c-sepia) / 0.6);
-  font-size: 0.9rem;
-  color: rgb(var(--c-stone));
-}
-@media (max-width: 639px) {
-  .case-record > div { grid-template-columns: 1fr; gap: 0.3rem; }
 }

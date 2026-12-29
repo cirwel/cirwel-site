@@ -1,0 +1,39 @@
+---
+interface Props { record: string }
+const { record } = Astro.props;
+---
+<section class="intro">
+  <div>
+    <p class="eyebrow label"><slot name="eyebrow" /></p>
+    <h1><slot name="title" /></h1>
+    <slot />
+  </div>
+  <aside>
+    <h2 class="label">{record}</h2>
+    <dl><slot name="facts" /></dl>
+  </aside>
+</section>
+
+<style>
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 6%;
+    padding-block: var(--section-space);
+    align-items: start;
+  }
+  aside { font-size: var(--note); }
+  aside h2 { color: rgb(var(--c-oxblood)); margin: 0 0 1rem; }
+  dl {
+    display: grid;
+    grid-template-columns: minmax(5rem, 1fr) 2.6fr;
+    border-bottom: 1px solid rgb(var(--c-sepia));
+  }
+  dl > :global(*) { padding-block: 0.8rem; border-top: 1px solid rgb(var(--c-sepia)); }
+  dl :global(dt) { color: rgb(var(--c-stone)); padding-right: 0.5rem; font-style: italic; }
+  @media (max-width: 59rem) {
+    .intro { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+    aside { max-width: var(--measure); }
+    dl { grid-template-columns: minmax(5rem, 1fr) 3fr; }
+  }
+</style>
