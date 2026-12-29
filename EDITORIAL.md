@@ -9,7 +9,8 @@ to study the questions and a tool people can run themselves.
 Start with a problem someone can picture. Name who did what, what was
 observed and what remains open. Let readers inspect the source. Write in
 Kenny’s voice where he describes his work, and address the reader directly
-in instructions. Explain unfamiliar terms where they matter.
+in instructions. Explain unfamiliar terms where they matter. Describe other
+products factually and leave out value judgments.
 
 Choose the structure that fits the material. A case might follow a claim,
 a challenge and an outcome. A paper might begin with the question it asks.
@@ -18,6 +19,7 @@ paragraphs and section order are editorial choices.
 
 Keep the title useful in search. Pair UNITARES with its category, an
 open-source MCP server for shared agent memory and cross-model review.
+This helps readers and search engines distinguish it from the UN’s UNITAR.
 Use CIRWEL Research for the program and CIRWEL Systems for the trade name.
 Keep navigation, descriptions, structured data, share art and llms.txt
 consistent with the visible pages.

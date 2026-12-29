@@ -3,6 +3,12 @@
   "entries": [
     {
       "date": "2026-12-29",
+      "where": "Architecture and structured data",
+      "note": "Distinguished the Hermes lifecycle plugin from the request proxy for OpenAI-compatible clients. Scoped advisory file leases to the three supported coding hosts.",
+      "ref": "https://github.com/cirwel/unitares-host-adapter#readme"
+    },
+    {
+      "date": "2026-12-29",
       "where": "Home, Build and llms.txt",
       "note": "Clarified how UNITARES grades results. Self-reports carry little weight even with references. Higher grades require server observation or a source outside the reporting agent. Removed advice to use an identifier alone to preserve identity across process restarts.",
       "ref": "https://github.com/cirwel/unitares#reports-are-graded-not-trusted"

@@ -398,6 +398,18 @@
         "If `claude`, `codex`, `agy` or `hermes` is installed and signed in on the machine, `consult` can ask it."
       ],
       "why": "Check the examples on the build page against the current CLI list. Release installations can support a subset."
+    },
+    {
+      "id": "ecosystem-host-adapter",
+      "page": "ecosystem",
+      "site_says": "Hermes Agent uses a lifecycle plugin. OpenAI-compatible clients connect through a request proxy.",
+      "source": "host-adapter-readme",
+      "must_contain": [
+        "The default Hermes plugin creates an identity for each active session",
+        "through lifecycle hooks or a [request proxy]",
+        "OpenAI-compatible clients — Ollama, Open WebUI, Cursor (governance proxy)"
+      ],
+      "why": "Hermes installs a lifecycle plugin. The request proxy serves OpenAI-compatible clients."
     }
   ],
   "retired_phrasings": [

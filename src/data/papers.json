@@ -196,7 +196,7 @@
       "false-alarm calibration",
       "pre-registered benchmark"
     ],
-    "summary": "When advisers disagree, should a briefing preserve the dispute or summarize common ground? A blinded study tests both approaches on sound and flawed decisions.",
+    "summary": "When advisors disagree, should a briefing preserve the dispute or summarize common ground? A blinded study tests both approaches on sound and flawed decisions.",
     "abstract": [
       "Decision makers reviewing consequential packets with an AI assistant face paired hazards of uncritical deferral on flawed inputs and false alarms on sound ones. Multi-model advisory tools can either synthesize common ground or preserve structured two-sided cruxes where advisors disagree.",
       "This study evaluates a local multi-family briefing pipeline in a pre-registered, blinded benchmark of paired flawed and sound decision scenarios across four domains, comparing unbriefed decisions, single-advisor briefs, common-ground synthesis, and structured disagreement cards across cross-family synthesizer and decider pairings."

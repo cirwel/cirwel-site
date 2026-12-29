@@ -8,8 +8,8 @@
     },
     {
       "kind": "Challenge",
-      "text": "What if the first part of a file fails to scan and the second succeeds? The second scan reset the counter to zero. The review left that objection open as condition 2.",
-      "source": "Review history",
+      "text": "What if the first part of a file fails to scan and the second succeeds? The second scan reset the counter to zero. The structured review in UNITARES left that objection open as condition 2.",
+      "source": "Published review summary",
       "url": "https://github.com/cirwel/unitares/blob/master/docs/evaluations/review-correction-traces-2026-09-21.md#a-condition-survived-the-original-session-and-became-a-later-repair--pr-2317"
     },
     {
