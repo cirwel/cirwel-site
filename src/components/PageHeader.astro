@@ -1,13 +1,12 @@
 ---
 import markSvg from '../../public/mark-c-illuminated.svg?raw';
 
-interface Props { currentPath: string }
-const { currentPath } = Astro.props;
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const contactHref = ['/', '/research', '/build'].includes(currentPath) ? '#contact' : '/#contact';
 const links = [
   { href: '/ecosystem', title: 'Architecture' },
   { href: '/build', title: 'Build' },
   { href: '/research', title: 'Research' },
-  { href: ['/', '/research', '/build'].includes(currentPath) ? '#contact' : '/#contact', title: 'Contact' },
 ];
 ---
 <header class="masthead">
@@ -17,10 +16,12 @@ const links = [
   </a>
   <nav aria-label="Primary">
     {links.map(({href, title}) => (
-      <a href={href} aria-current={currentPath === href ? 'page' : undefined}>{title}</a>
+      <a href={href} aria-current={currentPath === href ? 'page' :
+        href === '/research' && currentPath.startsWith('/papers/') ? 'location' : undefined}>{title}</a>
     ))}
     <a class="external" href="https://doi.org/10.5281/zenodo.19647159">Paper<span aria-hidden="true">↗</span></a>
     <a class="external" href="https://github.com/cirwel/unitares">Source<span aria-hidden="true">↗</span></a>
+    <a href={contactHref}>Contact</a>
   </nav>
   <button id="impression" type="button" aria-label="Theme follows your system">
     <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">

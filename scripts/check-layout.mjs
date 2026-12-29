@@ -35,6 +35,7 @@ try {
         const roles = ['.chapter h2', '.lead', '.label', 'code, .font-mono', 'h3, .display'];
         return {
           overflow: document.documentElement.scrollWidth > innerWidth,
+          missingAnchor: all('a[href^="#"]').find(a => !document.getElementById(a.hash.slice(1)))?.hash,
           navRows: new Set(nav.map(a => a.offsetTop)).size,
           wrappedLink: nav.some(a => a.offsetHeight > parseFloat(getComputedStyle(a).lineHeight) * 2),
           titleRows: rows(document.querySelector('h1')),
@@ -46,6 +47,7 @@ try {
         };
       });
       const where = `${file} at ${width}px`;
+      assert(!result.missingAnchor, `Missing ${result.missingAnchor} on ${where}`);
       assert(!result.overflow, `Horizontal overflow on ${where}`);
       assert.equal(result.navRows, 1, `Wrapped navigation on ${where}`);
       assert(!result.wrappedLink, `Wrapped header link on ${where}`);

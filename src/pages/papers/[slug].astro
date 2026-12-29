@@ -54,7 +54,7 @@ const recordUrl = `https://doi.org/${paper.doi}`;
     {paper.rights.map((right) => <meta name="DC.rights" content={right.url || right.label} />)}
   </Fragment>
 
-  <PageHeader currentPath="/research" />
+  <PageHeader />
 
   <main class="paper">
     <PageIntro record="Bibliographic record">
