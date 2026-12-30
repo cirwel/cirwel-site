@@ -3,6 +3,12 @@
   "entries": [
     {
       "date": "2026-12-30",
+      "where": "Home, A real handoff; Architecture, Shared memory and Policy & review",
+      "note": "Replaced the PR #2128/#2317 file-scanner example, which targeted the Watcher resident retired on 2026-11-24 and removed from cirwel/unitares, with a live core-server case: PR #1512 cited zero audit-log rows, finding 2026-11-26T11:22:07.698340+00:00 showed the handler crashed on a nonexistent audit_logger.log() call before applying changes, and PR #3413 fixed the handler and test two days later.",
+      "ref": "https://github.com/cirwel/unitares/pull/3413"
+    },
+    {
+      "date": "2026-12-30",
       "where": "Build, Local installation",
       "note": "Updated local-versus-Docker storage guidance after Apache AGE was retired upstream: v5.2.0 local installs omit graph links, while the development manual documents relational links in PostgreSQL across all installs and lists Redis, a dedicated file-lease service, and optional hybrid search as Docker additions.",
       "ref": "https://github.com/cirwel/unitares/pull/3809"

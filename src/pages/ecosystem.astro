@@ -63,13 +63,13 @@ import CaseDiagrams from '../components/CaseDiagrams.astro';
       <h2>How findings survive a restart</h2>
       <p>Suppose an initial session reports that an upload test fails intermittently, and a later session traces the failure to clock skew. Instead of overwriting or burying the first report, the second session records a correction that supersedes it while keeping the earlier entry linked.</p>
       <CaseDiagrams kind="knowledge" />
-      <p class="mt-6">People and agents both contribute to the same provenance-tracked store, with source, status, and lifecycle intact. The <a href="/build#loop">worked example</a> shows the exact calls for writing and superseding a finding.</p>
+      <p class="mt-6">People and agents both contribute to the same provenance-tracked store, with source, status, and lifecycle intact — as in the <a href="/#example">threshold-audit finding</a> carried into a later fix. The <a href="/build#loop">worked example</a> shows the exact calls for writing and superseding a finding.</p>
     </Chapter>
 
     <Chapter id="verdicts" number="IV" label="Policy &amp; review">
       <h2>What happens when agents disagree?</h2>
       <div class="space-y-5">
-        <p>Before committing to a change, an agent can ask one or more other models for advice with <code>consult</code>, returning each model’s response separately. Structured review goes further: it records objections, conditions for accepting the work, and their later resolution, as in the <a href="/#example">file scanner review</a>.</p>
+        <p>Before committing to a change, an agent can ask one or more other models for advice with <code>consult</code>, returning each model’s response separately. Structured review goes further: it records objections, conditions for accepting the work, and their later resolution across sessions.</p>
         <p>At a milestone check-in, the server returns a recommended policy action — proceed, guide, or pause — with a named reason. By default, a pause is advisory and the check-in proceeds without holding writes.</p>
         <p>When the operator enables enforcement, a pause holds writes that require server approval until recovery, review, operator action, or expiry lifts it, with recovery recorded as its own event. Actions outside the server remain the host’s responsibility.</p>
       </div>

@@ -2,21 +2,21 @@
   "entries": [
     {
       "kind": "Claim",
-      "text": "A coding agent’s pull request (#2128) split large file scans into smaller regions, stating that the failure counter clears only after a genuinely usable scan.",
-      "source": "Original change · #2128",
-      "url": "https://github.com/cirwel/unitares/pull/2128"
+      "text": "Pull request #1512 cited zero rows in the audit log as evidence that a threshold-change path was unused. Its test for the surviving admin path checked only that the response did not say “admin-only.”",
+      "source": "Original change · #1512",
+      "url": "https://github.com/cirwel/unitares/pull/1512"
     },
     {
       "kind": "Challenge",
-      "text": "A structured review in UNITARES raised condition 2: if an earlier region fails and a later region succeeds, the second scan resets the failure counter to zero. The review session ended with that condition still unresolved.",
-      "source": "Published review summary",
-      "url": "https://github.com/cirwel/unitares/blob/master/docs/evaluations/review-correction-traces-2026-09-21.md#a-condition-survived-the-original-session-and-became-a-later-repair--pr-2317"
+      "text": "On 26 November 2026, a session saved a finding in UNITARES: the audit log was empty because the handler called a nonexistent audit_logger.log() method and crashed before applying any change.",
+      "source": "Live source note · config.py",
+      "url": "https://github.com/cirwel/unitares/blob/master/src/mcp_handlers/admin/config.py#L93-L96"
     },
     {
       "kind": "Outcome",
-      "text": "Ten days after the review opened, PR #2317 cited condition 2 and implemented it: at least one region must succeed and none may fail, with a regression test covering the missed case.",
-      "source": "Merged · 19 September 2026",
-      "url": "https://github.com/cirwel/unitares/pull/2317"
+      "text": "Two days later, PR #3413 cited that finding, added a typed audit method so changes apply and log, disclosed that overrides stay in process memory, and updated the test to verify both the new value and the audit rows.",
+      "source": "Merged · 28 November 2026",
+      "url": "https://github.com/cirwel/unitares/pull/3413"
     }
   ]
 }
