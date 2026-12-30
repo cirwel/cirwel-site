@@ -3,6 +3,12 @@
   "entries": [
     {
       "date": "2026-12-30",
+      "where": "Home, Install; Build, Local installation and Connect a client",
+      "note": "Synced hook-free client MCP registration commands (Antigravity without --, Claude Code with --scope user, Hermes direct MCP, and OpenCode) and re-pinned file-claim and edit-lease descriptions against cirwel/unitares#3824 and #3826.",
+      "ref": "https://github.com/cirwel/unitares/pull/3826"
+    },
+    {
+      "date": "2026-12-30",
       "where": "Home, Install; Build, Where it fits; Architecture, Integration; structured data",
       "note": "Distinguished plugin per-edit leases (for Claude Code, Codex, and Antigravity) from advisory MCP file_claim announcements (available to any connected agent on development builds after v5.2.0) and re-pinned the server README claims after cirwel/unitares#3785.",
       "ref": "https://github.com/cirwel/unitares/pull/3785"

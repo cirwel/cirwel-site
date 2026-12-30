@@ -1,10 +1,11 @@
 ---
 // Keep both install sections in step with the commands pinned in claims.json.
 const clients = [
-  ['Antigravity CLI', 'agy mcp add unitares -- uvx unitares'],
-  ['Claude Code', 'claude mcp add unitares -- uvx unitares'],
+  ['Antigravity CLI', 'agy mcp add unitares uvx unitares'],
+  ['Claude Code', 'claude mcp add unitares --scope user -- uvx unitares'],
   ['Codex', 'codex mcp add unitares -- uvx unitares'],
-  ['Hermes Agent', 'hermes plugins install cirwel/unitares-host-adapter'],
+  ['Hermes Agent', 'hermes mcp add unitares --command uvx --args unitares'],
+  ['OpenCode', 'opencode mcp add --global unitares -- uvx unitares'],
 ];
 ---
 <div class="runcmd">

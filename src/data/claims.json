@@ -216,45 +216,46 @@
     {
       "id": "home-edit-leases",
       "page": "home",
-      "site_says": "For Claude Code, Codex, and Antigravity, the companion plugin adds short per-edit leases that can block simultaneous writes in cooperating sessions.",
+      "site_says": "Optional edit hooks in the companion plugin (for Claude Code, Codex, and Antigravity) can block simultaneous writes with short leases",
       "source": "readme",
       "must_contain": [
-        "The optional [plugin](#connect-your-agent) also takes short edit leases that can block simultaneous writes in supported tools.",
-        "adds per-edit leases for supported tools"
+        "can block a supported edit while another session holds a short lease.",
+        "The local server offers leases by default."
       ],
-      "why": "The optional plugin adds short per-edit leases on Claude Code, Codex, and Antigravity (cirwel/unitares#3785)."
+      "why": "Optional edit hooks block supported simultaneous writes with short leases; server offers leases by default (cirwel/unitares#3824, #3826)."
     },
     {
       "id": "home-file-claims",
       "page": "home",
-      "site_says": "On development builds, any connected MCP agent can also announce advisory file claims without a plugin.",
+      "site_says": "on development builds, any connected MCP agent can also announce advisory file claims without a plugin.",
       "source": "readme",
       "must_contain": [
-        "Any connected agent can announce planned edits and check who else is working on them. Claims are advisory."
+        "announce planned edits and see who else is working on a file",
+        "Claims never block edits."
       ],
-      "why": "Advisory MCP file claims are available to any connected agent without a plugin on development builds (cirwel/unitares#3785)."
+      "why": "Advisory MCP file claims are available without a plugin on development builds and never block edits (cirwel/unitares#3826)."
     },
     {
       "id": "build-edit-leases",
       "page": "build",
-      "site_says": "For Claude Code, Codex, and Antigravity, unitares-governance-plugin also adds short per-edit leases",
+      "site_says": "Optional edit hooks in unitares-governance-plugin (for Claude Code, Codex, and Antigravity) can also block a supported edit while another session holds a short lease on the file, and by default, edits go ahead if the lease service is unreachable.",
       "source": "readme",
       "must_contain": [
-        "The optional [plugin](#connect-your-agent) also takes short edit leases that can block simultaneous writes in supported tools.",
-        "adds per-edit leases for supported tools"
+        "can block a supported edit while another session holds a short lease.",
+        "By default, edits go ahead if the lease service is unreachable."
       ],
-      "why": "Short per-edit leases belong to the Claude Code, Codex, and Antigravity plugin rather than every MCP client; pinning against the server README keeps the scope aligned (cirwel/unitares#3785)."
+      "why": "Pins optional edit-hook lease blocking and default fail-open behavior against the server README (cirwel/unitares#3824, #3826)."
     },
     {
       "id": "build-file-claims-release",
       "page": "build",
-      "site_says": "On development builds (after v5.2.0), any connected MCP agent can also announce advisory file claims with file_claim without a plugin.",
+      "site_says": "On development builds (after v5.2.0), any connected MCP agent can also announce advisory file claims with file_claim without hooks or a plugin.",
       "source": "install-manual",
       "must_contain": [
         "The published 5.2.0 package and images predate the tool.",
-        "Turning it off leaves advisory MCP claims available."
+        "Turning off leases leaves the separate advisory tool available on builds that include it."
       ],
-      "why": "Pins the v5.2.0 vs development-build boundary for MCP file_claim against the server's installation manual."
+      "why": "Pins the v5.2.0 vs development-build boundary for MCP file_claim against the server's installation manual (cirwel/unitares#3824)."
     },
     {
       "id": "build-walkthrough-steps",
@@ -368,22 +369,22 @@
     {
       "id": "build-one-command-agy",
       "page": "build",
-      "site_says": "agy mcp add unitares -- uvx unitares",
+      "site_says": "agy mcp add unitares uvx unitares",
       "source": "readme",
       "must_contain": [
-        "agy mcp add unitares -- uvx unitares"
+        "agy mcp add unitares uvx unitares"
       ],
-      "why": "The README's one-command install for Antigravity CLI, verbatim."
+      "why": "The README's one-command install for Antigravity CLI, verbatim (cirwel/unitares#3826)."
     },
     {
       "id": "build-one-command",
       "page": "build",
-      "site_says": "claude mcp add unitares -- uvx unitares",
+      "site_says": "claude mcp add unitares --scope user -- uvx unitares",
       "source": "readme",
       "must_contain": [
-        "claude mcp add unitares -- uvx unitares"
+        "claude mcp add unitares --scope user -- uvx unitares"
       ],
-      "why": "The README's one-command install for Claude Code, verbatim."
+      "why": "The README's one-command install for Claude Code, verbatim (cirwel/unitares#3826)."
     },
     {
       "id": "build-one-command-codex",
@@ -398,12 +399,22 @@
     {
       "id": "build-one-command-hermes",
       "page": "build",
-      "site_says": "hermes plugins install cirwel/unitares-host-adapter",
-      "source": "host-adapter-readme",
+      "site_says": "hermes mcp add unitares --command uvx --args unitares",
+      "source": "readme",
       "must_contain": [
-        "hermes plugins install cirwel/unitares-host-adapter"
+        "hermes mcp add unitares --command uvx --args unitares"
       ],
-      "why": "The host-adapter README's one-command Hermes Agent lifecycle plugin install, verbatim."
+      "why": "The README's hook-free MCP install for Hermes Agent, verbatim (cirwel/unitares#3826)."
+    },
+    {
+      "id": "build-one-command-opencode",
+      "page": "build",
+      "site_says": "opencode mcp add --global unitares -- uvx unitares",
+      "source": "readme",
+      "must_contain": [
+        "opencode mcp add --global unitares -- uvx unitares"
+      ],
+      "why": "The README's hook-free MCP install for OpenCode, verbatim (cirwel/unitares#3826)."
     },
     {
       "id": "build-one-command-limits",

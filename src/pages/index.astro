@@ -130,7 +130,7 @@ const readings = [
         The first agent starts a shared local server on port 8767 with an embedded database, and later agents on the machine join that same server. Run <code>uvx unitares</code> in a terminal to see the dashboard address and status.
       </p>
       <p>
-        For Claude Code, Codex, and Antigravity, the <a href="/build#connect">companion plugin</a> adds short per-edit leases that can block simultaneous writes in cooperating sessions. On development builds, any connected MCP agent can also announce advisory file claims without a plugin.
+        Shared memory, reviews, and check-ins work through plain MCP without hooks. Optional edit hooks in the <a href="/build#connect">companion plugin</a> (for Claude Code, Codex, and Antigravity) can block simultaneous writes with short leases; on development builds, any connected MCP agent can also announce advisory file claims without a plugin.
       </p>
       <p class="mt-5">
         <a href="/build#run">Setup details</a> · <a href="/build#docker">Run on a server with Docker</a> · <a href="/ecosystem">How it fits together</a>
