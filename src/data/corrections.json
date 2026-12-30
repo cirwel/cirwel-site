@@ -3,6 +3,12 @@
   "entries": [
     {
       "date": "2026-12-29",
+      "where": "Architecture, Footer, Paper v6 catalog, JSON-LD, llms.txt",
+      "note": "Reframed Paper v6 (DOI 10.5281/zenodo.19647159) from 'the system itself' / 'runtime governance framework' to the Feb–Apr 2026 runtime state-estimation paper, pointed page-level JSON-LD 'about' at the UNITARES repository rather than Paper v6, and routed architecture and footer research links to /research instead of singling out v6.",
+      "ref": "https://github.com/cirwel/unitares/pull/3794"
+    },
+    {
+      "date": "2026-12-29",
       "where": "Architecture and structured data",
       "note": "Distinguished the Hermes lifecycle plugin from the request proxy for OpenAI-compatible clients. Scoped advisory file leases to the three supported coding hosts.",
       "ref": "https://github.com/cirwel/unitares-host-adapter#readme"

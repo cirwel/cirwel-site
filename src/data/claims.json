@@ -574,6 +574,18 @@
       "retired": "2026-12-22",
       "commit": "https://github.com/cirwel/unitares/pull/3601",
       "why": "UNITARES 5.1.0 is on PyPI as `unitares`, and the README's install is now `claude mcp add unitares -- uvx unitares`. The trial command still works but is no longer what the server documents first."
+    },
+    {
+      "text": "The system itself: how UNITARES tracks",
+      "retired": "2026-12-29",
+      "commit": "https://github.com/cirwel/unitares/pull/3794",
+      "why": "Paper v6 covers the Feb–Apr 2026 runtime state-estimation model and calibration study, not the full accountability kernel (shared findings, advisory file claims, cross-model consult, governed review, outcomes, and reconstruction)."
+    },
+    {
+      "text": "UNITARES is a runtime governance framework for heterogeneous fleets",
+      "retired": "2026-12-29",
+      "commit": "https://github.com/cirwel/unitares/pull/3794",
+      "why": "Retired framing from Paper v6's original abstract; UNITARES's canonical definition is a self-hosted, single-operator federation kernel for agent identity, claims and evidence, review, outcomes, and reconstruction."
     }
   ],
   "not_mechanically_checked": []
