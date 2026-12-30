@@ -168,7 +168,7 @@ state = check_working_state(client_session_id=next_sid)`;
       <h2>Connect over MCP</h2>
       <p class="lead mb-6">Use the registration command for your client above, or add the HTTP endpoint directly in any client that supports Streamable HTTP MCP.</p>
       <div class="space-y-5">
-        <p>Shared memory, milestone check-ins, reviews, and file claims all work through direct MCP tool calls without hooks or a plugin. If you also install the optional <a href="https://github.com/cirwel/unitares-governance-plugin">companion plugin</a> for Claude Code or Codex, skip the separate registration command so tools are not listed twice. In Codex, trust the bundled hooks under <code>/hooks</code> before starting a new session.</p>
+        <p>Shared memory, milestone check-ins, reviews, and (on development builds after v5.2.0) advisory file claims all work through direct MCP tool calls without hooks or a plugin. If you also install the optional <a href="https://github.com/cirwel/unitares-governance-plugin">companion plugin</a> for Claude Code or Codex, skip the separate registration command so tools are not listed twice. In Codex, trust the bundled hooks under <code>/hooks</code> before starting a new session.</p>
         <p>For Antigravity, pair the registration command above with the plugin’s hook installer when you want automatic edit leases. For Hermes Agent, use direct MCP above, or add the optional <a href="https://github.com/cirwel/unitares-host-adapter">host adapter</a> for lifecycle hooks or an OpenAI-compatible request proxy.</p>
       </div>
 
