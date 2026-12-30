@@ -106,7 +106,7 @@ const recordUrl = `https://doi.org/${paper.doi}`;
           {paper.abstract.map((paragraph) => <p>{paragraph}</p>)}
           <p class="note pt-4 border-t border-sepia">
             {paper.section === 'papers' ? (
-              <>Dated measurements, tables, and proofs are in the <a href={pdfPath}>full PDF</a>. Current evidence status across the live deployment lives in <a href={ledger} class="font-mono">EVIDENCE_AND_LIMITS.md</a>.</>
+              <>Dated measurements and tables are in the <a href={pdfPath}>full PDF</a>. Current deployment evidence is maintained in <a href={ledger} class="font-mono">EVIDENCE_AND_LIMITS.md</a>.</>
             ) : (
               <>Full methods, tables, and limitations are in the <a href={pdfPath}>full PDF</a>.</>
             )}

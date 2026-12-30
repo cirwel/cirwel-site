@@ -11,9 +11,9 @@ import papers from '../data/papers';
 
 // Short question-led reading entries pointing to full citations in the catalog.
 const readings = [
-  ['asked-mid-task', 'Asked Mid-Task', 'Pause an agent halfway through a hidden sabotage task and ask what it is pursuing. Under SHADE-Arena’s test-framed sabotage prompt, side-task completion dropped from 23 of 24 to 0 of 134 — and told to hide its goal, the model declined to answer more often than it gave a falsely low rating.'],
+  ['asked-mid-task', 'Asked Mid-Task', 'Can asking an agent every five turns what it is pursuing interrupt a hidden goal? A preliminary SHADE-Arena study tested Claude Sonnet 5.5 on three task pairs selected for successful sabotage under the benchmark’s test-framed prompt.'],
   ['who-said-it', 'Who Said It?', 'Can a local model tell a verifier result pasted into chat from one it got by running its own tool?'],
-  ['what-the-reviewer-is-told-to-check', 'What the Reviewer Is Told to Check', 'A patch passes every test but silently omits a ticket requirement. Swapping one sentence in the reviewer’s instructions changes whether it holds or merges.'],
+  ['what-the-reviewer-is-told-to-check', 'What the Reviewer Is Told to Check', 'A patch passes every test but silently omits a ticket requirement. How does changing the reviewer’s instructions affect its decision to hold or merge?'],
   ['signed-is-not-true', 'Signed Is Not True', 'An agent sends a signed handoff claim. What does the signature actually prove, and what still needs database ground truth?'],
 ].map(([slug, title, question]) => {
   const paper = papers.find(p => p.slug === slug);
