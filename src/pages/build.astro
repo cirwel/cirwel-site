@@ -138,7 +138,7 @@ state = check_working_state(client_session_id=next_sid)`;
 
       <h3 class="mt-12 mb-4">Getting a second opinion</h3>
       <p>
-        The core record works without any model connection. For cross-model critique, <code>consult</code> asks a local model by default; with <code>uvx unitares</code> it can also ask signed-in tools such as Claude Code, Codex, and Antigravity. Questions stay on local models by default unless the call explicitly allows an outside model. Ollama is optional, and fallback is an explicit choice. <a href="https://github.com/cirwel/unitares/blob/master/docs/guides/CONSULT.md">Configure consultation</a>.
+        The core record works without any model connection. For cross-model critique, <code>consult</code> can ask a configured local model; with <code>uvx unitares</code>, it can also ask signed-in tools such as Claude Code, Codex, and Antigravity. Questions stay on local models by default unless the call explicitly allows an outside model. Ollama is optional, and fallback is an explicit choice. <a href="https://github.com/cirwel/unitares/blob/master/docs/guides/CONSULT.md">Configure consultation</a>.
       </p>
 
       <h3 class="mt-12 mb-4">Demos from a source checkout</h3>
@@ -161,7 +161,7 @@ state = check_working_state(client_session_id=next_sid)`;
         In the coordination demo, two agents take turns claiming and handing off one resource. Each request requires a single-use identity proof: the server rejects one agent presenting the other’s identifier, and rejects any replayed proof.
       </p>
       <p class="mt-5">
-        For Claude Code, Codex, and Antigravity, <a href="https://github.com/cirwel/unitares-governance-plugin" class="font-mono">unitares-governance-plugin</a> also adds advisory per-file edit leases: a cooperating session blocks an edit while another session holds a claim on the file, and fails open if the server is unreachable.
+        For Claude Code, Codex, and Antigravity, <a href="https://github.com/cirwel/unitares-governance-plugin" class="font-mono">unitares-governance-plugin</a> also adds advisory per-file edit leases: a cooperating session blocks an edit while another session holds a claim on the file, and if the server is unreachable, the edit goes ahead.
       </p>
     </Chapter>
 

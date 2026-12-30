@@ -23,7 +23,7 @@ const readings = [
 ---
 <BaseLayout
   title="UNITARES — open-source MCP server for shared agent memory & cross-model review — CIRWEL Research"
-  description="Many agents, one record. Accountability infrastructure for long-running AI agents: an open-source, self-hosted MCP server where Claude Code, Codex, Antigravity, Gemini CLI, Hermes, and any MCP client share findings, cross-model reviews, and verified outcomes."
+  description="Many agents, one record. Accountability infrastructure for long-running AI agents: an open-source, self-hosted MCP server where Claude Code, Codex, Antigravity, Gemini CLI, Hermes, and any MCP client share findings, cross-model reviews, and recorded outcomes."
 >
   <PageHeader />
   <main>
@@ -35,7 +35,7 @@ const readings = [
           Coding sessions end, context windows vanish, and an agent saying &ldquo;the tests passed&rdquo; is not the same as proof.
         </p>
         <p>
-          UNITARES connects your agents in Claude Code, Codex, Antigravity, Gemini CLI, Hermes, or any MCP client to one self-hosted record of findings, open review objections, and verified outcomes.
+          UNITARES connects your agents in Claude Code, Codex, Antigravity, Gemini CLI, Hermes, or any MCP client to one self-hosted record of findings, open review objections, and recorded outcomes.
         </p>
         <nav aria-label="Explore UNITARES" class="actions">
           <a class="cta" href="#install">Install <span aria-hidden="true">↓</span></a>
@@ -63,7 +63,7 @@ const readings = [
         <div>
           <h2>What survives a handoff?</h2>
           <p class="lead">
-            A file scanner could fail on the first part of a file, succeed on the second, and still report success. Here is how the objection crossed a ten-day session boundary in UNITARES.
+            A file scanner could fail on the first part of a file, succeed on the second, and still report success. Here is how the objection survived after the review session ended and drove a fix ten days later.
           </p>
         </div>
       </div>
@@ -81,7 +81,7 @@ const readings = [
     <Chapter id="what" number="II" label="Architecture">
       <h2>What the record answers</h2>
       <p>
-        Across coding sessions, research runs, and background agents, findings get revised and changes get challenged. Each entry ties a claim to the process that wrote it, its review, and its outcome.
+        Across coding sessions, research runs, and background agents, findings get revised and changes get challenged. The record links claims to the process that wrote them, alongside any reviews and outcomes.
       </p>
       <ol class="questions">
         <li>
@@ -102,7 +102,7 @@ const readings = [
         </li>
         <li>
           <h3>What can a successor recover?</h3>
-          <p>Prior findings, open review conditions, and recorded outcomes, by search. <a href="/ecosystem#layers">Architecture</a></p>
+          <p>Prior findings, open review conditions, and recorded outcomes, through knowledge search, review reads, and history export. <a href="/ecosystem#layers">Architecture</a></p>
         </li>
       </ol>
       <p>It runs beside evals, guardrails, and sandboxes.</p>

@@ -61,7 +61,7 @@ import CaseDiagrams from '../components/CaseDiagrams.astro';
 
     <Chapter id="knowledge" number="III" label="Shared memory">
       <h2>How findings survive a restart</h2>
-      <p>In a typical handoff, an initial session reports that an upload test fails intermittently, and a later session traces the failure to clock skew. Instead of overwriting or burying the first report, the second session records a correction that supersedes it while keeping the earlier entry linked.</p>
+      <p>Suppose an initial session reports that an upload test fails intermittently, and a later session traces the failure to clock skew. Instead of overwriting or burying the first report, the second session records a correction that supersedes it while keeping the earlier entry linked.</p>
       <CaseDiagrams kind="knowledge" />
       <p class="mt-6">People and agents both contribute to the same provenance-tracked store, with source, status, and lifecycle intact. The <a href="/build#loop">worked example</a> shows the exact calls for writing and superseding a finding.</p>
     </Chapter>
