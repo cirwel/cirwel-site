@@ -216,22 +216,45 @@
     {
       "id": "home-edit-leases",
       "page": "home",
-      "site_says": "For Claude Code, Codex, and Antigravity, the companion plugin adds advisory per-file edit leases",
+      "site_says": "For Claude Code, Codex, and Antigravity, the companion plugin adds short per-edit leases that can block simultaneous writes in cooperating sessions.",
       "source": "readme",
       "must_contain": [
-        "With the [plugin](#connect-your-agent) for Claude Code, Codex, and Antigravity, cooperating sessions claim a file before editing and block another cooperating session from overwriting it."
+        "The optional [plugin](#connect-your-agent) also takes short edit leases that can block simultaneous writes in supported tools.",
+        "adds per-edit leases for supported tools"
       ],
-      "why": "The plugin offers advisory file claims on these three coding hosts."
+      "why": "The optional plugin adds short per-edit leases on Claude Code, Codex, and Antigravity (cirwel/unitares#3785)."
+    },
+    {
+      "id": "home-file-claims",
+      "page": "home",
+      "site_says": "On development builds, any connected MCP agent can also announce advisory file claims without a plugin.",
+      "source": "readme",
+      "must_contain": [
+        "Any connected agent can announce planned edits and check who else is working on them. Claims are advisory."
+      ],
+      "why": "Advisory MCP file claims are available to any connected agent without a plugin on development builds (cirwel/unitares#3785)."
     },
     {
       "id": "build-edit-leases",
       "page": "build",
-      "site_says": "For Claude Code, Codex, and Antigravity, unitares-governance-plugin also adds advisory per-file edit leases",
+      "site_says": "For Claude Code, Codex, and Antigravity, unitares-governance-plugin also adds short per-edit leases",
       "source": "readme",
       "must_contain": [
-        "With the [plugin](#connect-your-agent) for Claude Code, Codex, and Antigravity, cooperating sessions claim a file before editing and block another cooperating session from overwriting it."
+        "The optional [plugin](#connect-your-agent) also takes short edit leases that can block simultaneous writes in supported tools.",
+        "adds per-edit leases for supported tools"
       ],
-      "why": "Edit leases belong to the Claude Code, Codex, and Antigravity plugin rather than every MCP client; pinning the client-scoped advisory clause against the server README keeps the scope aligned."
+      "why": "Short per-edit leases belong to the Claude Code, Codex, and Antigravity plugin rather than every MCP client; pinning against the server README keeps the scope aligned (cirwel/unitares#3785)."
+    },
+    {
+      "id": "build-file-claims-release",
+      "page": "build",
+      "site_says": "On development builds (after v5.2.0), any connected MCP agent can also announce advisory file claims with file_claim without a plugin.",
+      "source": "install-manual",
+      "must_contain": [
+        "The published 5.2.0 package and images predate the tool.",
+        "Turning it off leaves advisory MCP claims available."
+      ],
+      "why": "Pins the v5.2.0 vs development-build boundary for MCP file_claim against the server's installation manual."
     },
     {
       "id": "build-walkthrough-steps",
