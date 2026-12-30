@@ -39,7 +39,7 @@
     "pr-1512": {
       "url": "https://api.github.com/repos/cirwel/unitares/pulls/1512",
       "human": "https://github.com/cirwel/unitares/pull/1512",
-      "role": "The original claim on the home page example: the PR citing zero audit.events rows as evidence that the threshold-change path was unused."
+      "role": "The original claim on the home page example: the PR citing zero recorded threshold changes in audit.events as evidence that a removed route was unused."
     },
     "pr-1512-test": {
       "url": "https://raw.githubusercontent.com/cirwel/unitares/07468c359/tests/test_privileged_tag_escalation.py",
@@ -157,7 +157,7 @@
     {
       "id": "home-example-record-claim",
       "page": "home",
-      "site_says": "Pull request #1512 cited zero rows in the audit log as evidence that a threshold-change path was unused.",
+      "site_says": "Pull request #1512 cited zero recorded threshold changes in the audit log as evidence that a removed route was unused.",
       "source": "pr-1512",
       "must_contain": [
         "Zero threshold changes have ever been recorded (`audit.events`, 0 rows), so this removes an unused escalation path rather than a working workflow."
@@ -178,7 +178,7 @@
     {
       "id": "home-example-record-challenge",
       "page": "home",
-      "site_says": "On 26 November 2026, a session saved a finding in UNITARES: the audit log was empty because the handler called a nonexistent audit_logger.log() method and crashed before applying any change.",
+      "site_says": "On 26 November 2026, a session saved a finding in UNITARES: there were no threshold-change rows because the handler called a nonexistent audit_logger.log() method and crashed before applying any change.",
       "source": "admin-config",
       "must_contain": [
         "audit.events previously had 0 threshold-modification rows because this",
@@ -190,16 +190,16 @@
     {
       "id": "home-example-record",
       "page": "home",
-      "site_says": "Two days later, PR #3413 cited that finding, added a typed audit method so changes apply and log, disclosed that overrides stay in process memory, and updated the test to verify both the new value and the audit rows.",
+      "site_says": "Two days later, PR #3413 cited that finding, fixed the handler so threshold changes apply and get logged, noted that changes reset when the server restarts, and updated the test to verify both the new value and the audit rows.",
       "source": "pr-3413",
       "must_contain": [
         "Detected-at: 2026-11-26",
         "Detection-record: 2026-11-26T11:22:07.698340+00:00",
         "Adds `AuditLogger.log_threshold_modification`",
-        "process_memory_only",
+        "survives_restart: false",
         "\"merged_at\": \"2026-11-28"
       ],
-      "why": "Pins the Outcome row of the home page's live example to PR #3413's cited finding, detection date, fix, process-memory disclosure, and merge date."
+      "why": "Pins the Outcome row of the home page's live example to PR #3413's cited finding, detection date, fix, restart-reset disclosure, and merge date."
     },
     {
       "id": "home-example-record-new-test",
@@ -453,13 +453,13 @@
     {
       "text": "A file scanner could fail",
       "retired": "2026-12-30",
-      "commit": "https://github.com/cirwel/unitares/pull/3413",
-      "why": "The PR #2128/#2317 file-scanner example targeted the Watcher resident, which was retired on 2026-11-24 and removed from cirwel/unitares in #3352. Homepage examples must target code that still exists on master."
+      "commit": "https://github.com/cirwel/unitares/pull/3352",
+      "why": "The PR #2128/#2317 file-scanner example targeted the Watcher resident, which was removed from cirwel/unitares in #3352 and retired on 2026-11-24. Homepage examples must target code that still exists on master."
     },
     {
       "text": "file scanner review",
       "retired": "2026-12-30",
-      "commit": "https://github.com/cirwel/unitares/pull/3413",
+      "commit": "https://github.com/cirwel/unitares/pull/3352",
       "why": "Architecture cross-link to the retired Watcher file-scanner example; replaced with the live threshold-audit finding example (#1512 -> #3413)."
     },
     {
