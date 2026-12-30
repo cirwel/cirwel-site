@@ -101,7 +101,7 @@ const recordUrl = `https://doi.org/${paper.doi}`;
     </PageIntro>
 
     {paper.abstract.length > 0 ? (
-      <Chapter id="abstract" label="Abstract">
+      <Chapter id="abstract" number="I" label="Abstract">
         <div class="space-y-5">
           {paper.abstract.map((paragraph) => <p>{paragraph}</p>)}
           <p class="note pt-4 border-t border-sepia">

@@ -2,19 +2,19 @@
   "entries": [
     {
       "kind": "Claim",
-      "text": "A change to the scanner split large files into smaller parts. The pull request said the failure counter clears only after a genuinely usable scan.",
+      "text": "A coding agent’s pull request (#2128) split large file scans into smaller regions, stating that the failure counter clears only after a genuinely usable scan.",
       "source": "Original change · #2128",
       "url": "https://github.com/cirwel/unitares/pull/2128"
     },
     {
       "kind": "Challenge",
-      "text": "What if the first part of a file fails to scan and the second succeeds? The second scan reset the counter to zero. The structured review in UNITARES left that objection open as condition 2.",
+      "text": "A structured review in UNITARES raised condition 2: if an earlier region fails and a later region succeeds, the second scan resets the failure counter to zero. The review session ended with that condition still unresolved.",
       "source": "Published review summary",
       "url": "https://github.com/cirwel/unitares/blob/master/docs/evaluations/review-correction-traces-2026-09-21.md#a-condition-survived-the-original-session-and-became-a-later-repair--pr-2317"
     },
     {
       "kind": "Outcome",
-      "text": "Ten days after the review opened, PR #2317 cited condition 2 and implemented it. At least one part must succeed and none may fail. A new test covers the missed case.",
+      "text": "Ten days after the review opened, PR #2317 cited condition 2 and implemented it: at least one region must succeed and none may fail, with a regression test covering the missed case.",
       "source": "Merged · 19 September 2026",
       "url": "https://github.com/cirwel/unitares/pull/2317"
     }

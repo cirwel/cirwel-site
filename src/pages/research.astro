@@ -32,15 +32,15 @@ const otherStudies = inOrder('studies', []).filter((p) => !claimSlugs.includes(p
 const mainPapers = inOrder('papers', ['unitares', 'flat-coherence-score', 'accountability-without-a-trusted-center', 'trajectory-identity']);
 ---
 <BaseLayout
-  title="Papers and studies by Kenny Wang — CIRWEL Research"
-  description="Independent research on how AI agents check a claim, review each other’s work and keep an identity over time. Papers, data and source code by Kenny Wang."
+  title="Research — CIRWEL Research"
+  description="Independent research on how AI agents check a claim, review each other’s work, and keep an identity over time. Papers, data, and source code from CIRWEL Research."
 >
   <PageHeader />
   <main>
     <PageIntro record="Research materials">
       <Fragment slot="eyebrow">Independent research</Fragment>
       <Fragment slot="title">Papers &amp; studies</Fragment>
-      <p class="lead">An agent says the tests passed. Did it run them, read someone else’s report or simply repeat a line from the chat?</p>
+      <p class="lead">An agent says the tests passed. Did it run them, read someone else’s report, or simply repeat a line from the chat?</p>
       <p>I study how agents tell the difference. My work also asks how to recognize an agent over time and how to hold agents accountable when their operators share no common authority.</p>
       <Fragment slot="facts">
         <dt>Index</dt>
@@ -54,12 +54,12 @@ const mainPapers = inOrder('papers', ['unitares', 'flat-coherence-score', 'accou
       </Fragment>
     </PageIntro>
 
-    <Chapter id="studies" label="Claims">
+    <Chapter id="studies" number="I" label="Claims">
       <h2>What is an agent&rsquo;s claim worth?</h2>
       <PaperList papers={claimPapers} />
     </Chapter>
 
-    <Chapter id="handoffs" label="Handoffs">
+    <Chapter id="handoffs" number="II" label="Handoffs">
       <h2>What can a second agent catch?</h2>
       <PaperList papers={handoffPapers} />
     </Chapter>
@@ -70,12 +70,12 @@ const mainPapers = inOrder('papers', ['unitares', 'flat-coherence-score', 'accou
       </Chapter>
     )}
 
-    <Chapter id="papers" label="Theory and systems">
-      <h2>Identity, measurement and accountability</h2>
+    <Chapter id="papers" number="III" label="Theory and systems">
+      <h2>Identity, measurement, and accountability</h2>
       <PaperList papers={mainPapers} />
     </Chapter>
 
-    <Chapter id="contact" label="Working together">
+    <Chapter id="contact" number="IV" label="Working together">
       <h2>Replicating a study</h2>
       <p>If you’re trying one of these experiments with your own agents, I’d like to hear what you see. Write to <a href="mailto:founder@cirwel.org">founder@cirwel.org</a>.</p>
     </Chapter>

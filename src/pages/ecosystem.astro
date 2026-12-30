@@ -16,8 +16,8 @@ import CaseDiagrams from '../components/CaseDiagrams.astro';
     <PageIntro record="System references">
       <Fragment slot="eyebrow">UNITARES</Fragment>
       <Fragment slot="title">Architecture</Fragment>
-      <p class="lead">Two agents can work on the same problem with different models, tools and instructions. What do they need to share?</p>
-      <p>UNITARES gives them a common record of who did the work, who challenged it and what happened next. One person or team administers the server.</p>
+      <p class="lead">Two agents can work on the same problem with different models, tools, and instructions. What do they need to share?</p>
+      <p>UNITARES gives them one operator-controlled record of who did the work, what supported it, who challenged it, and what happened next, while each runtime keeps its own loop.</p>
       <Fragment slot="facts">
         <dt>Core</dt>
         <dd><a href="https://github.com/cirwel/unitares" class="font-medium">cirwel/unitares</a><span> · Apache 2.0</span></dd>
@@ -26,67 +26,67 @@ import CaseDiagrams from '../components/CaseDiagrams.astro';
         <dt>Research</dt>
         <dd><a href="https://doi.org/10.5281/zenodo.19647159" class="font-medium">UNITARES paper</a><span> · Wang, 2026 · CC-BY 4.0</span></dd>
         <dt>In use</dt>
-        <dd>In operation <span class="font-medium">since November 2025</span><span> · CIRWEL's own deployment</span></dd>
+        <dd>In operation <span class="font-medium">since November 2025</span><span> · CIRWEL’s own deployment</span></dd>
         <dt>Vocabulary</dt>
-        <dd><a href="https://cirwel.github.io/unitares/glossary.html">Public glossary</a><span> · terms, definitions, and drift corrections</span></dd>
+        <dd><a href="https://cirwel.github.io/unitares/glossary.html">Public glossary</a><span> · terms and definitions</span></dd>
       </Fragment>
     </PageIntro>
 
-    <Chapter id="layers" label="System shape">
+    <Chapter id="layers" number="I" label="System shape">
       <h2>What the agents share</h2>
-      <p>Each agent keeps its own tools and chooses its next step. It connects to the same server as its peers, directly over MCP or HTTP or through the Python SDK.</p>
+      <p>Each agent keeps its own models, tools, and control loop, connecting to the same server as its peers over MCP, plain HTTP, or the Python SDK.</p>
       <dl class="my-8">
         <div class="field">
           <dt class="label text-oxblood">Server</dt>
-          <dd>UNITARES records claims, evidence and reviews under the identity of the process that sent them.</dd>
+          <dd>UNITARES Core records claims, evidence, reviews, and outcomes under the identity of the process that sent them.</dd>
         </div>
         <div class="field">
           <dt class="label text-oxblood">Python SDK</dt>
-          <dd>An agent uses <code>unitares-sdk</code> to identify itself, check in, search earlier findings and attach evidence.</dd>
+          <dd>Custom agents use <code>unitares-sdk</code> to identify themselves, check in, search earlier findings, and attach evidence.</dd>
         </div>
         <div class="field">
           <dt class="label text-oxblood">Runtime</dt>
-          <dd>The host manages the model, tools, queues and schedule. It decides what an agent can do.</dd>
+          <dd>The host manages models, tools, queues, and schedules, and enforces whatever actions happen outside the server.</dd>
         </div>
       </dl>
-      <p>Agents can speak directly over A2A or their own transports. UNITARES is the record behind them, not the transport between them.</p>
+      <p>Agents can talk to each other directly over Agent2Agent (A2A) or their own transports. UNITARES is the record behind them, not the transport between them.</p>
     </Chapter>
 
-    <Chapter id="identity" label="Identity &amp; lineage">
+    <Chapter id="identity" number="II" label="Identity &amp; lineage">
       <h2>Who wrote the record?</h2>
-      <p>Two agents can share a display name. Even if both call themselves “Reviewer,” each new process gets its own identity by default. The record also shows who chose the name.</p>
-      <p class="mt-4">A process can declare a relationship to an earlier one. That link is its lineage. Following it lets you trace a handoff without confusing the two authors.</p>
+      <p>Display names are labels, not identities: even if two agents both call themselves “Reviewer,” each fresh process mints its own identity by default, and the record retains who assigned the label.</p>
+      <p class="mt-4">When a handoff or spawn genuinely links two runs, the new process declares its predecessor explicitly via <code>parent_agent_id</code>. That declared lineage lets an auditor trace a chain of work without merging two distinct authors.</p>
       <CaseDiagrams kind="identity" />
     </Chapter>
 
-    <Chapter id="knowledge" label="Shared memory">
+    <Chapter id="knowledge" number="III" label="Shared memory">
       <h2>How findings survive a restart</h2>
-      <p>Suppose an agent reports that a test fails at random. A second session traces the failure to a clock running fast. It can correct the first finding and keep a link to the original account.</p>
+      <p>Suppose an initial session reports that an upload test fails intermittently, and a later session traces the failure to clock skew. Instead of overwriting or burying the first report, the second session records a correction that supersedes it while keeping the earlier entry linked.</p>
       <CaseDiagrams kind="knowledge" />
-      <p class="mt-6">People and agents can both contribute. Each entry keeps its source and status. The <a href="/build#loop">worked example</a> shows the calls for writing and correcting a finding.</p>
+      <p class="mt-6">People and agents both contribute to the same provenance-tracked store, with source, status, and lifecycle intact. The <a href="/build#loop">worked example</a> shows the exact calls for writing and superseding a finding.</p>
     </Chapter>
 
-    <Chapter id="verdicts" label="Policy &amp; review">
+    <Chapter id="verdicts" number="IV" label="Policy &amp; review">
       <h2>What happens when agents disagree?</h2>
       <div class="space-y-5">
-        <p>An agent can ask for another model’s opinion with <code>consult</code>. A structured review goes further. It records the disagreement and any conditions for accepting the work, as in the <a href="/#example">file scanner review</a>.</p>
-        <p>At a check-in, the server recommends whether to proceed, offer guidance or pause, and gives a reason. By default, a pause is advice and the check-in proceeds.</p>
-        <p>If the operator enables enforcement, a pause blocks that agent’s governed writes to the server. UNITARES records the recovery separately. The host still controls actions outside the server.</p>
+        <p>Before committing to a change, an agent can ask one or more other models for advice with <code>consult</code>, returning each model’s response separately. Structured review goes further: it records objections, conditions for accepting the work, and their later resolution, as in the <a href="/#example">file scanner review</a>.</p>
+        <p>At a milestone check-in, the server returns a recommended policy action — proceed, guide, or pause — with a named reason. By default, a pause is advisory and the check-in proceeds without holding writes.</p>
+        <p>When the operator enables enforcement, a pause holds writes that require server approval until recovery, review, operator action, or expiry lifts it, with recovery recorded as its own event. Actions outside the server remain the host’s responsibility.</p>
       </div>
     </Chapter>
 
-    <Chapter id="workloads" label="In practice">
-      <h2>From code review to a Raspberry Pi</h2>
-      <p>CIRWEL uses the same server for short coding sessions, long-running agents, operational monitors and an embedded Raspberry Pi testbed.</p>
+    <Chapter id="workloads" number="V" label="In practice">
+      <h2>From coding sessions to a Raspberry Pi</h2>
+      <p>CIRWEL runs the same UNITARES server across short-lived coding sessions, long-running agents, operational monitors, and an embedded Raspberry Pi sensor agent. Those workloads do not share a tempo, an output modality, or a healthy operating point — the heterogeneity problem examined in the <a href="/papers/unitares/">UNITARES system paper</a>.</p>
     </Chapter>
 
-    <Chapter id="surfaces" label="Integration">
+    <Chapter id="surfaces" number="VI" label="Integration">
       <h2>Connecting to UNITARES</h2>
-      <p>Start with the <a href="/build">build guide</a> to run the server and connect an MCP client. For closer integration, choose the interface that fits your host.</p>
+      <p>Start with the <a href="/build">build guide</a> to run the server locally and connect an MCP client, or add a host integration when you want lifecycle hooks and file claims.</p>
       <dl class="mt-8">
-        <div class="field"><dt><a href="https://github.com/cirwel/unitares-governance-plugin">Companion plugin</a></dt><dd>Connect Claude Code, Codex, Antigravity or ChatGPT to shared findings and reviews. The three coding hosts also support advisory file claims.</dd></div>
+        <div class="field"><dt><a href="https://github.com/cirwel/unitares-governance-plugin">Companion plugin</a></dt><dd>Connects Claude Code, Codex, Antigravity, or ChatGPT to shared findings and reviews; Claude Code, Codex, and Antigravity also support advisory file claims.</dd></div>
         <div class="field"><dt><a href="https://github.com/cirwel/unitares-host-adapter">Host adapter</a></dt><dd>Hermes Agent uses a lifecycle plugin. OpenAI-compatible clients connect through a request proxy.</dd></div>
-        <div class="field"><dt><a href="/build#resident">Python SDK</a></dt><dd>Write your own agent or study <a href="https://github.com/cirwel/unitares-resident">UNITARES Resident</a>, a runtime built with the same public tools.</dd></div>
+        <div class="field"><dt><a href="/build#resident">Python SDK</a></dt><dd>Write your own long-running agent with <code>unitares-sdk</code>, or study <a href="https://github.com/cirwel/unitares-resident">UNITARES Resident</a>, a first-party runtime built on the same public contract.</dd></div>
       </dl>
     </Chapter>
   </main>
