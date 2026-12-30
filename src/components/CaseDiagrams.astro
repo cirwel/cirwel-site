@@ -2,11 +2,35 @@
 interface Props { kind: 'identity' | 'knowledge' }
 const { kind } = Astro.props;
 const identity = kind === 'identity';
-const paths = identity ? [
-  { label: 'By default', nodes: ['Process A', 'Process B'], link: 'No link' },
-  { label: 'Declared lineage', nodes: ['Parent', 'Child'], link: 'parent_agent_id' },
+
+type Glyph = 'proc-a' | 'proc-b' | 'parent' | 'child' | 'finding' | 'correction' | 'search';
+const paths: { label: string; nodes: { name: string; glyph: Glyph }[]; link: string }[] = identity ? [
+  {
+    label: 'By default',
+    nodes: [
+      { name: 'Process A', glyph: 'proc-a' },
+      { name: 'Process B', glyph: 'proc-b' },
+    ],
+    link: 'No link',
+  },
+  {
+    label: 'Declared lineage',
+    nodes: [
+      { name: 'Parent', glyph: 'parent' },
+      { name: 'Child', glyph: 'child' },
+    ],
+    link: 'parent_agent_id',
+  },
 ] : [
-  { label: 'A correction across sessions', nodes: ['Finding', 'Correction', 'Later search'], link: '' },
+  {
+    label: 'A correction across sessions',
+    nodes: [
+      { name: 'Finding', glyph: 'finding' },
+      { name: 'Correction', glyph: 'correction' },
+      { name: 'Later search', glyph: 'search' },
+    ],
+    link: '',
+  },
 ];
 ---
 <figure class:list={['diagram', { identity }]} aria-label={identity ? 'Process identity' : 'Shared memory'}>
@@ -14,16 +38,69 @@ const paths = identity ? [
     <div class="path">
       <p>{label}</p>
       <ol>
-        {nodes.map((name, i) => (
+        {nodes.map(({ name, glyph }) => (
           <li>
             <div class="node">
               <svg viewBox="-36 -36 72 72" width="72" height="72" fill="none" stroke="currentColor" aria-hidden="true">
-                <circle r="34" stroke-width=".7" stroke-dasharray="1 3.45"/>
-                {Array.from({length: 12}, (_, j) => (
-                  <ellipse rx="31" ry={10 + (i + row) * 4} transform={`rotate(${15*j})`} stroke-width=".7" />
-                ))}
-                <path d="M-11 0 -5.5 -9.5H5.5L11 0 5.5 9.5H-5.5Z" class="core"/>
-                <circle r="2.6" fill="currentColor"/>
+                {glyph === 'proc-a' && (
+                  <>
+                    <circle r="31" stroke-width="0.85" stroke-dasharray="1.5 3.5" />
+                    <circle r="22" stroke-width="1.05" />
+                    <path d="M-22 0H-10M10 0H22M0 -22V-10M0 10V22" stroke-width="0.85" />
+                    <path d="M-10 0 -5 -8.66H5L10 0 5 8.66H-5Z" class="core" stroke-width="1.15" />
+                    <circle r="2.4" fill="currentColor" />
+                  </>
+                )}
+                {glyph === 'proc-b' && (
+                  <>
+                    <circle r="31" stroke-width="0.85" stroke-dasharray="1.5 3.5" />
+                    <polygon points="0,-24 21,12 -21,12" stroke-width="1.0" />
+                    <polygon points="0,24 21,-12 -21,-12" stroke-width="0.7" opacity="0.55" />
+                    <circle r="7.5" class="core" stroke-width="1.15" />
+                    <circle r="2.4" fill="currentColor" />
+                  </>
+                )}
+                {glyph === 'parent' && (
+                  <>
+                    <circle r="31" stroke-width="0.85" />
+                    <circle r="26" stroke-width="0.6" stroke-dasharray="1.2 3.2" />
+                    <path d="M-17 0 -8.5 -14.7H8.5L17 0 8.5 14.7H-8.5Z" class="core" stroke-width="1.2" />
+                    <path d="M-9 0 -4.5 -7.8H4.5L9 0 4.5 7.8H-4.5Z" stroke-width="0.9" />
+                    <circle r="2.8" fill="currentColor" />
+                  </>
+                )}
+                {glyph === 'child' && (
+                  <>
+                    <circle r="31" stroke-width="0.85" stroke-dasharray="2 3.5" />
+                    <path d="M-17 0 -8.5 -14.7H8.5L17 0 8.5 14.7H-8.5Z" class="core" stroke-width="1.15" />
+                    <circle r="6" stroke-width="0.85" stroke-dasharray="1.5 2.5" />
+                    <circle r="2.3" fill="currentColor" />
+                  </>
+                )}
+                {glyph === 'finding' && (
+                  <>
+                    <rect x="-21" y="-25" width="42" height="50" rx="1.5" class="core" stroke-width="1.0" />
+                    <path d="M-13 -13H13M-13 -5H13M-13 3H7M-13 11H10" stroke-width="0.85" opacity="0.6" />
+                    <line x1="-18" y1="18" x2="18" y2="-18" stroke-width="1.15" stroke-dasharray="2.5 2.5" />
+                  </>
+                )}
+                {glyph === 'correction' && (
+                  <>
+                    <rect x="-22" y="-26" width="44" height="52" rx="1.5" class="core" stroke-width="1.25" />
+                    <rect x="-18" y="-22" width="36" height="44" rx="1" stroke-width="0.65" opacity="0.65" />
+                    <path d="M-11 -11H11M-11 -3H11M-11 5H6" stroke-width="0.95" />
+                    <circle cx="9" cy="13" r="3.2" fill="currentColor" />
+                  </>
+                )}
+                {glyph === 'search' && (
+                  <>
+                    <circle cx="-3" cy="-3" r="22" stroke-width="0.7" stroke-dasharray="1.5 3.5" />
+                    <circle cx="-3" cy="-3" r="15" class="core" stroke-width="1.25" />
+                    <path d="M-12 -3H6M-3 -12V6" stroke-width="0.85" opacity="0.75" />
+                    <circle cx="-3" cy="-3" r="2.4" fill="currentColor" />
+                    <line x1="8" y1="8" x2="23" y2="23" stroke-width="1.8" stroke-linecap="round" />
+                  </>
+                )}
               </svg>
               <span>{name}</span>
             </div>
@@ -34,8 +111,8 @@ const paths = identity ? [
     </div>
   ))}
   <figcaption>
-    {identity ? 'A child names its parent when it starts. Both processes have their own identity.' :
-      'A later search can lead back from a correction to the finding it replaced.'}
+    {identity ? 'A child names its parent when it starts; both processes keep their own identity.' :
+      'A later search surfaces the current correction while keeping a link to the finding it replaced.'}
   </figcaption>
 </figure>
 

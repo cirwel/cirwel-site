@@ -1,6 +1,6 @@
 # CIRWEL Research
 
-Kenny Wang studies how AI agents check each other’s work, how identity persists across sessions and how to trace responsibility across operators.
+CIRWEL Research builds open accountability infrastructure and runs empirical studies on how AI agents verify claims, review each other’s work, keep identity across sessions, and trace responsibility across operators (independent research program by Kenny Wang, ORCID 0009-0006-7544-2374).
 
 - [Papers and studies](https://cirwel.org/research/), with full texts and citations
 - [Data and models](https://huggingface.co/hikewa)

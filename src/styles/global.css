@@ -223,9 +223,9 @@ body::before {
   margin-inline: auto;
 }
 
-h1, h2, h3, .display, .wordmark, .cta {
+h1, h2, h3, .display, .wordmark, .sm-num, .cta {
   font-family: theme(fontFamily.display);
-  font-weight: 550;
+  font-weight: 500;
   font-optical-sizing: auto;
   -webkit-font-smoothing: auto;
   line-height: 1.16;
@@ -236,7 +236,7 @@ h1, h2, h3, .display, .wordmark, .cta {
 h1 { font-size: var(--title); margin-bottom: 1.5rem; }
 h2 { font-size: var(--heading); margin-bottom: 1.5rem; }
 h3, .display { font-size: var(--subheading); line-height: 1.25; letter-spacing: -0.012em; }
-.wordmark { font-size: clamp(1.15rem, 2vw, 1.55rem); font-weight: 650; letter-spacing: 0.015em; white-space: nowrap; }
+.wordmark { font-size: clamp(1.15rem, 2vw, 1.55rem); font-weight: 600; letter-spacing: 0.015em; white-space: nowrap; }
 .wordmark em { font-weight: 450; letter-spacing: -0.02em; }
 p { text-wrap: pretty; }
 .lead { font-size: var(--lead); line-height: 1.39; }
@@ -249,7 +249,7 @@ p { text-wrap: pretty; }
 .label {
   font-family: theme(fontFamily.serif);
   font-size: var(--label);
-  font-weight: 550;
+  font-weight: 500;
   letter-spacing: 0.115em;
   text-transform: uppercase;
   line-height: 1.4;
@@ -276,17 +276,20 @@ a[href^="https://orcid.org/"] { display: inline-block; max-width: 100%; }
 }
 
 .chapter {
-  border-top: var(--line);
   display: grid;
   grid-template-columns: 22.5% minmax(0, var(--measure));
   column-gap: 4%;
   padding-block: var(--section-space);
 }
-.section-mark { color: rgb(var(--c-oxblood)); padding-top: 0.65rem; }
+.chapter-lined { border-top: var(--line); }
+.section-mark { display: flex; flex-direction: column; gap: 0.45rem; padding-top: 0.35rem; }
+.sm-num { font-size: var(--subheading); color: rgb(var(--c-oxblood)); font-weight: 400; letter-spacing: 0; }
+.sm-name { color: rgb(var(--c-stone)); }
 .chapter-body > :last-child { margin-bottom: 0; }
+.chapter-body > p + p { margin-top: 1rem; }
 @media (max-width: 48rem) {
-  .chapter { grid-template-columns: minmax(0, 1fr); gap: 0.8rem; }
-  .section-mark { padding-top: 0; }
+  .chapter { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
+  .section-mark { flex-direction: row; align-items: baseline; gap: 0.7rem; padding-top: 0; }
 }
 @media (max-width: 23rem) {
   .wordmark { font-size: 1rem; }
@@ -296,7 +299,7 @@ a[href^="https://orcid.org/"] { display: inline-block; max-width: 100%; }
 .actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.8rem 1.6rem; margin-top: 1.8rem; }
 .actions a { text-decoration: none; }
 .actions a:hover { text-decoration: underline; }
-.cta { color: rgb(var(--c-oxblood)); font-size: 1.35rem; font-weight: 600; letter-spacing: 0; }
+.cta { color: rgb(var(--c-oxblood)); font-size: 1.35rem; font-weight: 550; letter-spacing: 0; }
 .actions .cta { border-bottom: 1px solid; padding-bottom: 0.25rem; }
 .actions .cta:hover { text-decoration: none; box-shadow: 0 1px; }
 
@@ -444,9 +447,10 @@ a:hover { color: rgb(var(--c-oxblood)); text-decoration-color: currentColor; }
   h2 { font-size: 18pt; }
   h3, .display { font-size: 13pt; }
   .chapter { display: block; padding-block: 1.5rem; }
-  .section-mark { padding-top: 0; margin-bottom: 0.8rem; break-after: avoid; }
+  .section-mark { flex-direction: row; align-items: baseline; gap: 0.6rem; padding-top: 0; margin-bottom: 0.8rem; break-after: avoid; }
+  .sm-num { font-size: 13pt; }
   /* Restore uniform ink for paper. */
-  .label, .text-oxblood, .text-stone, .text-ink { color: #000 !important; }
+  .label, .sm-num, .text-oxblood, .text-stone, .text-ink { color: #000 !important; }
   a, a:visited          { color: #000 !important; text-decoration: none; }
 
   /* runcmd as displayed equation, sober */

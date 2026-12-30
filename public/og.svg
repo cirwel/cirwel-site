@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"
      font-family="'Bodoni Moda Variable', Didot, Georgia, serif" fill="#DBD2BF">
-  <title>CIRWEL Research — What survives a handoff?</title>
+  <title>CIRWEL Research — Many agents, one record.</title>
   <rect width="1200" height="630" fill="#15110D"/>
   <path d="M72 116H1128M72 528H1128" stroke="#695E51"/>
-  <text x="72" y="84" font-size="34" font-weight="650">CIRWEL <tspan font-weight="450" font-style="italic">Research</tspan></text>
-  <text x="72" y="288" font-size="91" font-weight="550" letter-spacing="-2">What survives</text>
-  <text x="72" y="398" font-size="91" font-style="italic" font-weight="450" letter-spacing="-2" fill="#7FAFA2">a handoff<tspan dx="8">?</tspan></text>
+  <text x="72" y="84" font-size="34" font-weight="600">CIRWEL <tspan font-weight="450" font-style="italic">Research</tspan></text>
+  <text x="72" y="288" font-size="91" font-weight="500" letter-spacing="-2">Many agents,</text>
+  <text x="72" y="398" font-size="91" font-style="italic" font-weight="450" letter-spacing="-2" fill="#7FAFA2">one record.</text>
   <g font-family="'EB Garamond Variable', Georgia, serif" font-size="28">
-    <text x="1128" y="84" text-anchor="end">Kenny Wang</text>
-    <text x="72" y="583">Independent research on AI agents</text>
+    <text x="1128" y="84" text-anchor="end" fill="#A89F90">UNITARES · Open-source MCP server</text>
+    <text x="72" y="583">Accountability infrastructure for long-running AI agents.</text>
     <text x="1128" y="583" text-anchor="end" fill="#7FAFA2">cirwel.org</text>
   </g>
-  <!-- The rosette from the process diagrams, cut more finely for this size. -->
+  <!-- Engraved hex seal in the night mezzotint palette. -->
   <g transform="translate(921 322)" stroke="#7FAFA2" fill="none">
     <defs>
       <ellipse id="leaf" rx="178" ry="66"/>

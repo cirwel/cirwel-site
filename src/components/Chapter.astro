@@ -1,8 +1,14 @@
 ---
-interface Props { id: string; label: string }
-const { id, label } = Astro.props;
+import SectionRule from './SectionRule.astro';
+interface Props { id: string; number?: string; label: string; rule?: boolean }
+const { id, number, label, rule = true } = Astro.props;
+const chapterMark = number ? `§ ${number} · ${label}` : label;
 ---
-<section id={id} class="chapter" data-chapter={label}>
-  <p class="section-mark label">{label}</p>
+{rule && <SectionRule />}
+<section id={id} class:list={['chapter', { 'chapter-lined': !rule }]} data-chapter={chapterMark}>
+  <p class="section-mark">
+    {number && <span class="sm-num">§&#8201;{number}</span>}
+    <span class="sm-name label">{label}</span>
+  </p>
   <div class="chapter-body"><slot /></div>
 </section>

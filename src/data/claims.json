@@ -190,7 +190,7 @@
     {
       "id": "build-edit-leases",
       "page": "build",
-      "site_says": "For Claude Code, Codex, and Antigravity, unitares-governance-plugin also uses the lease plane for advisory per-file edit leases",
+      "site_says": "For Claude Code, Codex, and Antigravity, unitares-governance-plugin also adds advisory per-file edit leases",
       "source": "readme",
       "must_contain": [
         "advisory per-file edit leases for Claude Code, Codex, and Antigravity"
@@ -382,7 +382,7 @@
     {
       "id": "build-release-search",
       "page": "build",
-      "site_says": "version 5.2.0 local install searches by word.",
+      "site_says": "version 5.2.0 local install uses keyword search",
       "source": "install-5.2.0",
       "must_contain": [
         "This install has no semantic search and no graph links between findings"
@@ -392,7 +392,7 @@
     {
       "id": "build-cli-consult",
       "page": "build",
-      "site_says": "it can also ask signed-in tools such as Claude Code, Codex and Antigravity.",
+      "site_says": "it can also ask signed-in tools such as Claude Code, Codex, and Antigravity.",
       "source": "consult-guide",
       "must_contain": [
         "If `claude`, `codex`, `agy` or `hermes` is installed and signed in on the machine, `consult` can ask it."
