@@ -28,6 +28,7 @@ const recordUrl = `https://doi.org/${paper.doi}`;
   description={paper.summary || paper.title}
   ogType="article"
   canonicalPath={canonicalPath}
+  pageAbout={paper.doi ? `https://doi.org/${paper.doi}` : pageUrl}
 >
   <Fragment slot="head">
     <meta name="citation_title" content={paper.title} />

@@ -14,9 +14,10 @@ interface Props {
   pageUrl: string;
   pageTitle: string;
   pageDesc: string;
+  pageAbout?: string;
 }
 import papers from '../data/papers';
-const { pageUrl, pageTitle, pageDesc } = Astro.props;
+const { pageUrl, pageTitle, pageDesc, pageAbout = 'https://github.com/cirwel/unitares' } = Astro.props;
 
 const scholarlyArticles = papers.map((p) => ({
   '@type': 'ScholarlyArticle',
@@ -138,7 +139,7 @@ const graph = {
       'name': pageTitle,
       'description': pageDesc,
       'isPartOf': { '@id': 'https://cirwel.org/#website' },
-      'about': { '@id': 'https://github.com/cirwel/unitares' },
+      'about': { '@id': pageAbout },
       'inLanguage': 'en',
     },
   ],

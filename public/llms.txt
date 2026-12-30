@@ -72,7 +72,7 @@ The server keeps the record needed to answer, for any piece of agent work:
 
 ## Research
 
-- [UNITARES: Information-Theoretic Governance of Heterogeneous Agent Fleets](https://doi.org/10.5281/zenodo.23337711): the state-estimation paper (Feb–Apr 2026 deployment): how UNITARES follows different kinds of agents over time and compares each with others doing similar work
+- [UNITARES: Information-Theoretic Governance of Heterogeneous Agent Fleets](https://doi.org/10.5281/zenodo.23337711): the state-estimation paper (February–April 2026 evidence window): how UNITARES follows different kinds of agents over time and compares each with others doing similar work
 - [Trajectory Identity: A Mathematical Framework for Enactive AI Self-Hood](https://doi.org/10.5281/zenodo.23337710): proposes that an agent's identity is the pattern its behavior keeps over time, where it tends to settle and how it recovers, rather than an ID or a store of memories
 - [A Flat Coherence Score: What a Production-Data Replay Does and Does Not Show About Agent Self-State Gating](https://doi.org/10.5281/zenodo.23337714): examines whether the deployed coherence score could actually decide anything at its own thresholds, and what replacing it with a score measured against each class of agent does and does not show
 - [Accountability Without a Trusted Center: A Federated Governance Testbed for Multi-Principal AI Agents](https://doi.org/10.5281/zenodo.23337729): designs an open testbed for holding agents accountable across organizations that do not trust each other, pre-registers how it will be evaluated, and runs its attestation mechanism between two machines
