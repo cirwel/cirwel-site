@@ -4,7 +4,7 @@ CIRWEL Research builds open accountability infrastructure and runs empirical stu
 
 - [Papers and studies](https://cirwel.org/research/), with full texts and citations
 - [Data and models](https://huggingface.co/hikewa)
-- [A review that survived a handoff](https://cirwel.org/#example)
+- [How a recorded finding became a fix](https://cirwel.org/#example)
 
 ## UNITARES — open-source MCP server for shared agent memory & cross-model review
 

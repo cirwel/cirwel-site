@@ -47,10 +47,10 @@ visible pages.
 - Use a real, attributable case on the homepage from code that still exists
   on `master` — never mask a retired or removed subsystem under a generic
   label. Verify the public record and keep the links in
-  `src/data/example-record.json`. State clearly how work moved across
-  sessions so the handoff is visible, distinguish a record kept by UNITARES
-  from a GitHub thread, keep private material private, and mark hypothetical
-  teaching examples clearly.
+  `src/data/example-record.json`. State only what the linked public record
+  establishes, distinguish a record kept by UNITARES from a GitHub thread,
+  keep private material private, and mark hypothetical teaching examples
+  clearly.
 - Identify CIRWEL’s own deployment when describing its use. Keep internal
   traffic counts off public pages and avoid implying outside adoption. State
   mechanisms directly and link to the server’s evidence ledger and threat

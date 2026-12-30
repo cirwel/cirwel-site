@@ -3,8 +3,8 @@
   "entries": [
     {
       "date": "2026-12-30",
-      "where": "Home, A real handoff; Architecture, Shared memory and Policy & review",
-      "note": "Replaced the PR #2128/#2317 file-scanner example, which targeted the Watcher resident removed from cirwel/unitares in #3352 and retired on 2026-11-24, with a live core-server case: PR #1512 cited zero recorded threshold changes, finding 2026-11-26T11:22:07.698340+00:00 showed the handler crashed on a nonexistent audit_logger.log() call before applying changes, and PR #3413 fixed the handler and test two days later.",
+      "where": "Home, A real record; Architecture, Shared memory and Policy & review; llms.txt",
+      "note": "Replaced the PR #2128/#2317 file-scanner example, which targeted the Watcher resident removed from cirwel/unitares on 2026-11-21 in #3352, with a live core-server case: PR #1512 cited zero recorded threshold changes, finding 2026-11-26T11:22:07.698340+00:00 showed the handler crashed on a nonexistent audit_logger.log() call before applying changes, and PR #3413 fixed the handler and test two days later.",
       "ref": "https://github.com/cirwel/unitares/pull/3352"
     },
     {

@@ -454,13 +454,13 @@
       "text": "A file scanner could fail",
       "retired": "2026-12-30",
       "commit": "https://github.com/cirwel/unitares/pull/3352",
-      "why": "The PR #2128/#2317 file-scanner example targeted the Watcher resident, which was removed from cirwel/unitares in #3352 and retired on 2026-11-24. Homepage examples must target code that still exists on master."
+      "why": "The PR #2128/#2317 file-scanner example targeted the Watcher resident, which was removed from cirwel/unitares on 2026-11-21 in #3352. Homepage examples must target code that still exists on master."
     },
     {
       "text": "file scanner review",
       "retired": "2026-12-30",
       "commit": "https://github.com/cirwel/unitares/pull/3352",
-      "why": "Architecture cross-link to the retired Watcher file-scanner example; replaced with the live threshold-audit finding example (#1512 -> #3413)."
+      "why": "Architecture cross-link to the Watcher file-scanner example removed from cirwel/unitares in #3352; replaced with the live threshold-audit finding example (#1512 -> #3413)."
     },
     {
       "text": "Four-step browser walkthrough",
