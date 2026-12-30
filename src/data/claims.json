@@ -686,13 +686,13 @@
     {
       "text": "From coding sessions to a Raspberry Pi",
       "retired": "2026-12-30",
-      "commit": "https://github.com/cirwel/cirwel-site/commits/master",
+      "commit": "https://github.com/cirwel/cirwel-site/pull/133",
       "why": "Removed present-tense mention of a retired Raspberry Pi sensor agent from the Architecture page; the section now describes CIRWEL's active server workloads."
     },
     {
       "text": "embedded Raspberry Pi sensor agent",
       "retired": "2026-12-30",
-      "commit": "https://github.com/cirwel/cirwel-site/commits/master",
+      "commit": "https://github.com/cirwel/cirwel-site/pull/133",
       "why": "Removed present-tense mention of a retired Raspberry Pi sensor agent from the Architecture page."
     },
     {
