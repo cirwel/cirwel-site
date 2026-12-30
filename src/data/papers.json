@@ -26,9 +26,9 @@
       "class-conditional calibration",
       "AI safety"
     ],
-    "summary": "How UNITARES follows different kinds of agents over time and compares each with others doing similar work.",
+    "summary": "The state-estimation paper (February–April 2026 evidence window): how UNITARES follows different kinds of agents over time and compares each with others doing similar work.",
     "abstract": [
-      "UNITARES is a runtime governance framework for heterogeneous fleets of AI agents. Each agent carries a four-dimensional state estimate updated at each check-in to support longitudinal state tracking and policy actions across processes that do not share an output modality, a tempo, or a healthy operating point.",
+      "Editorial summary: describes UNITARES’s four-dimensional runtime state-estimation instrument and its February–April 2026 deployment evidence window (v6.9.4 published October 13, 2026). Each agent carries a four-dimensional state estimate updated at each check-in to support longitudinal state tracking and policy actions across processes that do not share an output modality, a tempo, or a healthy operating point.",
       "The paper specifies the four-dimensional coordinate definitions, a class-conditional calibration protocol that normalizes each agent against its own class rather than a single fleet-wide distribution, a continuous-time contraction analysis, and a pipeline-ordering migration mechanism for introducing re-grounded state estimates without disrupting live policy decisions. Dated deployment measurements, calibration analyses, and scope boundaries are reported in the full text."
     ],
     "conceptDoi": "10.5281/zenodo.19647159"

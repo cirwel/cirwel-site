@@ -657,6 +657,54 @@
       "retired": "2026-12-22",
       "commit": "https://github.com/cirwel/unitares/pull/3601",
       "why": "UNITARES 5.1.0 is on PyPI as `unitares`, and the README's install is now `claude mcp add unitares -- uvx unitares`. The trial command still works but is no longer what the server documents first."
+    },
+    {
+      "text": "The system itself: how UNITARES tracks",
+      "retired": "2026-12-30",
+      "commit": "https://github.com/cirwel/unitares/pull/3794",
+      "why": "Paper v6 covers the Feb–Apr 2026 runtime state-estimation model and calibration study, not the full accountability kernel (shared findings, advisory file claims, cross-model consult, structured review, outcomes, and reconstruction)."
+    },
+    {
+      "text": "the system itself: how UNITARES tracks",
+      "retired": "2026-12-30",
+      "commit": "https://github.com/cirwel/unitares/pull/3794",
+      "why": "Lowercase form of the retired Paper v6 framing previously used in llms.txt."
+    },
+    {
+      "text": "UNITARES is a runtime governance framework for heterogeneous fleets",
+      "retired": "2026-12-30",
+      "commit": "https://github.com/cirwel/unitares/pull/3794",
+      "why": "Retired framing from Paper v6's original catalog blurb; UNITARES's canonical definition is a self-hosted, single-operator federation kernel for agent identity, claims and evidence, review, outcomes, and reconstruction."
+    },
+    {
+      "text": "UNITARES system paper",
+      "retired": "2026-12-30",
+      "commit": "https://github.com/cirwel/unitares/pull/3794",
+      "why": "Paper v6 is the Feb–Apr 2026 runtime state-estimation paper, not a specification of the full UNITARES system."
+    },
+    {
+      "text": "From coding sessions to a Raspberry Pi",
+      "retired": "2026-12-30",
+      "commit": "https://github.com/cirwel/cirwel-site/commits/master",
+      "why": "Removed present-tense mention of a retired Raspberry Pi sensor agent from the Architecture page; the section now describes CIRWEL's active server workloads."
+    },
+    {
+      "text": "embedded Raspberry Pi sensor agent",
+      "retired": "2026-12-30",
+      "commit": "https://github.com/cirwel/cirwel-site/commits/master",
+      "why": "Removed present-tense mention of a retired Raspberry Pi sensor agent from the Architecture page."
+    },
+    {
+      "text": "CLIENT_CAPABILITY_MATRIX.md",
+      "retired": "2026-12-30",
+      "commit": "https://github.com/cirwel/unitares/blob/master/docs/integration/MCP_CLIENTS.md",
+      "why": "docs/integration/CLIENT_CAPABILITY_MATRIX.md no longer exists on cirwel/unitares master (HTTP 404); client routes and automation boundaries now live in MCP_CLIENTS.md, T3_CODE.md, and REMOTE_CONNECTORS.md."
+    },
+    {
+      "text": "holds governed writes",
+      "retired": "2026-12-30",
+      "commit": "https://github.com/cirwel/cirwel-site/blob/master/EDITORIAL.md",
+      "why": "EDITORIAL.md bars internal shorthand ('governed writes', 'lease plane') on public surfaces, including llms.txt; use 'holds writes that require server approval'."
     }
   ],
   "not_mechanically_checked": []
