@@ -97,6 +97,7 @@
     "ecosystem": "https://cirwel.org/ecosystem/",
     "research": "https://cirwel.org/research/",
     "build": "https://cirwel.org/build/",
+    "paper-unitares": "https://cirwel.org/papers/unitares/",
     "llms": "https://cirwel.org/llms.txt"
   },
   "claims": [
@@ -701,10 +702,10 @@
       "why": "docs/integration/CLIENT_CAPABILITY_MATRIX.md no longer exists on cirwel/unitares master (HTTP 404); client routes and automation boundaries now live in MCP_CLIENTS.md, T3_CODE.md, and REMOTE_CONNECTORS.md."
     },
     {
-      "text": "holds governed writes",
+      "text": "governed writes",
       "retired": "2026-12-30",
       "commit": "https://github.com/cirwel/cirwel-site/blob/master/EDITORIAL.md",
-      "why": "EDITORIAL.md bars internal shorthand ('governed writes', 'lease plane') on public surfaces, including llms.txt; use 'holds writes that require server approval'."
+      "why": "EDITORIAL.md bars internal shorthand ('governed writes', 'lease plane') on public surfaces, including llms.txt; use 'writes that require server approval'."
     }
   ],
   "not_mechanically_checked": []
