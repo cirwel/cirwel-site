@@ -23,7 +23,7 @@ const inOrder = (section: string, lead: string[]) => {
 // Studies are grouped by the question they answer. A study named in neither
 // list still appears, under "Other studies", so a newly synced paper needs no
 // edit here to be listed.
-const claimSlugs = ['signed-is-not-true', 'who-said-it', 'asked-mid-task'];
+const claimSlugs = ['asked-mid-task', 'who-said-it', 'signed-is-not-true'];
 const handoffSlugs = ['what-the-reviewer-is-told-to-check', 'who-gets-the-key', 'nlip-receipts', 'crux-brief'];
 const pick = (slugs: string[]) => slugs.map((s) => papers.find((p) => p.slug === s && p.section === 'studies')).filter((p) => p !== undefined);
 const claimPapers = pick(claimSlugs);
