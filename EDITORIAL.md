@@ -44,11 +44,13 @@ visible pages.
   a policy action the server applied. Name the relevant client, version, and
   defaults when describing setup, and check the published release as well as
   the development branch.
-- Use a real, attributable case on the homepage. Verify the public record and
-  keep the links in `src/data/example-record.json`. State clearly when an
-  original session ended so the handoff is visible, distinguish a review
-  recorded by UNITARES from a GitHub thread, keep private material private,
-  and mark hypothetical teaching examples clearly.
+- Use a real, attributable case on the homepage from code that still exists
+  on `master` — never mask a retired or removed subsystem under a generic
+  label. Verify the public record and keep the links in
+  `src/data/example-record.json`. State only what the linked public record
+  establishes, distinguish a record kept by UNITARES from a GitHub thread,
+  keep private material private, and mark hypothetical teaching examples
+  clearly.
 - Identify CIRWEL’s own deployment when describing its use. Keep internal
   traffic counts off public pages and avoid implying outside adoption. State
   mechanisms directly and link to the server’s evidence ledger and threat
