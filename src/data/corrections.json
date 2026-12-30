@@ -2,6 +2,12 @@
   "_note": "Corrections to what this site has said: figures, statuses, and claims only. Not a changelog, and not a place for copy edits. Newest first. `ref` is the commit or pull request that made the correction, or the upstream change that made it necessary.",
   "entries": [
     {
+      "date": "2026-12-30",
+      "where": "Build, Local installation",
+      "note": "Updated local-versus-Docker storage guidance after Apache AGE was retired upstream: v5.2.0 local installs omit graph links, while the development manual documents relational links in PostgreSQL across all installs and lists Redis, a dedicated file-lease service, and optional hybrid search as Docker additions.",
+      "ref": "https://github.com/cirwel/unitares/pull/3809"
+    },
+    {
       "date": "2026-12-29",
       "where": "Architecture and structured data",
       "note": "Distinguished the Hermes lifecycle plugin from the request proxy for OpenAI-compatible clients. Scoped advisory file leases to the three supported coding hosts.",
