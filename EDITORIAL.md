@@ -82,10 +82,16 @@ The daily sync proposes the catalog entry, verified public PDF, and both
 sitemap URLs together on `sync/zenodo-papers`. Inspect unavailable or
 ambiguous manuscripts in the output.
 
-Keep Zenodo’s title, ordered author credits, and rights. Draft a short summary
-and a descriptive abstract from the verified manuscript. Keep release notes
-separate. Review the text, section, and source repository before merging.
-Verify citations and downloads after deployment with
+Keep Zenodo’s title, ordered author credits, and rights. Draft a short,
+question-led catalog summary and a 2–3 paragraph plain-English abstract from
+the verified manuscript. For standalone frozen empirical studies (`section:
+"studies"`), state the question, setup, headline findings, and main boundary
+conditions cleanly without CFP jargon or dense single-paragraph blocks of raw
+counts. For system and framework papers tied to the evolving server (`section:
+"papers"`), state the question, method, and scope while leaving dated
+measurements in the PDF and live status in `EVIDENCE_AND_LIMITS.md`. Keep
+release notes separate. Review the text, section, and source repository before
+merging. Verify citations and downloads after deployment with
 `python3 scripts/check-papers.py --live`.
 
 ## Before publishing
