@@ -75,12 +75,6 @@
   /* Paper tooth: warm dark specks pressed into a light sheet. */
   --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.10 0 0 0 0 0.08 0 0 0 0 0.04 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
-  /* The engraved double rule. An alpha, not a colour, so the frame keeps the
-     accent's hue; per impression because the same alpha does not carry the
-     same weight on paper and on glass. Light: 4.4:1 outer, 1.6:1 inner. */
-  --plate-outer: rgb(var(--c-oxblood) / 0.70);
-  --plate-inner: rgb(var(--c-oxblood) / 0.25);
-
   --running-head-bg: rgb(245 241 232 / 0.94);
   color-scheme: light;
 }
@@ -105,12 +99,6 @@
        so the specks lighten rather than darken. */
     --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.86 0 0 0 0 0.80 0 0 0 0 0.68 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
-    /* Lifted so the frame lands on light's 4.4:1 / 1.6:1 instead of the
-       3.0:1 / 1.4:1 the light alphas give on this ground. */
-    /* lands on light's measured frame weight: 4.3:1 outer, 1.6:1 inner */
-    --plate-outer: rgb(var(--c-oxblood) / 0.70);
-    --plate-inner: rgb(var(--c-oxblood) / 0.26);
-
     --running-head-bg: rgb(21 17 13 / 0.94);
     color-scheme: dark;
   }
@@ -126,9 +114,6 @@
   --grain-opacity: 0.05;
   --grain-blend: screen;
   --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.86 0 0 0 0 0.80 0 0 0 0 0.68 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-
-  --plate-outer: rgb(var(--c-oxblood) / 0.70);
-  --plate-inner: rgb(var(--c-oxblood) / 0.26);
 
   --running-head-bg: rgb(21 17 13 / 0.94);
   color-scheme: dark;
@@ -331,8 +316,6 @@ code, .font-mono, .codeplate, .runcmd {
 }
 
 .hairline { height: 1px; background: rgb(var(--c-sepia)); border: 0; }
-.plate-rule { border: 1px solid var(--plate-outer); }
-.plate-rule-inner { border: 1px solid var(--plate-inner); }
 a {
   color: inherit;
   text-decoration: underline rgb(var(--c-oxblood) / 0.5) 1px;
@@ -340,33 +323,6 @@ a {
 }
 a:hover { color: rgb(var(--c-oxblood)); text-decoration-color: currentColor; }
 :focus-visible { outline: 2px solid rgb(var(--c-oxblood)); outline-offset: 4px; }
-
-
-/* Shoulder note — a citation set in the gutter beside its passage rather than
-   as a parenthetical inside it. Below the gutter breakpoint there is no margin
-   to sit in, so it falls back to a ruled note under the passage. */
-.shoulder-note {
-  display: block;
-  font-size: var(--note);
-  line-height: 1.5;
-  color: rgb(var(--c-stone));
-  border-top: 1px solid rgb(var(--c-sepia));
-  padding-top: 0.5rem;
-  margin-top: 1.5rem;
-}
-.shoulder-note .label {
-  display: block;
-  margin-bottom: 0.35rem;
-}
-@media (min-width: 1024px) {
-  .shoulder-note {
-    float: right;
-    clear: right;
-    width: 11.5rem;
-    margin: 0.4rem -13.5rem 1.2rem 2rem;
-    border-top: 1px solid rgb(var(--c-sepia));
-  }
-}
 
 /* ---------------------------------------------------------------------------
    RUNNING HEAD
@@ -426,8 +382,6 @@ a:hover { color: rgb(var(--c-oxblood)); text-decoration-color: currentColor; }
     --c-ochre:   184 134 47;
     --c-stone:   92 84 74;
     --c-sepia:   201 192 174;
-    --plate-outer: rgb(var(--c-oxblood) / 0.70);
-    --plate-inner: rgb(var(--c-oxblood) / 0.25);
     color-scheme: light;
   }
 

@@ -36,8 +36,8 @@ The server keeps the record needed to answer, for any piece of agent work:
 - Writes are attributed. Bind once with `start_session(force_new=true)` and pass the returned `client_session_id` on every later call.
 - A UUID is a server record, not proof that the current process owns it. Do not resume someone else's identity from a bare UUID or a display name.
 - Lineage is declared, never inferred. Declare a parent only for a real spawn or a handoff from a process that has exited, not because another process shares the workspace.
-- `sync_state` returns a state estimate and a recommended policy action: proceed, guide, or pause. Proceed and guide are advisory. By default a pause is recorded as a recommendation and the check-in proceeds: nothing is held. Only when the operator has enabled enforcement (`UNITARES_POLICY_ACTUATION=enforce`) does a pause hold governed writes until `self_recovery` (not available at high risk), a dialectic review, the operator, or a safety net lifts it, or it expires.
-- `consult(brief="...", purpose="critique")` asks a local model by default, or another model across Anthropic (`claude`), OpenAI (`codex`), and Google (`agy` / Antigravity) with `privacy="cloud_allowed"`. Each model answers separately; it is logged as advice, apart from governed review (`request_review`).
+- `sync_state` returns a state estimate and a recommended policy action: proceed, guide, or pause. Proceed and guide are advisory. By default a pause is recorded as a recommendation and the check-in proceeds: nothing is held. Only when the operator has enabled enforcement (`UNITARES_POLICY_ACTUATION=enforce`) does a pause hold writes that require server approval until `self_recovery` (not available at high risk), a dialectic review, the operator, or a safety net lifts it, or it expires.
+- `consult(brief="...", purpose="critique")` asks a local model by default, or a signed-in external CLI across Anthropic (`claude`), OpenAI (`codex`), Google (`agy` / Antigravity), and Hermes Agent (`hermes`) with `privacy="cloud_allowed"`. Each model answers separately; it is logged as advice, apart from structured review (`request_review`).
 - `record_result` grades a check-in against a real outcome. The server gives self-reports little weight, even with references. Higher grades require a result the server observed or received from outside the agent.
 - `check_working_state` reads state without writing.
 - The initial tool list is small. Call `list_tools(lite=true)`, then `describe_tool`, then `use_tool` for the rest. Advertising a tool does not establish that its dependencies are ready.
@@ -45,7 +45,7 @@ The server keeps the record needed to answer, for any piece of agent work:
 ## Docs
 
 - [README](https://raw.githubusercontent.com/cirwel/unitares/master/README.md): plain-language overview, one-command install (`uvx unitares`), cross-model `consult`, and client setup
-- [Ask another model (`consult`)](https://raw.githubusercontent.com/cirwel/unitares/master/docs/guides/CONSULT.md): cross-model second opinions across Anthropic (Claude), OpenAI (Codex), Google (Antigravity), and local models
+- [Ask another model (`consult`)](https://raw.githubusercontent.com/cirwel/unitares/master/docs/guides/CONSULT.md): cross-model second opinions across Anthropic (Claude), OpenAI (Codex), Google (Antigravity), Hermes Agent, and local models
 - [Product definition](https://raw.githubusercontent.com/cirwel/unitares/master/docs/PRODUCT_DEFINITION.md): what UNITARES is in plain language, the Core/userland boundary, and where MCP sits
 - [Architecture](https://raw.githubusercontent.com/cirwel/unitares/master/docs/UNIFIED_ARCHITECTURE.md): server, state model, transports, and storage
 - [Interface contract](https://raw.githubusercontent.com/cirwel/unitares/master/docs/INTERFACE_CONTRACT.md): versioned, transport-neutral capability names
@@ -57,12 +57,13 @@ The server keeps the record needed to answer, for any piece of agent work:
 
 - [Integrating agents](https://raw.githubusercontent.com/cirwel/unitares/master/docs/manual/04-integrating-agents.md): the default workflow, the identity rule, and handling the policy response
 - [Identity ontology](https://raw.githubusercontent.com/cirwel/unitares/master/docs/ontology/identity.md): the full identity and lineage rules
-- [MCP clients](https://raw.githubusercontent.com/cirwel/unitares/master/docs/integration/MCP_CLIENTS.md): Streamable HTTP endpoints, stdio bridges, and client setup
-- [Client capability matrix](https://raw.githubusercontent.com/cirwel/unitares/master/docs/integration/CLIENT_CAPABILITY_MATRIX.md): what direct MCP, host plugins, adapters, and the resident runtime do and do not automate
+- [MCP clients](https://raw.githubusercontent.com/cirwel/unitares/master/docs/integration/MCP_CLIENTS.md): direct MCP, `uvx unitares` stdio setup, stdio bridges, plugins, and what each route does and does not automate
+- [T3 Code](https://raw.githubusercontent.com/cirwel/unitares/master/docs/integration/T3_CODE.md): connecting agents in a T3 Code environment or project
+- [Remote and hosted connectors](https://raw.githubusercontent.com/cirwel/unitares/master/docs/integration/REMOTE_CONNECTORS.md): reaching UNITARES from hosted clients over public HTTPS with OAuth or bearer tokens
 - [Tool reference](https://raw.githubusercontent.com/cirwel/unitares/master/docs/dev/TOOL_REFERENCE.md): every tool, its identity requirement, and its other names
 - [Python SDK](https://raw.githubusercontent.com/cirwel/unitares/master/agents/sdk/README.md)
-- [Governance plugin for Claude Code, Codex, and Antigravity](https://github.com/cirwel/unitares-governance-plugin)
-- [Host adapter for Hermes Agent and OpenAI-compatible clients](https://github.com/cirwel/unitares-host-adapter) (`hermes plugins install cirwel/unitares-host-adapter`)
+- [Governance plugin for Claude Code, Codex, Antigravity, and ChatGPT](https://github.com/cirwel/unitares-governance-plugin): optional skills, connections, and short per-edit leases (leases on Claude Code, Codex, and Antigravity)
+- [Host adapter for Hermes Agent and OpenAI-compatible clients](https://github.com/cirwel/unitares-host-adapter): optional lifecycle plugin for Hermes Agent and request proxy for OpenAI-compatible clients
 
 ## Concepts
 
@@ -72,7 +73,7 @@ The server keeps the record needed to answer, for any piece of agent work:
 
 ## Research
 
-- [UNITARES: Information-Theoretic Governance of Heterogeneous Agent Fleets](https://doi.org/10.5281/zenodo.23337711): the system itself: how UNITARES tracks the working state of very different kinds of agents, judging each against its own kind rather than one standard for the whole fleet
+- [UNITARES: Information-Theoretic Governance of Heterogeneous Agent Fleets](https://doi.org/10.5281/zenodo.23337711): the state-estimation paper (February–April 2026 evidence window): how UNITARES follows different kinds of agents over time and compares each with others doing similar work
 - [Trajectory Identity: A Mathematical Framework for Enactive AI Self-Hood](https://doi.org/10.5281/zenodo.23337710): proposes that an agent's identity is the pattern its behavior keeps over time, where it tends to settle and how it recovers, rather than an ID or a store of memories
 - [A Flat Coherence Score: What a Production-Data Replay Does and Does Not Show About Agent Self-State Gating](https://doi.org/10.5281/zenodo.23337714): examines whether the deployed coherence score could actually decide anything at its own thresholds, and what replacing it with a score measured against each class of agent does and does not show
 - [Accountability Without a Trusted Center: A Federated Governance Testbed for Multi-Principal AI Agents](https://doi.org/10.5281/zenodo.23337729): designs an open testbed for holding agents accountable across organizations that do not trust each other, pre-registers how it will be evaluated, and runs its attestation mechanism between two machines

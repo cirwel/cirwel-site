@@ -14,9 +14,10 @@ interface Props {
   pageUrl: string;
   pageTitle: string;
   pageDesc: string;
+  pageAbout?: string;
 }
 import papers from '../data/papers';
-const { pageUrl, pageTitle, pageDesc } = Astro.props;
+const { pageUrl, pageTitle, pageDesc, pageAbout = 'https://github.com/cirwel/unitares' } = Astro.props;
 
 const scholarlyArticles = papers.map((p) => ({
   '@type': 'ScholarlyArticle',
@@ -100,7 +101,7 @@ const graph = {
       'programmingLanguage': 'Python',
       'license': 'https://www.apache.org/licenses/LICENSE-2.0',
       'author': { '@id': 'https://orcid.org/0009-0006-7544-2374' },
-      'isBasedOn': { '@id': 'https://doi.org/10.5281/zenodo.19647159' },
+      'citation': { '@id': 'https://doi.org/10.5281/zenodo.19647159' },
     },
     {
       '@type': 'SoftwareSourceCode',
@@ -138,7 +139,7 @@ const graph = {
       'name': pageTitle,
       'description': pageDesc,
       'isPartOf': { '@id': 'https://cirwel.org/#website' },
-      'about': { '@id': 'https://doi.org/10.5281/zenodo.19647159' },
+      'about': { '@id': pageAbout },
       'inLanguage': 'en',
     },
   ],

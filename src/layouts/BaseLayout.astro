@@ -1,8 +1,8 @@
 ---
 import '../styles/global.css';
 import JsonLD from '../components/JsonLD.astro';
-interface Props { title: string; description: string; ogImage?: string; ogType?: string; canonicalPath?: string; }
-const { title, description, ogImage = '/og.png', ogType = 'website', canonicalPath } = Astro.props;
+interface Props { title: string; description: string; ogImage?: string; ogType?: string; canonicalPath?: string; pageAbout?: string; }
+const { title, description, ogImage = '/og.png', ogType = 'website', canonicalPath, pageAbout } = Astro.props;
 const site = Astro.site ?? new URL('https://cirwel.org');
 const canonical = new URL(canonicalPath ?? Astro.url.pathname, site);
 const ogImageUrl = new URL(ogImage, site).toString();
@@ -46,7 +46,7 @@ const ogImageUrl = new URL(ogImage, site).toString();
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
 
-    <JsonLD pageUrl={canonical.toString()} pageTitle={title} pageDesc={description} />
+    <JsonLD pageUrl={canonical.toString()} pageTitle={title} pageDesc={description} pageAbout={pageAbout} />
     <slot name="head" />
 
     <title>{title}</title>

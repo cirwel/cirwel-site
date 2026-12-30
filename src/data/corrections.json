@@ -3,6 +3,18 @@
   "entries": [
     {
       "date": "2026-12-30",
+      "where": "Architecture, In practice; llms.txt",
+      "note": "Removed the present-tense mention of a retired Raspberry Pi sensor agent from Architecture, replaced the dead CLIENT_CAPABILITY_MATRIX.md link in llms.txt with live integration docs (MCP_CLIENTS.md, T3_CODE.md, and REMOTE_CONNECTORS.md), aligned the llms.txt consult CLI list and host-adapter description with current upstream docs, and replaced internal \"governed writes\" shorthand with plain wording.",
+      "ref": "https://github.com/cirwel/cirwel-site/pull/133"
+    },
+    {
+      "date": "2026-12-30",
+      "where": "Architecture, Footer, Paper v6 catalog, JSON-LD, llms.txt",
+      "note": "Reframed Paper v6 (DOI 10.5281/zenodo.19647159) from \"the system itself\" / \"runtime governance framework\" to the February–April 2026 runtime state-estimation paper, pointed page-level JSON-LD \"about\" at the UNITARES repository rather than Paper v6, and routed architecture and footer research links to /research instead of singling out Paper v6.",
+      "ref": "https://github.com/cirwel/unitares/pull/3794"
+    },
+    {
+      "date": "2026-12-30",
       "where": "Home, Install; Build, Local installation and Connect a client",
       "note": "Synced hook-free client MCP registration commands (Antigravity without --, Claude Code with --scope user, Hermes direct MCP, and OpenCode) and re-pinned file-claim and edit-lease descriptions against cirwel/unitares#3824 and #3826.",
       "ref": "https://github.com/cirwel/unitares/pull/3826"
