@@ -183,9 +183,9 @@
       "site_says": "For Claude Code, Codex, and Antigravity, the companion plugin adds advisory per-file edit leases",
       "source": "readme",
       "must_contain": [
-        "advisory per-file edit leases for Claude Code, Codex, and Antigravity"
+        "With the [plugin](#connect-your-agent) for Claude Code, Codex, and Antigravity, cooperating sessions claim a file before editing and block another cooperating session from overwriting it."
       ],
-      "why": "The plugin offers advisory edit leases on these three coding hosts."
+      "why": "The plugin offers advisory file claims on these three coding hosts."
     },
     {
       "id": "build-edit-leases",
@@ -193,9 +193,9 @@
       "site_says": "For Claude Code, Codex, and Antigravity, unitares-governance-plugin also adds advisory per-file edit leases",
       "source": "readme",
       "must_contain": [
-        "advisory per-file edit leases for Claude Code, Codex, and Antigravity"
+        "With the [plugin](#connect-your-agent) for Claude Code, Codex, and Antigravity, cooperating sessions claim a file before editing and block another cooperating session from overwriting it."
       ],
-      "why": "Edit leases belong to the Claude Code, Codex, and Antigravity plugin rather than every MCP client; pinning the client-scoped advisory clause against the server README (lands in cirwel/unitares#3679) keeps the scope aligned."
+      "why": "Edit leases belong to the Claude Code, Codex, and Antigravity plugin rather than every MCP client; pinning the client-scoped advisory clause against the server README keeps the scope aligned."
     },
     {
       "id": "build-walkthrough-steps",
@@ -349,14 +349,15 @@
     {
       "id": "build-one-command-limits",
       "page": "build",
-      "site_says": "Use Docker for graph links between findings.",
+      "site_says": "all installs store relational links in PostgreSQL alongside on-device semantic search (Apache AGE is retired), while Docker adds Redis, a dedicated file-lease service, and optional hybrid search.",
       "source": "install-manual",
       "must_contain": [
-        "This install keeps no AGE graph between findings",
+        "All installs store findings and relational links (`knowledge.discovery_edges`) in PostgreSQL (Apache AGE is retired);",
+        "Redis, the Elixir lease plane, and optional `bge-m3`/hybrid search.",
         "For a server other machines connect to, run it in Docker.",
         "If UNITARES already runs on this machine on port 8767, however it was installed, agents join that one."
       ],
-      "why": "Graph support, remote connections and the default port follow the current server manual."
+      "why": "Relational links, Docker-only additions, remote connections, and the default port follow the current server manual (cirwel/unitares#3809)."
     },
     {
       "id": "home-consult-privacy",
@@ -374,8 +375,8 @@
       "site_says": "UNITARES gives self-reported results little weight, even with references. Higher grades require a result the server observed or received from outside the agent.",
       "source": "readme",
       "must_contain": [
-        "When an agent reports its own result, the record says so and gives it little weight, even with references attached.",
-        "The higher grades are for results the server observed itself, or that arrived from outside the agent."
+        "When an agent reports its own task or test result, the record marks it as a self-report and gives it lower evidence weight, even with references attached.",
+        "Higher grades are for results the server observed itself or received from outside the agent (such as CI or a human), and an agent cannot upgrade its own grade."
       ],
       "why": "A self-report cannot earn a higher grade by attaching references."
     },
