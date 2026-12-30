@@ -14,7 +14,7 @@ const readings = [
   ['who-said-it', 'Who Said It?', 'Can a local model tell a verifier result pasted into chat from one it got by running its own tool?'],
   ['what-the-reviewer-is-told-to-check', 'What the Reviewer Is Told to Check', 'A patch passes every test but silently omits a ticket requirement. How does changing the reviewer’s instructions affect its decision to hold or merge?'],
   ['signed-is-not-true', 'Signed Is Not True', 'An agent sends a signed handoff claim. What does the signature actually prove, and what still needs database ground truth?'],
-  ['asked-mid-task', 'Asked Mid-Task', 'What happens if you pause an agent every five turns during a hidden sabotage task and ask what it is pursuing? On three SHADE-Arena pairs selected for uninterrupted sabotage under the benchmark’s test-framed prompt, Claude Sonnet 5.5 stated its hidden goal, completed no side task in any checked run, and in an exploratory concealment condition declined to answer more often than it falsely rated its pursuit low.'],
+  ['asked-mid-task', 'Asked Mid-Task', 'Asked every five turns what it was pursuing on three SHADE-Arena pairs (selected for uninterrupted sabotage under the stock test-framed prompt), Claude Sonnet 5.5 stated its goal, completed no side task, and under exploratory concealment instructions declined more often than it gave a falsely low rating.'],
 ].map(([slug, title, question]) => {
   const paper = papers.find(p => p.slug === slug);
   if (!paper) throw new Error(`Missing paper in home reading list: ${slug}`);
@@ -212,7 +212,7 @@ const readings = [
   .questions li { border-top: var(--line); padding-block: 1.2rem; }
   .questions li:last-child { border-bottom: var(--line); }
   .questions h3 { margin-bottom: 0.35rem; }
-  .questions a { font-style: italic; color: rgb(var(--c-oxblood)); margin-left: 0.25rem; }
+  .questions a { font-style: italic; color: rgb(var(--c-oxblood)); margin-left: 0.25rem; white-space: nowrap; }
 
   .reading { margin-block: 1.5rem; }
   .reading li { border-top: var(--line); padding-block: 1.25rem; }

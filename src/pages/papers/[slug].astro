@@ -66,9 +66,9 @@ const recordUrl = `https://doi.org/${paper.doi}`;
       <nav class="actions" aria-label="Paper resources">
         <a class="cta" href={pdfPath}>Full text (PDF)</a>
         {paper.doi && (
-          <a href={recordUrl}>{paper.conceptDoi ? 'Version DOI' : 'DOI'} <span class="font-mono">{paper.doi}</span></a>
+          <a href={recordUrl}>{paper.conceptDoi ? 'Version DOI' : 'DOI'} <span class="font-mono">{paper.doi}</span> <span aria-hidden="true">↗</span></a>
         )}
-        {paper.repo && <a href={paper.repo}>Source repository</a>}
+        {paper.repo && <a href={paper.repo}>Source repository <span aria-hidden="true">↗</span></a>}
       </nav>
       <Fragment slot="facts">
         <dt>{paper.creators.length === 1 ? 'Author' : 'Authors'}</dt>

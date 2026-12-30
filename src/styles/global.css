@@ -196,7 +196,7 @@
   --body: clamp(1.16rem, 1.45vw, 1.275rem);
   --note: 1.09rem;
   --label: 0.875rem;
-  --code: 0.9rem;
+  --code: 0.83rem;
   --line: 1px solid rgb(var(--c-sepia));
 }
 
@@ -288,7 +288,7 @@ a[href^="https://orcid.org/"] { display: inline-block; max-width: 100%; }
 .chapter-body > :last-child { margin-bottom: 0; }
 .chapter-body > p + p { margin-top: 1rem; }
 @media (max-width: 48rem) {
-  .chapter { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
+  .chapter { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
   .section-mark { flex-direction: row; align-items: baseline; gap: 0.7rem; padding-top: 0; }
 }
 @media (max-width: 23rem) {
@@ -299,6 +299,7 @@ a[href^="https://orcid.org/"] { display: inline-block; max-width: 100%; }
 .actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.8rem 1.6rem; margin-top: 1.8rem; }
 .actions a { text-decoration: none; }
 .actions a:hover { text-decoration: underline; }
+.actions a > span[aria-hidden] { color: rgb(var(--c-oxblood)); font-size: 0.85em; }
 .cta { color: rgb(var(--c-oxblood)); font-size: 1.35rem; font-weight: 550; letter-spacing: 0; }
 .actions .cta { border-bottom: 1px solid; padding-bottom: 0.25rem; }
 .actions .cta:hover { text-decoration: none; box-shadow: 0 1px; }
@@ -322,7 +323,8 @@ code, .font-mono, .codeplate, .runcmd {
 .runcmd .note { grid-column: 2; font-family: theme(fontFamily.serif); font-style: italic; }
 .codeplate {
   line-height: 1.65;
-  padding-block: 1.25rem;
+  padding: 1.15rem 1.25rem;
+  background: rgb(var(--c-ink) / 0.028);
   border-block: var(--line);
   overflow-x: auto;
   tab-size: 2;
@@ -458,7 +460,7 @@ a:hover { color: rgb(var(--c-oxblood)); text-decoration-color: currentColor; }
   .runcmd .prompt,
   .runcmd .cmd,
   .runcmd .note         { color: #000 !important; }
-  .codeplate            { border-color: #888; padding: 0.6em 0; white-space: pre-wrap; }
+  .codeplate            { background: transparent; border-color: #888; padding: 0.6em 0; white-space: pre-wrap; }
   .codeplate { color: #000 !important; }
 
   /* Receipts panel: keep but compact */
