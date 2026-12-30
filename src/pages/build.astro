@@ -161,7 +161,7 @@ state = check_working_state(client_session_id=next_sid)`;
         In the coordination demo, two agents take turns claiming and handing off one resource. Each request requires a single-use identity proof: the server rejects one agent presenting the other’s identifier, and rejects any replayed proof.
       </p>
       <p class="mt-5">
-        For Claude Code, Codex, and Antigravity, <a href="https://github.com/cirwel/unitares-governance-plugin" class="font-mono">unitares-governance-plugin</a> also adds short per-edit leases: a cooperating session blocks an edit while another session holds a lease on the file, and if the server is unreachable, the edit goes ahead. On development builds (after v5.2.0), any connected MCP agent can also announce advisory file claims with <code>file_claim</code> without a plugin.
+        For Claude Code, Codex, and Antigravity, <a href="https://github.com/cirwel/unitares-governance-plugin" class="font-mono">unitares-governance-plugin</a> also adds short per-edit leases: a cooperating session blocks an edit while another session holds a lease on the file, and if the server is unreachable, the edit goes ahead by default. On development builds (after v5.2.0), any connected MCP agent can also announce advisory file claims with <code>file_claim</code> without a plugin.
       </p>
     </Chapter>
 
