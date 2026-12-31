@@ -49,6 +49,7 @@ superseded = use_tool(
     arguments={
         "action": "store",
         "summary": "Root cause: clock skew between presign and retry window",
+        "discovery_type": "bug_found",
         "supersedes": prior_id,
         "tags": ["uploads", "ci"],
         "client_session_id": next_sid,
@@ -58,11 +59,29 @@ superseded = use_tool(
 assert superseded.get("superseded") == prior_id, superseded
 
 exit_code = run_tests()
-record_result(
+outcome = record_result(
     outcome_type="test_passed" if exit_code == 0 else "test_failed",
     detail={"kind": "test", "exit_code": exit_code},
     client_session_id=next_sid,
 )`;
+
+const recover = `# Session C starts with the original words, without either ID.
+hits = search_shared_memory(query="upload retry flaky")
+matches = [
+    row for row in hits["memory_suggestions"]
+    if row["summary"] == "upload retry test is flaky on CI"
+]
+assert len(matches) == 1
+old = matches[0]
+assert old["status"] == "superseded"
+replacement_id = old["superseded_by"]
+current = use_tool(
+    tool_name="knowledge",
+    arguments={"action": "details", "discovery_id": replacement_id},
+)["discovery"]
+assert current["id"] == replacement_id
+assert current["status"] == "open"
+print(current["summary"])`;
 
 const loop = `# Companion step: forecast before running checks, then score that forecast
 result = sync_state(
@@ -85,7 +104,7 @@ state = check_working_state(client_session_id=next_sid)`;
 ---
 <BaseLayout
   title="Build on UNITARES — CIRWEL Research"
-  description="Run UNITARES on your machine, connect a client over MCP, and follow a test failure across two coding sessions. Includes examples for the Python SDK."
+  description="Run UNITARES on your machine, connect a client over MCP, and follow a test failure across three coding sessions. Includes examples for the Python SDK."
 >
   <PageHeader />
 
@@ -93,7 +112,7 @@ state = check_working_state(client_session_id=next_sid)`;
     <PageIntro record="What you need">
       <Fragment slot="eyebrow">UNITARES</Fragment>
       <Fragment slot="title">Build guide</Fragment>
-      <p class="lead">Run UNITARES on your machine and connect your first agent, then follow a failing test across two sessions.</p>
+      <p class="lead">Run UNITARES on your machine and connect your first agent, then follow a failing test across three sessions.</p>
       <nav class="actions" aria-label="Build resources">
         <a class="cta" href="#run">Install <span aria-hidden="true">↓</span></a>
         <a href="#loop">Worked example</a>
@@ -196,10 +215,22 @@ state = check_working_state(client_session_id=next_sid)`;
       <h2>From a finding to a test result</h2>
 
       <p>
-        In this hypothetical walkthrough, Session A reports an unreliable upload test and Session B traces it to clock skew, supersedes the finding, and records the test outcome. The pseudocode below shows the calls each session makes.
+        For this three-session example, start with an empty local server (<code>uvx unitares@5.2.0</code>). Session A reports a flaky upload test. Session B traces the failure to clock skew. Can Session C find the correction using only the original words?
       </p>
 
+      <p>
+        The examples use pseudocode for MCP calls. Pass only the original finding ID from A to B. In B, supply your own test command for <code>run_tests()</code> and record its actual exit code. Check each response for errors before continuing.
+      </p>
       <pre class="codeplate mt-6">{recordLoop}</pre>
+
+      <h3 id="recover" class="mt-8 mb-4">Recover the correction in a fresh session</h3>
+      <p>
+        Give C the original summary and search terms, with read access to the same server. Use the superseded_by ID to open the replacement with a details request. Open that record before relying on the summary.
+      </p>
+      <pre class="codeplate mt-6">{recover}</pre>
+      <p class="mt-6">
+        You should see “Root cause: clock skew between presign and retry window”. That tells you what B reported. Check the evidence before treating it as the cause. This example has just one correction. The short search result in 5.2.0 shows only the first replacement ID. In a real project, open the original details too and check for competing corrections, later changes, and unresolved objections.
+      </p>
 
       <ol class="mt-8 mb-10">
         <li class="field">
