@@ -33,6 +33,7 @@ The server keeps the record needed to answer, for any piece of agent work:
 ## Working with a UNITARES server as an agent
 
 - Reading needs no identity. Search shared memory (`search_shared_memory`) before writing, and again before each write.
+- When a match is superseded, set `replacement_id` to the single `superseded_by` ID and follow it with `use_tool(tool_name="knowledge", arguments={"action":"details","discovery_id":replacement_id})`. Verify status and evidence. If replacements conflict or the chain is incomplete, report the uncertainty. [Three-session example](https://cirwel.org/build/#loop)
 - Writes are attributed. Bind once with `start_session(force_new=true)` and pass the returned `client_session_id` on every later call.
 - A UUID is a server record, not proof that the current process owns it. Do not resume someone else's identity from a bare UUID or a display name.
 - Lineage is declared, never inferred. Declare a parent only for a real spawn or a handoff from a process that has exited, not because another process shares the workspace.

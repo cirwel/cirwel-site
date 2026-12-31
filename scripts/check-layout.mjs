@@ -26,6 +26,22 @@ try {
     const sizes = new Map();
     for (const file of files) {
       await page.goto('https://cirwel.test/' + file);
+      if (width === 390 && file === 'index.html') {
+        assert(await page.locator('a[href="/llms.txt"]').count() > 0);
+        assert(readdirSync(dist).includes('llms.txt'));
+      }
+      if (width === 390 && file === 'build/index.html') {
+        const examples = await page.locator('#loop pre').allTextContents();
+        const write = examples.find(code => code.includes('"supersedes": prior_id'));
+        assert(write, "Missing correction request");
+        assert.match(write, /"discovery_type": "bug_found"/);
+        const recovery = examples.find(code => code.includes('old["superseded_by"]'));
+        assert(recovery, "Missing successor lookup");
+        const summary = write.match(/summary="([^"]+)"/)?.[1];
+        assert(summary && recovery.includes(`row["summary"] == "${summary}"`), "Original summary must match");
+        assert.match(recovery, /"action": "details", "discovery_id": replacement_id/);
+        assert(!recovery.includes('clock skew'), 'Recovery must start without the answer');
+      }
       const result = await page.evaluate(async () => {
         await document.fonts.ready;
         const all = selector => [...document.querySelectorAll(selector)];

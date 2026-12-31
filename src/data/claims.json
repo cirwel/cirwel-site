@@ -1,6 +1,16 @@
 {
   "_note": "Claims register — every load-bearing figure this site publishes, the source that carries it, and the exact string that must be present in that source. Checked daily by scripts/check-claims.py against the LIVE site and the LIVE sources, so it verifies what is published rather than what is in the tree. Not a changelog and not a style guide: an entry earns its place only if the site states something a reader could check. Written 2026-08-26 after a figure sat live for 14 days beside a citation that never contained it. Re-pinned 2026-09-16 after the 2026-09-15 rewrite left eight entries pointing at copy that no longer existed; the canonical product sentence is now pinned here too, against the server README that owns it (see EDITORIAL.md). Re-pointed 2026-09-23 after unitares #2350 moved the registered protocols under docs/proposals/registered/ and #2339 reworded the third definition sentence; the old proposal paths remain as locator stubs, which is why the check read DRIFT rather than a missing source. Seven research-page claims retired 2026-09-27 when that page stopped restating results: the research moves faster than a hand-kept copy can, so current status now lives only in the server's evidence ledger. The research URL stays in `pages` so the retired phrasings are still checked there. Re-pinned 2026-10-18 after unitares #2896 rewrote the evidence ledger: the start date now pins the operational snapshot, the catalog and benefit pins follow the ledger's new sentences, and 'continuous operation' was retired because no cited source supports it any more. Two build-page claims retired 2026-10-21 under the operator's no-apologizing rule (2026-09-19, reaffirmed 2026-10-21): the benefit disclaimer and the resident underclaim. Their scoping now lives only in the server's evidence ledger and threat model, which the build page links to; the replaced phrasings are listed under retired_phrasings so a later session cannot restore them quietly.",
   "sources": {
+    "release-search": {
+      "url": "https://raw.githubusercontent.com/cirwel/unitares/v5.2.0/src/mcp_handlers/middleware/envelope_step.py",
+      "human": "https://github.com/cirwel/unitares/blob/v5.2.0/src/mcp_handlers/middleware/envelope_step.py",
+      "role": "Compact search results in the published release."
+    },
+    "release-recovery": {
+      "url": "https://raw.githubusercontent.com/cirwel/unitares/v5.2.0/docs/manual/04-integrating-agents.md",
+      "human": "https://github.com/cirwel/unitares/blob/v5.2.0/docs/manual/04-integrating-agents.md",
+      "role": "Read a replacement by ID on the published server."
+    },
     "agents-readme": {
       "url": "https://raw.githubusercontent.com/cirwel/unitares/master/agents/README.md",
       "human": "https://github.com/cirwel/unitares/blob/master/agents/README.md",
@@ -101,6 +111,25 @@
     "llms": "https://cirwel.org/llms.txt"
   },
   "claims": [
+    {
+      "id": "build-first-replacement",
+      "page": "build",
+      "site_says": "The short search result in 5.2.0 shows only the first replacement ID.",
+      "source": "release-search",
+      "must_contain": ["successor = successor[0] if successor else None", "suggestion[\"superseded_by\"] = str(successor)"],
+      "why": "The compact result does not establish uniqueness."
+    },
+    {
+      "id": "build-recover",
+      "page": "build",
+      "site_says": "Use the superseded_by ID to open the replacement with a details request.",
+      "source": "release-recovery",
+      "must_contain": [
+        "superseded_by",
+        "knowledge(action=\"details\", discovery_id=...)"
+      ],
+      "why": "Pin the replacement field and the detail lookup used by the third session."
+    },
     {
       "id": "home-sentence",
       "page": "home",
