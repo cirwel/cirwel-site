@@ -35,7 +35,7 @@ const strokes = days.filter(d => !offsets.includes(d.i));
       <path class="month" d={strokes.filter(d => d.first).map(d => `M${x(d.i).toFixed(2)} 44V100`).join('')} />
       <path class="event" d={offsets.map(d => `M${x(d).toFixed(2)} 0V100`).join('')} />
     </svg>
-    <p class="zero"><b>0 rows</b> <span>in {silent} days</span></p>
+    <p class="zero"><b>0 rows</b> <span>{silent} days from claim to finding</span></p>
     <div class="months" aria-hidden="true">
       {days.filter(d => d.first).map(d => <span style={`left:${x(d.i) / 10}%`}>{show(start + d.i * DAY, { month: 'long' })}</span>)}
     </div>
@@ -77,7 +77,7 @@ const strokes = days.filter(d => !offsets.includes(d.i));
     font-family: theme(fontFamily.display); font-size: 1.15rem; line-height: 1;
   }
   .zero b { font-weight: 500; font-size: 2.5em; letter-spacing: -0.035em; }
-  .zero span { margin-left: 0.35em; }
+  .zero span { margin-left: 0.5em; }
   .months { position: relative; height: 2.2rem; font-style: italic; font-size: var(--note); }
   .months span { position: absolute; top: 0.35rem; }
 
@@ -100,6 +100,9 @@ const strokes = days.filter(d => !offsets.includes(d.i));
   @media (max-width: 48rem) {
     header { grid-template-columns: 1fr; gap: 0.9rem; }
     .leaders { display: none; }
+    .log svg { height: 9.75rem; }
+    .zero { text-align: center; }
+    .zero span { display: block; margin: 0.3rem 0 0; }
     .months { font-size: 0.95rem; }
     ol { grid-template-columns: 1fr; gap: 2.2rem; margin-top: 1.6rem; }
     li { border-top: var(--line); padding-right: 0; }
