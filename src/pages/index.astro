@@ -5,6 +5,7 @@ import PageFooter from '../components/PageFooter.astro';
 import RecordFigure from '../components/RecordFigure.astro';
 import InstallCommands from '../components/InstallCommands.astro';
 import Picture from '../components/Picture.astro';
+import SectionRule from '../components/SectionRule.astro';
 import CasePlate from '../components/CasePlate.astro';
 import Chapter from '../components/Chapter.astro';
 import example from '../data/example-record.json';
@@ -54,37 +55,39 @@ const readings = [
       <div><dt class="label">In use</dt><dd>since November 2025 <span class="text-stone">· CIRWEL’s own development environment</span></dd></div>
     </dl>
 
+    <SectionRule />
     <CasePlate entries={example.entries} />
 
+    <SectionRule />
     <section class="book" id="what" data-chapter="§ II · Architecture">
-      <h2 class="plate-cover">What the record answers</h2>
+      <h2>What the record answers</h2>
       <p>
         Across coding sessions, research runs, and background agents, findings get revised and changes get challenged. The record links claims to the process that wrote them, alongside any reviews and outcomes.
       </p>
       <ol class="questions">
         <li class="q-who">
           <Picture kind="who" labels={['“Claude”, one process', '“Claude”, another process']} />
-          <h3 class="plate-title">Who said it?</h3>
+          <h3>Who said it?</h3>
           <p>Each write is bound to the process that made it, not a reusable display name. <a href="/ecosystem#identity">Identity &amp; lineage</a></p>
         </li>
         <li class="q-support">
           <Picture kind="support" labels={['Finding', 'Correction', 'Source']} />
-          <h3 class="plate-title">What supports it?</h3>
+          <h3>What supports it?</h3>
           <p>Findings, corrections, and their sources stay searchable across restarts. <a href="/ecosystem#knowledge">Shared memory</a></p>
-        </li>
-        <li class="q-weigh">
-          <Picture kind="weigh" labels={['A stack of self-reports', '', 'One result the server observed']} />
-          <h3 class="plate-title">What happened?</h3>
-          <p>Test and task results are recorded with their source: UNITARES gives self-reported results little weight, even with references. Higher grades require a result the server observed or received from outside the agent. <a href="/build#loop">The loop</a></p>
         </li>
         <li class="q-challenge">
           <Picture kind="challenge" labels={['Claim', 'Objection']} />
-          <h3 class="plate-title">Who challenged it?</h3>
+          <h3>Who challenged it?</h3>
           <p>Structured reviews preserve objections and open conditions instead of losing them in old chat threads. <a href="/ecosystem#verdicts">Policy &amp; review</a></p>
+        </li>
+        <li class="q-weigh">
+          <Picture kind="weigh" labels={['A stack of self-reports', '', 'One result the server observed']} />
+          <h3>What happened?</h3>
+          <p>Test and task results are recorded with their source: UNITARES gives self-reported results little weight, even with references. Higher grades require a result the server observed or received from outside the agent. <a href="/build#loop">The loop</a></p>
         </li>
         <li class="q-recover">
           <Picture kind="recover" labels={['Session ended', 'The record', 'New session']} />
-          <h3 class="plate-title">What can a successor recover?</h3>
+          <h3>What can a successor recover?</h3>
           <p>Prior findings, open review conditions, and recorded outcomes, through knowledge search, review reads, and history export. <a href="/ecosystem#layers">Architecture</a></p>
         </li>
       </ol>
@@ -178,14 +181,16 @@ const readings = [
   }
   .receipts dt { color: rgb(var(--c-oxblood)); margin-bottom: 0.45rem; }
 
-  .book { padding-block: clamp(3.5rem, 7vw, 6.5rem) var(--section-space); }
+  .book { padding-block: var(--section-space); }
   .book > p { max-width: var(--measure); }
-  .questions { display: grid; grid-template-columns: 1fr 1fr; column-gap: 9%; row-gap: clamp(3.5rem, 7vw, 6.5rem); margin-block: clamp(3rem, 6vw, 5rem); }
-  .questions .q-weigh { grid-column: 1 / -1; }
-  .questions h3 { margin: 1.6rem 0 0.6rem; }
-  .questions .q-weigh > :is(h3, p) { max-width: var(--measure); margin-inline: auto; text-align: center; }
+  .questions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem 5%; margin-block: 2.5rem; }
+  /* Subgrid keeps the headings level when the drawings differ in height. */
+  .questions li { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0; }
+  .questions li > :global(.picture) { align-self: end; }
+  .questions .q-weigh { grid-column: span 2; }
+  .questions h3 { margin: 1.1rem 0 0.3rem; }
   .questions a { font-style: italic; color: rgb(var(--c-oxblood)); white-space: nowrap; }
-  #consult :global(.picture) { margin-block: 2rem 2.5rem; }
+  #consult :global(.picture) { max-width: 34rem; margin-block: 1.75rem 2rem; }
 
   .reading { margin-block: 1.5rem; }
   .reading li { border-top: var(--line); padding-block: 1.25rem; }
@@ -200,9 +205,11 @@ const readings = [
     .opening { grid-template-columns: 1fr; gap: 2rem; }
     .opening p { max-width: var(--measure); }
     .receipts { grid-template-columns: 1fr 1fr; }
+    .questions { grid-template-columns: 1fr 1fr; grid-auto-flow: dense; }
   }
   @media (max-width: 48rem) {
     .questions { grid-template-columns: 1fr; }
+    .questions .q-weigh { grid-column: auto; }
     .actions { column-gap: 4vw; }
   }
   @media (max-width: 40rem) {

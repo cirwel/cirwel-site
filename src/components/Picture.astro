@@ -86,17 +86,18 @@ const askY = [60, 170, 280, 390];
 <style>
   .picture { position: relative; color: rgb(var(--c-oxblood)); }
   svg { display: block; width: 100%; height: auto; }
-  .fine { stroke-width: 1; }
-  .bold { stroke-width: 2.2; }
-  .beam { stroke-width: 8; }
-  .gone { stroke-width: 1.8; stroke-dasharray: 5 6; }
+  path { vector-effect: non-scaling-stroke; }
+  .fine { stroke-width: 0.8; }
+  .bold { stroke-width: 1.6; }
+  .beam { stroke-width: 5; }
+  .gone { stroke-width: 1.4; stroke-dasharray: 4 4; }
   .solid { fill: currentColor; }
   .ground { fill: rgb(var(--c-cream)); stroke: none; }
-  .sheet { fill: rgb(var(--c-cream)); stroke-width: 1.2; }
+  .sheet { fill: rgb(var(--c-cream)); stroke-width: 0.9; }
   text { fill: currentColor; stroke: none; font-family: theme(fontFamily.display); font-size: 46px; }
   .labels { display: flex; margin-top: 0.7rem; font-style: italic; font-size: var(--note); line-height: 1.2; }
   .labels span { flex: 1; text-align: center; text-wrap: balance; }
-  .consult .labels { position: absolute; inset: 0 0 0 78%; margin: 0; flex-direction: column; font-size: var(--lead); }
+  .consult .labels { position: absolute; inset: 0 0 0 78%; margin: 0; flex-direction: column; }
   .consult .labels span { position: absolute; transform: translateY(-50%); text-align: left; }
   .consult .labels span:nth-child(1) { top: 13.3%; }
   .consult .labels span:nth-child(2) { top: 37.8%; }
