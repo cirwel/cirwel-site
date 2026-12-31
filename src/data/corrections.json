@@ -2,6 +2,12 @@
   "_note": "Corrections to what this site has said: figures, statuses, and claims only. Not a changelog, and not a place for copy edits. Newest first. `ref` is the commit or pull request that made the correction, or the upstream change that made it necessary.",
   "entries": [
     {
+      "date": "2026-12-31",
+      "where": "llms.txt",
+      "note": "Listed Hermes Agent among the tools consult can ask. The published 5.2.0 release supports Claude Code, Codex, and Antigravity; Hermes needs a development build.",
+      "ref": "https://github.com/cirwel/cirwel-site/pull/136"
+    },
+    {
       "date": "2026-12-30",
       "where": "Build, Run the loop",
       "note": "The correction request omitted discovery_type and failed on UNITARES 5.2.0. The example supplies the type.",

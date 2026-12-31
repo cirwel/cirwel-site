@@ -49,7 +49,16 @@ import CaseDiagrams from '../components/CaseDiagrams.astro';
           <dd>The host manages models, tools, queues, and schedules, and enforces whatever actions happen outside the server.</dd>
         </div>
       </dl>
-      <p>Agents can talk to each other directly over Agent2Agent (A2A) or their own transports. UNITARES is the record behind them, not the transport between them.</p>
+      <h3 id="definition" class="mb-3">In precise terms</h3>
+      <p>
+        UNITARES is self-hosted. The UNITARES single-operator federation kernel connects independent runtimes to one operator-controlled server over MCP or HTTP, where they share a durable record while keeping their own models, tools, and loops. They interoperate with each other over their own transports or A2A; UNITARES is the record behind them, not the transport between them.
+      </p>
+      <p class="mt-4">
+        The operator is whoever administers a deployment, one person or a team holding its operator credentials, so "single-operator" means one administrative root, not one user.
+      </p>
+      <p class="note mt-4">
+        <a href="https://github.com/cirwel/unitares/blob/master/docs/PRODUCT_DEFINITION.md">Product definition</a> · <a href="/papers/accountability-without-a-trusted-center/">Research on accountability across operators</a>
+      </p>
     </Chapter>
 
     <Chapter id="identity" number="II" label="Identity &amp; lineage">

@@ -116,7 +116,10 @@
       "page": "build",
       "site_says": "The short search result in 5.2.0 shows only the first replacement ID.",
       "source": "release-search",
-      "must_contain": ["successor = successor[0] if successor else None", "suggestion[\"superseded_by\"] = str(successor)"],
+      "must_contain": [
+        "successor = successor[0] if successor else None",
+        "suggestion[\"superseded_by\"] = str(successor)"
+      ],
       "why": "The compact result does not establish uniqueness."
     },
     {
@@ -132,14 +135,14 @@
     },
     {
       "id": "home-sentence",
-      "page": "home",
+      "page": "ecosystem",
       "site_says": "UNITARES is self-hosted. The UNITARES single-operator federation kernel connects independent runtimes to one operator-controlled server over MCP or HTTP, where they share a durable record while keeping their own models, tools, and loops. They interoperate with each other over their own transports or A2A; UNITARES is the record behind them, not the transport between them.",
       "source": "product-definition",
       "must_contain": [
         "UNITARES is self-hosted. Its single-operator federation kernel connects independent runtimes to one operator-controlled server over MCP or HTTP, where they share a durable record while keeping their own models, tools, and loops.",
         "They interoperate with each other over their own transports or A2A; UNITARES is the record behind them, not the transport between them."
       ],
-      "why": "The definition is owned by the server's product page and copied here verbatim. Ten different phrasings were live across the site, the repository, and the share cards on 2026-09-16; this pin is what keeps it at one."
+      "why": "The definition on the Architecture page follows docs/PRODUCT_DEFINITION.md. The page names UNITARES where the source says 'Its'; the pinned text covers the rest."
     },
     {
       "id": "llms-sentence",
@@ -154,7 +157,7 @@
     },
     {
       "id": "home-single-operator",
-      "page": "home",
+      "page": "ecosystem",
       "site_says": "The operator is whoever administers a deployment, one person or a team holding its operator credentials, so \"single-operator\" means one administrative root, not one user.",
       "source": "product-definition",
       "must_contain": [
@@ -250,7 +253,7 @@
       "source": "readme",
       "must_contain": [
         "can block a supported edit while another session holds a short lease.",
-        "The local server offers leases by default."
+        "The local server offers leases by default"
       ],
       "why": "Optional edit hooks block supported simultaneous writes with short leases; server offers leases by default (cirwel/unitares#3824, #3826)."
     },
@@ -282,7 +285,7 @@
       "site_says": "On development builds (after v5.2.0), any connected MCP agent can also announce advisory file claims with file_claim without hooks or a plugin.",
       "source": "install-manual",
       "must_contain": [
-        "The published 5.2.0 package and images predate the tool.",
+        "| Advisory `file_claim` in the initial tool list | No | Yes |",
         "Turning off leases leaves the separate advisory tool available on builds that include it."
       ],
       "why": "Pins the v5.2.0 vs development-build boundary for MCP file_claim against the server's installation manual (cirwel/unitares#3824)."
@@ -449,15 +452,15 @@
     {
       "id": "build-one-command-limits",
       "page": "build",
-      "site_says": "all installs store relational links in PostgreSQL alongside on-device semantic search (Apache AGE is retired), while Docker adds Redis, a dedicated file-lease service, and optional hybrid search.",
+      "site_says": "Development builds add local search by meaning, on by default.",
       "source": "install-manual",
       "must_contain": [
-        "All installs store findings and relational links (`knowledge.discovery_edges`) in PostgreSQL (Apache AGE is retired);",
-        "Redis, the Elixir lease plane, and optional `bge-m3`/hybrid search.",
+        "| Feature | Release `5.2.0` | Current source |",
+        "| Local search by meaning | Unavailable | On by default.",
         "For a server other machines connect to, run it in Docker.",
         "If UNITARES already runs on this machine on port 8767, however it was installed, agents join that one."
       ],
-      "why": "Relational links, Docker-only additions, remote connections, and the default port follow the current server manual (cirwel/unitares#3809)."
+      "why": "Search by version, remote connections, and the default port follow the current server manual (cirwel/unitares#3832)."
     },
     {
       "id": "home-consult-privacy",
@@ -496,9 +499,9 @@
       "site_says": "it can also ask signed-in tools such as Claude Code, Codex, and Antigravity.",
       "source": "consult-guide",
       "must_contain": [
-        "If `claude`, `codex`, `agy` or `hermes` is installed and signed in on the machine, `consult` can ask it."
+        "Version 5.2.0 supports `claude`, `codex` and `agy`."
       ],
-      "why": "Check the examples on the build page against the current CLI list. Release installations can support a subset."
+      "why": "The published release supports exactly the three CLIs the build page names."
     },
     {
       "id": "ecosystem-host-adapter",
