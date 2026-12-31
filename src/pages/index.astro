@@ -5,10 +5,7 @@ import PageFooter from '../components/PageFooter.astro';
 import RecordFigure from '../components/RecordFigure.astro';
 import InstallCommands from '../components/InstallCommands.astro';
 import Picture from '../components/Picture.astro';
-import SectionRule from '../components/SectionRule.astro';
-import CasePlate from '../components/CasePlate.astro';
 import Chapter from '../components/Chapter.astro';
-import example from '../data/example-record.json';
 import papers from '../data/papers';
 
 // Short question-led reading entries pointing to full citations in the catalog.
@@ -44,17 +41,14 @@ const readings = [
           <a href="/research">Research <span aria-hidden="true">→</span></a>
         </nav>
       </div>
-      <RecordFigure entries={example.entries} source={example.entries[2]?.url} />
+      <RecordFigure />
     </section>
 
     <p class="terms">
       Runs locally with <code>uvx</code> or on a server with Docker, under the <a href="https://github.com/cirwel/unitares">Apache 2.0</a> license. Works with Antigravity, Claude Code, Codex, Gemini CLI, Hermes, and any other MCP client. In use since November 2025 in CIRWEL’s own development environment.
     </p>
 
-    <SectionRule />
-    <CasePlate entries={example.entries} />
-
-    <Chapter id="what" number="II" label="Architecture">
+    <Chapter id="what" number="I" label="Architecture">
       <h2>What the record answers</h2>
       <p>
         Across coding sessions, research runs, and background agents, findings get revised and changes get challenged. The record links claims to the process that wrote them, alongside any reviews and outcomes.
@@ -91,7 +85,7 @@ const readings = [
       </nav>
     </Chapter>
 
-    <Chapter id="consult" number="III" label="Cross-model review" rule={false}>
+    <Chapter id="consult" number="II" label="Cross-model review" rule={false}>
       <h2>Ask another model</h2>
       <p>
         Before committing to a plan or a diff, an agent can call <code>consult</code> to ask one or more other models, hosted or local. Each model’s answer comes back separately in the same session.
@@ -101,7 +95,7 @@ const readings = [
       </p>
     </Chapter>
 
-    <Chapter id="install" number="IV" label="Getting started" rule={false}>
+    <Chapter id="install" number="III" label="Getting started" rule={false}>
       <h2>Install UNITARES</h2>
       <InstallCommands />
       <p class="mt-6">
@@ -115,7 +109,7 @@ const readings = [
       </p>
     </Chapter>
 
-    <Chapter id="reading" number="V" label="Research" rule={false}>
+    <Chapter id="reading" number="IV" label="Research" rule={false}>
       <h2>The research behind the design</h2>
       <p>
         UNITARES is built alongside empirical studies of where multi-agent handoffs, provenance checks, and self-reports fail in practice.

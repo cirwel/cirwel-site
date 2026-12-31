@@ -87,7 +87,7 @@ try {
       if (file === 'index.html') {
         assert.equal(result.titleRows, 2, `Headline on ${where}`);
         // With reduced motion the hidden running head still occupies the top row.
-        await page.locator('#example').evaluate(el => scrollBy(0, el.getBoundingClientRect().top + 180));
+        await page.locator('#what').evaluate(el => scrollBy(0, el.getBoundingClientRect().top + 180));
         await page.waitForSelector('#running-head.is-shown');
         await page.evaluate(() => scrollTo(0, 0));
         await page.waitForSelector('#running-head.is-shown', { state: 'detached' });

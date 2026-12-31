@@ -44,10 +44,10 @@ visible pages.
   a policy action the server applied. Name the relevant client, version, and
   defaults when describing setup, and check the published release as well as
   the development branch.
-- Use a real, attributable case on the homepage from code that still exists
-  on `master` — never mask a retired or removed subsystem under a generic
-  label. Verify the public record and keep the links in
-  `src/data/example-record.json`. State only what the linked public record
+- When a page shows a case, use a real, attributable one from code that still
+  exists on `master` — never mask a retired or removed subsystem under a
+  generic label. Verify the public record and keep its links in a file under
+  `src/data/`. State only what the linked public record
   establishes, distinguish a record kept by UNITARES from a GitHub thread,
   keep private material private, and mark hypothetical teaching examples
   clearly.

@@ -1,9 +1,8 @@
 ---
-/* Each lobe keys one entry in the source record. Draw a family of related
-   trefoil curves at build time, repeating one third by rotational symmetry. */
-interface Props { entries: { kind: string }[]; source?: string }
-const { entries, source } = Astro.props;
-const pull = source?.match(/\/pull\/(\d+)\/?$/)?.[1];
+/* Each lobe names one part of a record: claim, challenge, outcome. Draw a
+   family of related trefoil curves at build time, repeating one third by
+   rotational symmetry. */
+const parts = ['Claim', 'Challenge', 'Outcome'];
 const angles = [0, 120, 240];
 const strands = Array.from({ length: 37 }, (_, index) => {
   const u = index / 36;
@@ -50,11 +49,8 @@ const strands = Array.from({ length: 37 }, (_, index) => {
         <circle cx="-198" cy="52" r="4" />
       </g>
     </svg>
-    {entries.map((e, i) => <a href={`#record-${i + 1}`}>{e.kind}</a>)}
+    {parts.map(part => <span class="part">{part}</span>)}
   </div>
-  <figcaption>
-    <a href="#example"><span class="label">Fig. I</span> Read the case{pull && ` · PR #${pull}`} <span aria-hidden="true">↓</span></a>
-  </figcaption>
 </figure>
 
 <style>
@@ -65,18 +61,13 @@ const strands = Array.from({ length: 37 }, (_, index) => {
   .knot { stroke-width: 0.85; stroke: rgb(var(--c-oxblood)); }
   .points { stroke-width: 0.95; }
   .points circle { fill: currentColor; stroke: rgb(var(--c-cream)); stroke-width: 1.5; }
-  a { text-decoration: none; }
-  a:is(:hover, :focus-visible) { text-decoration: underline; }
-  /* Keep the entry links at reading size and aligned with the three leaders. */
-  .diagram a { position: absolute; z-index: 1; font-style: italic; font-size: clamp(1rem, 1.45vw, 1.3rem); }
+  /* Keep the part names at reading size and aligned with the three leaders. */
+  .part { position: absolute; z-index: 1; font-style: italic; font-size: clamp(1rem, 1.45vw, 1.3rem); }
   /* The knot mirrors at night. The lower two labels trade corners so the
      order stays clockwise: claim, challenge, outcome. */
-  .diagram a { transform: translateX(-50%); }
-  .diagram a:nth-of-type(1) { left: calc(50% + var(--flip) * 24%); top: 4.7%; transform: translate(calc(-50% + var(--flip) * 50%), -50%); }
-  .diagram a:nth-of-type(2) { left: calc(90% - var(--flip) * 2%); top: calc(81% + var(--flip) * 6.5%); }
-  .diagram a:nth-of-type(3) { left: calc(10% - var(--flip) * 2%); top: calc(81% - var(--flip) * 6.5%); }
+  .part { transform: translateX(-50%); }
+  .part:nth-of-type(1) { left: calc(50% + var(--flip) * 24%); top: 4.7%; transform: translate(calc(-50% + var(--flip) * 50%), -50%); }
+  .part:nth-of-type(2) { left: calc(90% - var(--flip) * 2%); top: calc(81% + var(--flip) * 6.5%); }
+  .part:nth-of-type(3) { left: calc(10% - var(--flip) * 2%); top: calc(81% - var(--flip) * 6.5%); }
   svg { transform: scaleX(var(--flip)); }
-  figcaption { text-align: center; font-size: var(--note); font-style: italic; }
-  figcaption a::after { content: ""; position: absolute; inset: 0; }
-  figcaption span { color: rgb(var(--c-oxblood)); font-style: normal; margin-inline: 0.4rem; }
 </style>

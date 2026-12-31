@@ -46,31 +46,6 @@
       "human": "https://github.com/cirwel/unitares/blob/master/docs/integration/MCP_CLIENTS.md",
       "role": "Authority for the client-facing endpoint and the client-neutrality claim."
     },
-    "pr-1512": {
-      "url": "https://api.github.com/repos/cirwel/unitares/pulls/1512",
-      "human": "https://github.com/cirwel/unitares/pull/1512",
-      "role": "The original claim on the home page example: the PR citing zero recorded threshold changes in audit.events as evidence that a removed route was unused."
-    },
-    "pr-1512-test": {
-      "url": "https://raw.githubusercontent.com/cirwel/unitares/07468c359/tests/test_privileged_tag_escalation.py",
-      "human": "https://github.com/cirwel/unitares/blob/07468c359/tests/test_privileged_tag_escalation.py#L164-L178",
-      "role": "The pre-fix test for the surviving admin threshold-change path, checking only that the error did not say admin-only."
-    },
-    "admin-config": {
-      "url": "https://raw.githubusercontent.com/cirwel/unitares/master/src/mcp_handlers/admin/config.py",
-      "human": "https://github.com/cirwel/unitares/blob/master/src/mcp_handlers/admin/config.py#L93-L96",
-      "role": "Live server source file recording finding 2026-11-26T11:22:07.698340+00:00 and explaining why audit.events had zero threshold-modification rows."
-    },
-    "pr-3413": {
-      "url": "https://api.github.com/repos/cirwel/unitares/pulls/3413",
-      "human": "https://github.com/cirwel/unitares/pull/3413",
-      "role": "The public record of the fix on the home page: citing finding 2026-11-26T11:22:07.698340+00:00, adding AuditLogger.log_threshold_modification, disclosing process-memory scope, and merging on 28 November 2026."
-    },
-    "admin-config-test": {
-      "url": "https://raw.githubusercontent.com/cirwel/unitares/master/tests/test_privileged_tag_escalation.py",
-      "human": "https://github.com/cirwel/unitares/blob/master/tests/test_privileged_tag_escalation.py",
-      "role": "Live server regression test verifying that an admin threshold change applies and writes both audit rows."
-    },
     "homebrew-tap": {
       "url": "https://raw.githubusercontent.com/cirwel/homebrew-unitares/main/README.md",
       "human": "https://github.com/cirwel/homebrew-unitares#readme",
@@ -186,65 +161,6 @@
         "# Production snapshot ## October 18, 2026 inventory"
       ],
       "why": "The home page dates the deployment. The evidence ledger dropped its start-date row in unitares #2896, so the claim is pinned to the operational snapshot: its statement that the service has run since November 2025, and the month of the earliest retained agent-registry record in its current table. The statement sits in a block that is not edited retroactively, so the table row is what catches a re-dating, and pinning the document title directly above the October heading breaks once a newer inventory is added above it, so the next refresh forces a re-pin."
-    },
-    {
-      "id": "home-example-record-claim",
-      "page": "home",
-      "site_says": "Pull request #1512 cited zero recorded threshold changes in the audit log as evidence that a removed route was unused.",
-      "source": "pr-1512",
-      "must_contain": [
-        "Zero threshold changes have ever been recorded (`audit.events`, 0 rows), so this removes an unused escalation path rather than a working workflow."
-      ],
-      "why": "Pins the Claim row of the home page's live example directly to PR #1512's stated audit-log rationale."
-    },
-    {
-      "id": "home-example-record-old-test",
-      "page": "home",
-      "site_says": "Its test for the surviving admin path checked only that the response did not say “admin-only.”",
-      "source": "pr-1512-test",
-      "must_contain": [
-        "async def test_admin_tag_still_permitted(self):",
-        "assert \"admin-only\" not in json.dumps(data)"
-      ],
-      "why": "Pins the pre-fix test behavior on the home example directly to the test committed in #1512."
-    },
-    {
-      "id": "home-example-record-challenge",
-      "page": "home",
-      "site_says": "A session saved a finding in UNITARES: there were no threshold-change rows because the handler called a nonexistent audit_logger.log() method and crashed before applying any change.",
-      "source": "admin-config",
-      "must_contain": [
-        "audit.events previously had 0 threshold-modification rows because this",
-        "handler called nonexistent audit_logger.log() before set_thresholds ran",
-        "(KG 2026-11-26T11:22:07.698340+00:00)"
-      ],
-      "why": "Pins the Challenge row directly to the live server file on master citing the UNITARES finding and root cause."
-    },
-    {
-      "id": "home-example-record",
-      "page": "home",
-      "site_says": "PR #3413 cited that finding, fixed the handler so threshold changes apply and get logged, noted that changes reset when the server restarts, and updated the test to verify both the new value and the audit rows.",
-      "source": "pr-3413",
-      "must_contain": [
-        "Detected-at: 2026-11-26",
-        "Detection-record: 2026-11-26T11:22:07.698340+00:00",
-        "Adds `AuditLogger.log_threshold_modification`",
-        "survives_restart: false",
-        "\"merged_at\": \"2026-11-28"
-      ],
-      "why": "Pins the Outcome row of the home page's live example to PR #3413's cited finding, detection date, fix, restart-reset disclosure, and merge date."
-    },
-    {
-      "id": "home-example-record-new-test",
-      "page": "home",
-      "site_says": "updated the test to verify both the new value and the audit rows.",
-      "source": "admin-config-test",
-      "must_contain": [
-        "assert get_thresholds()[\"void_threshold_initial\"] == 0.22",
-        "\"threshold_modification_attempt\"",
-        "\"threshold_modification_success\""
-      ],
-      "why": "Pins the regression test claim directly to the live test suite on master."
     },
     {
       "id": "home-edit-leases",
