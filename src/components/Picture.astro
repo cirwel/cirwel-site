@@ -1,0 +1,105 @@
+---
+/* One engraving per question. The labels are HTML so they stay at reading size. */
+import { rosette, hex, column, rings, f } from './engrave';
+interface Props { kind: 'who' | 'support' | 'challenge' | 'weigh' | 'recover' | 'consult'; labels: string[] }
+const { kind, labels } = Astro.props;
+const wide = kind === 'weigh';
+
+// Strands leave the ended session, run through the record, and rise into the next one.
+const strands = Array.from({ length: 19 }, (_, i) => {
+  const k = i - 9;
+  const y = 318 + k * 3.4;
+  return `M${f(135 + k * 6)} 150C${f(135 + k * 6)} 260 ${f(170 - k * 2)} ${f(y)} 250 ${f(y)}H350C${f(430 + k * 2)} ${f(y)} ${f(465 - k * 6)} 260 ${f(465 - k * 6)} 150`;
+}).join('');
+
+// The beam falls to the right, where the observed result hangs.
+const L = { x: 225, y: 62 }, R = { x: 975, y: 178 };
+const sheets = Array.from({ length: 13 }, (_, i) => {
+  const dx = Math.sin(i * 2.4) * 9;
+  return `M${f(L.x - 72 + dx)} ${262 - i * 8}h132l14 -7h-132z`;
+});
+const arc = Array.from({ length: 41 }, (_, i) => {
+  const a = ((i - 20) * 3 * Math.PI) / 180;
+  const r1 = i % 5 ? 118 : 106;
+  return `M${f(600 + r1 * Math.sin(a))} ${f(120 + r1 * Math.cos(a))}L${f(600 + 128 * Math.sin(a))} ${f(120 + 128 * Math.cos(a))}`;
+}).join('');
+const pan = (x: number, y: number) =>
+  Array.from({ length: 7 }, (_, i) => `M${x - 112 + i * 6} ${y + i * 4}H${x + 112 - i * 6}`).join('');
+const askY = [60, 170, 280, 390];
+---
+<div class:list={['picture', kind]}>
+  <svg viewBox={wide ? '0 0 1200 430' : kind === 'consult' ? '0 0 720 450' : '0 0 600 380'} aria-hidden="true" fill="none" stroke="currentColor">
+    {kind === 'who' && <>
+      <path class="fine" d={rosette(155, 185, 136, 6)} />
+      <path class="fine" d={rosette(445, 185, 136, 11, 20, 0.3)} />
+      <path class="solid" d={hex(155, 185, 17) + hex(445, 185, 17)} />
+    </>}
+    {kind === 'support' && <>
+      {[130, 300, 470].map(x => <>
+        <path class="fine" d={column(x, 42, 150, 330, 17)} />
+        <path class="bold" d={`M${x - 56} 150h112M${x - 50} 140h100M${x - 56} 330h112M${x - 64} 342h128M${x - 64} 352h128`} />
+      </>)}
+      <path class="fine" d={Array.from({ length: 13 }, (_, i) => `M40 ${40 + i * 7.4}H560`).join('')} />
+      <path class="bold" d="M40 32H560V132H40Z" />
+      <path class="ground" d="M205 52H395V114H205Z" />
+      <text x="300" y="97" text-anchor="middle">Claim</text>
+    </>}
+    {kind === 'challenge' && <>
+      <path class="fine" d={rings(215, 190, 178, 7.5)} />
+      <path class="fine" d={rings(385, 190, 178, 7.5)} />
+      <path class="solid" d={hex(215, 190, 15) + hex(385, 190, 15)} />
+    </>}
+    {kind === 'weigh' && <>
+      <path class="fine" d={arc} />
+      <path class="bold" d={`M600 120L${600 - 17} ${120 + 111}`} />
+      <path class="fine" d={column(600, 20, 262, 392, 11)} />
+      <path class="bold" d="M572 262H628M545 392H655M520 404H680M520 416H680" />
+      <path class="beam" d={`M${L.x} ${L.y}L${R.x} ${R.y}`} />
+      <path class="solid" d={hex(600, 120, 24)} />
+      <path class="fine" d={`M${L.x} ${L.y}L${L.x - 112} 272M${L.x} ${L.y}L${L.x + 112} 272M${R.x} ${R.y}L${R.x - 112} 388M${R.x} ${R.y}L${R.x + 112} 388`} />
+      {sheets.map(d => <path class="sheet" d={d} />)}
+      <path class="bold" d={pan(L.x, 272) + pan(R.x, 388)} />
+      <path class="solid" d={hex(R.x, 354, 38)} />
+    </>}
+    {kind === 'recover' && <>
+      <path class="fine" d={strands} />
+      <path class="gone" d={hex(135, 118, 96)} />
+      <path class="ground" d={hex(465, 118, 96)} />
+      <path class="fine" d={rosette(465, 118, 76, 6, 14)} />
+      <path class="bold" d={hex(465, 118, 96)} />
+      <path class="solid" d={hex(465, 118, 15)} />
+    </>}
+    {kind === 'consult' && <>
+      {askY.map(y => ({ y, s: y < 225 ? 1 : -1 })).map(({ y, s }) => <>
+        <path class="bold" d={`M112 225C280 225 250 ${y - 9 * s} 420 ${y - 9 * s}`} />
+        <path class="gone" d={`M112 225C300 225 270 ${y + 11 * s} 420 ${y + 11 * s}`} />
+      </>)}
+      <path class="ground" d={hex(80, 225, 64)} />
+      <path class="fine" d={rings(80, 225, 46, 5)} />
+      <path class="bold" d={hex(80, 225, 64)} />
+      {askY.map((y, i) => <path class="fine" d={rosette(478, y, 56, [5, 8, 12, 3][i], 11)} />)}
+    </>}
+  </svg>
+  <p class="labels">{labels.map(l => <span>{l}</span>)}</p>
+</div>
+
+<style>
+  .picture { position: relative; color: rgb(var(--c-oxblood)); }
+  svg { display: block; width: 100%; height: auto; }
+  .fine { stroke-width: 1; }
+  .bold { stroke-width: 2.2; }
+  .beam { stroke-width: 8; }
+  .gone { stroke-width: 1.8; stroke-dasharray: 5 6; }
+  .solid { fill: currentColor; }
+  .ground { fill: rgb(var(--c-cream)); stroke: none; }
+  .sheet { fill: rgb(var(--c-cream)); stroke-width: 1.2; }
+  text { fill: currentColor; stroke: none; font-family: theme(fontFamily.display); font-size: 46px; }
+  .labels { display: flex; margin-top: 0.7rem; font-style: italic; font-size: var(--note); line-height: 1.2; }
+  .labels span { flex: 1; text-align: center; text-wrap: balance; }
+  .consult .labels { position: absolute; inset: 0 0 0 78%; margin: 0; flex-direction: column; font-size: var(--lead); }
+  .consult .labels span { position: absolute; transform: translateY(-50%); text-align: left; }
+  .consult .labels span:nth-child(1) { top: 13.3%; }
+  .consult .labels span:nth-child(2) { top: 37.8%; }
+  .consult .labels span:nth-child(3) { top: 62.2%; }
+  .consult .labels span:nth-child(4) { top: 86.7%; }
+</style>

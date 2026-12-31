@@ -50,7 +50,7 @@ try {
           return Math.round(element.getBoundingClientRect().height / parseFloat(style.lineHeight));
         };
         const nav = all('header nav a').filter(a => a.offsetWidth);
-        const roles = ['.chapter h2', '.lead', '.label', 'code, .font-mono', 'h3, .display'];
+        const roles = ['.chapter h2', '.lead', '.label', 'code, .font-mono', 'h3:not(.plate-title), .display', '.plate-cover', '.plate-title'];
         return {
           overflow: document.documentElement.scrollWidth > innerWidth,
           missingAnchor: all('a[href^="#"]').find(a => !document.getElementById(a.hash.slice(1)))?.hash,

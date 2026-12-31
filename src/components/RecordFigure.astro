@@ -53,7 +53,7 @@ const strands = Array.from({ length: 37 }, (_, index) => {
     {entries.map((e, i) => <a href={`#record-${i + 1}`}>{e.kind}</a>)}
   </div>
   <figcaption>
-    <a href="#example"><span class="label">Fig. I</span> Read the case{pull && ` · PR #${pull}`} <span aria-hidden="true">↓</span></a>
+    <a href="#example"><span class="label">Fig. I<i class="print">, the print</i><i class="plate">, the plate</i></span> Read the case{pull && ` · PR #${pull}`} <span aria-hidden="true">↓</span></a>
   </figcaption>
 </figure>
 
@@ -69,9 +69,14 @@ const strands = Array.from({ length: 37 }, (_, index) => {
   a:is(:hover, :focus-visible) { text-decoration: underline; }
   /* Keep the entry links at reading size and aligned with the three leaders. */
   .diagram a { position: absolute; z-index: 1; font-style: italic; font-size: clamp(1rem, 1.45vw, 1.3rem); }
-  .diagram a:nth-of-type(1) { left: 74%; top: 4.7%; transform: translateY(-50%); }
-  .diagram a:nth-of-type(2) { right: 3%; top: 87.5%; }
-  .diagram a:nth-of-type(3) { left: 1%; top: 74.5%; }
+  .diagram a { --x: 0; left: calc(50% + var(--flip) * var(--x) * 1%); transform: translateX(-50%); }
+  .diagram a:nth-of-type(1) { --x: 24; top: 4.7%; transform: translate(calc(-50% + var(--flip) * 50%), -50%); }
+  .diagram a:nth-of-type(2) { --x: 38; top: 87.5%; }
+  .diagram a:nth-of-type(3) { --x: -42; top: 74.5%; }
+  svg { transform: scaleX(var(--flip)); }
+  figcaption i { font-style: normal; }
+  .print { display: var(--print); }
+  .plate { display: var(--plate); }
   figcaption { text-align: center; font-size: var(--note); font-style: italic; }
   figcaption a::after { content: ""; position: absolute; inset: 0; }
   figcaption span { color: rgb(var(--c-oxblood)); font-style: normal; margin-inline: 0.4rem; }
