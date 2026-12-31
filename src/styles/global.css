@@ -10,65 +10,23 @@
 @tailwind utilities;
 
 :root {
-  /* ---------------------------------------------------------------------
-     THE TWO IMPRESSIONS
-     Light = copperplate line engraving on laid cream. Dark = the same plate
-     pulled as a MEZZOTINT: a ground bitten to print solid, lights burnished
-     back out of it.
+  /* THE PRINT AND THE PLATE
+     Light is the printed sheet: oxblood ink on cream. Dark is the copper plate
+     that printed it: a patinated ground, with bright copper where the line is
+     cut. An intaglio plate is engraved in reverse, so Fig. I is mirrored at
+     night (--flip) while its labels stay readable.
 
-     ⚠ The dark set is NOT ratio-parity with the light set, and the first cut
-     of this file was wrong to aim for it. Parity is paper logic, and a screen
-     is emissive, not reflective. Two corrections fall out of that, in opposite
-     directions:
+     One accent per theme. The green belongs to the ground and copper is the
+     only line color, so the two never compete as accents.
 
-       TEXT comes DOWN. Light glyphs on a dark ground bloom into their
-       counters (irradiation), so matching cream's 16:1 body contrast reads as
-       glare, not as authority. Body ink sits at 12.5:1, about 0.78x light.
-
-       DRAWN MARKS come UP. A thin light line on a dark ground reads thinner
-       than a thin dark line on paper, so strict parity makes the whole
-       engraved apparatus recede. Rules sit at 2.2:1, about 1.36x light, and
-       the plate frames carry their own per-impression alphas below so the
-       frames land on light's measured weight rather than three-quarters of it.
-
-     One ratio cannot be matched and is not: the accent. Oxblood carries 9.1:1
-     on cream, and reaching that on this ground means a salmon pink, not a red.
-     The sanguine stops at 5.9:1, about 0.65x, which is the hue holding its
-     ground against the arithmetic. Say so rather than quietly claiming parity.
-
-     ONE ACCENT PER IMPRESSION, and at night it is not a red. This took three
-     passes to get right, so the record is worth keeping:
-
-       1. Oxblood lifted for legibility lands at hue 13, terracotta, which on
-          a warm near-black is Halloween. A gold token made it worse.
-       2. Splitting the accent — sanguine ink over a verdigris plate — was
-          tried and rejected on sight. A green structure under a red ink is
-          two palettes sharing a page, whatever the material argument for it.
-       3. Verdigris ALONE. Nothing clashes because there is no second colour
-          to clash with.
-
-     The reason this is not merely taste: there is no red available here. To
-     stay legible on this ground oxblood must give up the darkness that makes
-     it oxblood, so every candidate red arrives washed and arrives orange, and
-     the best one reaches only 0.65x the presence oxblood has on cream.
-     Verdigris was chosen FOR this ground and reaches 0.84x. The accent role
-     is the same in both impressions; the pigment that fills it is not, which
-     is already true of every other token here — cream is bistre-black at
-     night and the ink is ivory.
-
-     ⛔ Do not "restore" a red accent at night, and do not add a second accent
-     to carry one. Both were tried. ⛔ Verdigris is NOT mint: mint is hue 162
-     at 72% chroma and is the AI-default tell this house style exists to
-     avoid; this is the same hue at 23%, which is oxidised metal.
-
-     Values are RGB triplets so Tailwind's /40 opacity modifiers still work.
-     --------------------------------------------------------------------- */
+     Values are RGB triplets so Tailwind's /40 opacity modifiers work. */
   --c-cream:   245 241 232;  /* #F5F1E8 — the sheet */
   --c-ink:     26 22 18;     /* #1A1612 — the line */
   --c-oxblood: 122 31 31;    /* #7A1F1F — the accent */
   --c-ochre:   184 134 47;   /* #B8862F */
   --c-stone:   92 84 74;     /* #5C544A — secondary voice */
   --c-sepia:   201 192 174;  /* #C9C0AE — hairlines */
+  --flip: 1;
 
   --grain-opacity: 0.04;
   --grain-blend: multiply;
@@ -79,43 +37,41 @@
   color-scheme: light;
 }
 
-/* The mezzotint tokens are applied twice: once for readers whose system asks
+/* The plate tokens are applied twice: once for readers whose system asks
    for dark, once for readers who asked this page directly.
    `:not([data-theme="light"])` lets an explicit choice win over the system
    preference in BOTH directions. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --c-cream:   21 17 13;     /* #15110D — bistre-black ground */
-    --c-ink:     219 210 191;  /* #DBD2BF — 12.5:1, DOWN from cream's 16:1 */
-    --c-oxblood: 127 175 162;  /* #7FAFA2 — verdigris, 7.7:1. The accent role,
-                                  filled at night by the pigment that suits the
-                                  ground. No gold token: it was pumpkin. */
-    --c-stone:   168 159 144;  /* #A89F90 — 7.2:1, near cream's 6.6:1 */
-    --c-sepia:   85 74 60;     /* #554A3C — 2.2:1, UP from cream's 1.6:1 */
+    --c-cream:   16 47 43;     /* #102F2B, patinated copper: the ground */
+    --c-ink:     232 222 200;  /* #E8DEC8 */
+    --c-oxblood: 232 160 116;  /* #E8A074, copper where the burin cut through */
+    --c-stone:   171 192 179;  /* #ABC0B3 */
+    --c-sepia:   66 107 97;    /* #426B61 */
+    --flip: -1;
 
     --grain-opacity: 0.05;
     --grain-blend: screen;
-    /* Plate tooth: on a mezzotint ground the grain is what catches the light,
-       so the specks lighten rather than darken. */
     --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.86 0 0 0 0 0.80 0 0 0 0 0.68 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
-    --running-head-bg: rgb(21 17 13 / 0.94);
+    --running-head-bg: rgb(16 47 43 / 0.94);
     color-scheme: dark;
   }
 }
 
 :root[data-theme="dark"] {
-  --c-cream:   21 17 13;
-  --c-ink:     219 210 191;
-  --c-oxblood: 127 175 162;
-  --c-stone:   168 159 144;
-  --c-sepia:   85 74 60;
+  --c-cream:   16 47 43;     /* #102F2B, patinated copper: the ground */
+  --c-ink:     232 222 200;  /* #E8DEC8 */
+  --c-oxblood: 232 160 116;  /* #E8A074, copper where the burin cut through */
+  --c-stone:   171 192 179;  /* #ABC0B3 */
+  --c-sepia:   66 107 97;    /* #426B61 */
+  --flip: -1;
 
   --grain-opacity: 0.05;
   --grain-blend: screen;
   --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.86 0 0 0 0 0.80 0 0 0 0 0.68 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
-  --running-head-bg: rgb(21 17 13 / 0.94);
+  --running-head-bg: rgb(16 47 43 / 0.94);
   color-scheme: dark;
 }
 
@@ -172,7 +128,7 @@
   --gutter: clamp(1.1rem, 5vw, 4rem);
   --measure: 44rem;
   --section-space: clamp(2.5rem, 5vw, 4.75rem);
-  --cover: clamp(2.45rem, 1.8rem + 4.35vw, 5.4rem);
+  --cover: clamp(2.45rem, 1.9rem + 3vw, 4.4rem);
   --paper-title: clamp(2rem, 1rem + 2.5vw, 3.25rem);
   --title: clamp(2.6rem, 5.2vw, 4.65rem);
   --heading: clamp(2rem, 3.2vw, 2.85rem);
@@ -372,7 +328,7 @@ a:hover { color: rgb(var(--c-oxblood)); text-decoration-color: currentColor; }
    interactive chrome, keep masthead + colophon as page header/footer.
    --------------------------------------------------------------------------- */
 @media print {
-  /* Paper is paper. A mezzotint ground would empty a cartridge and a reader
+  /* Paper is paper. A solid ground would empty a cartridge and a reader
      who prints this wants the engraving, so the sheet returns to cream-and-ink
      regardless of which impression was on screen. */
   :root, :root:not([data-theme="light"]), :root[data-theme="dark"] {
@@ -382,6 +338,7 @@ a:hover { color: rgb(var(--c-oxblood)); text-decoration-color: currentColor; }
     --c-ochre:   184 134 47;
     --c-stone:   92 84 74;
     --c-sepia:   201 192 174;
+    --flip: 1;
     color-scheme: light;
   }
 

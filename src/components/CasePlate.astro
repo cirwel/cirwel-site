@@ -1,0 +1,110 @@
+---
+/* Elapsed time drawn to scale: one stroke per day from the claim to the fix.
+   Every position comes from the dates in example-record.json. */
+interface Entry { kind: string; text: string; source: string; url: string; date: string; code?: string; result?: string }
+interface Props { entries: Entry[] }
+const { entries } = Astro.props;
+const DAY = 86_400_000;
+const time = (iso: string) => Date.parse(`${iso}T00:00:00Z`);
+const start = time(entries[0].date);
+const offsets = entries.map(e => (time(e.date) - start) / DAY);
+const total = offsets[offsets.length - 1];
+const elapsed = offsets[1];
+const x = (day: number) => (day / total) * 1000;
+const show = (iso: string | number, options: Intl.DateTimeFormatOptions) =>
+  new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', ...options }).format(new Date(iso));
+const days = Array.from({ length: total + 1 }, (_, i) => ({
+  i, first: new Date(start + i * DAY).getUTCDate() === 1,
+}));
+const strokes = days.filter(d => !offsets.includes(d.i));
+---
+<section class="case" id="example" data-chapter="§ I · A real record">
+  <header>
+    <p class="section-mark"><span class="sm-num">§&#8201;I</span><span class="sm-name label">A real record</span></p>
+    <div>
+    <h2>How a finding became a&nbsp;fix</h2>
+    <p class="lead">
+      With no threshold changes in the audit log, a broken setting looked unused, and its test still passed. A finding saved in UNITARES explained why, and the fix merged two days later.
+    </p>
+    </div>
+  </header>
+
+  <div class="log">
+    <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor">
+      <path class="day" d={strokes.filter(d => !d.first).map(d => `M${x(d.i).toFixed(2)} 58V100`).join('')} />
+      <path class="month" d={strokes.filter(d => d.first).map(d => `M${x(d.i).toFixed(2)} 44V100`).join('')} />
+      <path class="event" d={offsets.map(d => `M${x(d).toFixed(2)} 0V100`).join('')} />
+    </svg>
+    <p class="span"><b>{elapsed} days</b> <span>from claim to finding</span></p>
+    <div class="months" aria-hidden="true">
+      {days.filter(d => d.first).map(d => <span style={`left:${x(d.i) / 10}%`}>{show(start + d.i * DAY, { month: 'long' })}</span>)}
+    </div>
+  </div>
+
+  <svg class="leaders" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor">
+    <path d={`M0 0V100 M${x(offsets[1]).toFixed(2)} 0V38H340V100 M1000 0V68H680V100`} />
+  </svg>
+
+  <ol>
+    {entries.map((entry, i) => (
+      <li id={`record-${i + 1}`}>
+        <time datetime={entry.date}>{show(entry.date, { day: 'numeric', month: 'long', year: 'numeric' })}</time>
+        <h3>{entry.kind}</h3>
+        <p>{entry.text}</p>
+        {entry.code && <pre class:list={{ cut: entry.result }}><code>{entry.code}</code>{entry.result && <samp>{entry.result}</samp>}</pre>}
+        <a href={entry.url}>{entry.source} <span aria-hidden="true">↗</span></a>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .case { padding-block: var(--section-space); }
+  header { display: grid; grid-template-columns: 22.5% minmax(0, var(--measure)); column-gap: 4%; margin-bottom: 2.25rem; }
+
+  header .lead { max-width: var(--measure); }
+
+  .log, .leaders { color: rgb(var(--c-oxblood)); }
+  .log { position: relative; }
+  .log svg { display: block; width: 100%; height: clamp(7.25rem, 9vw, 7.75rem); overflow: visible; }
+  path { vector-effect: non-scaling-stroke; }
+  .day { stroke-width: 1; opacity: 0.5; }
+  .month { stroke-width: 1.25; opacity: 0.85; }
+  .event { stroke-width: 3; }
+  .span {
+    position: absolute; left: 49%; top: 0; transform: translateX(-50%);
+    white-space: nowrap;
+    font-family: theme(fontFamily.display); font-size: 1.15rem; line-height: 1;
+  }
+  .span b { font-weight: 500; font-size: 2.5em; letter-spacing: -0.035em; }
+  .span span { margin-left: 0.5em; }
+  .months { position: relative; height: 2.2rem; font-style: italic; font-size: var(--note); }
+  .months span { position: absolute; top: 0.35rem; }
+
+  .leaders { display: block; width: 100%; height: 3.25rem; overflow: visible; }
+  .leaders path { stroke-width: 1.5; }
+
+  /* Column starts match the leader ends at 0, 340 and 680. */
+  ol { display: grid; grid-template-columns: 34fr 34fr 32fr; }
+  li { padding-top: 0.8rem; padding-right: 2.4rem; min-width: 0; }
+  li:last-child { padding-right: 0; }
+  li:first-child p { max-width: 24rem; }
+  time { font-style: italic; font-size: var(--note); color: rgb(var(--c-stone)); }
+  h3 { color: rgb(var(--c-oxblood)); margin-bottom: 0.4rem; }
+  pre { margin-top: 1.1rem; white-space: pre-wrap; line-height: 1.55; }
+  pre code, pre samp { display: block; font-family: theme(fontFamily.mono); font-size: var(--code); overflow-wrap: anywhere; }
+  .cut code { text-decoration: line-through; }
+  samp { margin-top: 0.4rem; }
+  a { display: inline-block; margin-top: 1.1rem; font-style: italic; font-size: var(--note); }
+
+  @media (max-width: 48rem) {
+    header { grid-template-columns: 1fr; gap: 0.9rem; }
+    .leaders { display: none; }
+    .log svg { height: 11rem; }
+    .span { text-align: center; }
+    .span span { display: block; margin: 0.3rem 0 0; }
+    .months { font-size: 0.95rem; }
+    ol { grid-template-columns: 1fr; gap: 2.2rem; margin-top: 1.6rem; }
+    li { border-top: var(--line); padding-right: 0; }
+  }
+</style>

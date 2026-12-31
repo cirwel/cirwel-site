@@ -208,7 +208,7 @@
     {
       "id": "home-example-record-challenge",
       "page": "home",
-      "site_says": "On 26 November 2026, a session saved a finding in UNITARES: there were no threshold-change rows because the handler called a nonexistent audit_logger.log() method and crashed before applying any change.",
+      "site_says": "A session saved a finding in UNITARES: there were no threshold-change rows because the handler called a nonexistent audit_logger.log() method and crashed before applying any change.",
       "source": "admin-config",
       "must_contain": [
         "audit.events previously had 0 threshold-modification rows because this",
@@ -220,7 +220,7 @@
     {
       "id": "home-example-record",
       "page": "home",
-      "site_says": "Two days later, PR #3413 cited that finding, fixed the handler so threshold changes apply and get logged, noted that changes reset when the server restarts, and updated the test to verify both the new value and the audit rows.",
+      "site_says": "PR #3413 cited that finding, fixed the handler so threshold changes apply and get logged, noted that changes reset when the server restarts, and updated the test to verify both the new value and the audit rows.",
       "source": "pr-3413",
       "must_contain": [
         "Detected-at: 2026-11-26",
@@ -246,7 +246,7 @@
     {
       "id": "home-edit-leases",
       "page": "home",
-      "site_says": "Optional edit hooks in the companion plugin (for Claude Code, Codex, and Antigravity) can block simultaneous writes with short leases",
+      "site_says": "Optional edit hooks in the companion plugin (for supported clients) can block simultaneous writes with short leases",
       "source": "readme",
       "must_contain": [
         "can block a supported edit while another session holds a short lease.",

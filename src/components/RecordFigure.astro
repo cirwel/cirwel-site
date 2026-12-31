@@ -58,7 +58,7 @@ const strands = Array.from({ length: 37 }, (_, index) => {
 </figure>
 
 <style>
-  figure { position: relative; width: 100%; max-width: 32rem; justify-self: center; }
+  figure { position: relative; width: 100%; max-width: 27rem; justify-self: center; }
   .diagram { position: relative; }
   svg { width: 100%; height: auto; color: rgb(var(--c-ink)); }
   .guides { stroke: rgb(var(--c-stone)); opacity: 0.68; stroke-width: 0.65; }
@@ -69,9 +69,13 @@ const strands = Array.from({ length: 37 }, (_, index) => {
   a:is(:hover, :focus-visible) { text-decoration: underline; }
   /* Keep the entry links at reading size and aligned with the three leaders. */
   .diagram a { position: absolute; z-index: 1; font-style: italic; font-size: clamp(1rem, 1.45vw, 1.3rem); }
-  .diagram a:nth-of-type(1) { left: 74%; top: 4.7%; transform: translateY(-50%); }
-  .diagram a:nth-of-type(2) { right: 3%; top: 87.5%; }
-  .diagram a:nth-of-type(3) { left: 1%; top: 74.5%; }
+  /* The knot mirrors at night. The lower two labels trade corners so the
+     order stays clockwise: claim, challenge, outcome. */
+  .diagram a { transform: translateX(-50%); }
+  .diagram a:nth-of-type(1) { left: calc(50% + var(--flip) * 24%); top: 4.7%; transform: translate(calc(-50% + var(--flip) * 50%), -50%); }
+  .diagram a:nth-of-type(2) { left: calc(90% - var(--flip) * 2%); top: calc(81% + var(--flip) * 6.5%); }
+  .diagram a:nth-of-type(3) { left: calc(10% - var(--flip) * 2%); top: calc(81% - var(--flip) * 6.5%); }
+  svg { transform: scaleX(var(--flip)); }
   figcaption { text-align: center; font-size: var(--note); font-style: italic; }
   figcaption a::after { content: ""; position: absolute; inset: 0; }
   figcaption span { color: rgb(var(--c-oxblood)); font-style: normal; margin-inline: 0.4rem; }

@@ -70,7 +70,10 @@ and its `.lead`, `.label`, and `.note` styles. `PageIntro`, `Chapter` (with
 `SectionRule` fleurons and `§ I` marks), and `PaperList` carry the common
 layouts. Keep local layout rules with their components.
 
-Keep cream and oxblood by day, bistre and verdigris by night. The palette
+Light is the print: oxblood ink on cream. Dark is the copper plate that
+printed it: a green ground with copper as the only accent, and Fig. I
+mirrored. Use a few drawings, each where it explains a point faster than the
+text does. The palette
 in `tailwind.config.mjs` and `global.css` is mirrored by `cirwel.github.io`.
 Prefer space and hairlines to boxes. Give each diagram glyph a distinct
 semantic role rather than repeating identical ornament, keep labels readable

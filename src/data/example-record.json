@@ -4,19 +4,25 @@
       "kind": "Claim",
       "text": "Pull request #1512 cited zero recorded threshold changes in the audit log as evidence that a removed route was unused. Its test for the surviving admin path checked only that the response did not say “admin-only.”",
       "source": "Original change · #1512",
-      "url": "https://github.com/cirwel/unitares/pull/1512"
+      "url": "https://github.com/cirwel/unitares/pull/1512",
+      "date": "2026-08-05"
     },
     {
       "kind": "Challenge",
-      "text": "On 26 November 2026, a session saved a finding in UNITARES: there were no threshold-change rows because the handler called a nonexistent audit_logger.log() method and crashed before applying any change.",
+      "text": "A session saved a finding in UNITARES: there were no threshold-change rows because the handler called a nonexistent audit_logger.log() method and crashed before applying any change.",
       "source": "Live source note · config.py",
-      "url": "https://github.com/cirwel/unitares/blob/master/src/mcp_handlers/admin/config.py#L93-L96"
+      "url": "https://github.com/cirwel/unitares/blob/master/src/mcp_handlers/admin/config.py#L93-L96",
+      "date": "2026-11-26",
+      "code": "audit_logger.log(…)",
+      "result": "AttributeError: 'AuditLogger' object has no attribute 'log'"
     },
     {
       "kind": "Outcome",
-      "text": "Two days later, PR #3413 cited that finding, fixed the handler so threshold changes apply and get logged, noted that changes reset when the server restarts, and updated the test to verify both the new value and the audit rows.",
-      "source": "Merged · 28 November 2026",
-      "url": "https://github.com/cirwel/unitares/pull/3413"
+      "text": "PR #3413 cited that finding, fixed the handler so threshold changes apply and get logged, noted that changes reset when the server restarts, and updated the test to verify both the new value and the audit rows.",
+      "source": "Fix · #3413",
+      "url": "https://github.com/cirwel/unitares/pull/3413",
+      "date": "2026-11-28",
+      "code": "log_threshold_modification(…)"
     }
   ]
 }

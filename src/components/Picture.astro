@@ -1,0 +1,66 @@
+---
+/* Drawings for the two answers that are easier seen than read. The labels are HTML so they stay at reading size. */
+import { rosette, hex, column, f } from './engrave';
+interface Props { kind: 'weigh' | 'recover'; labels: string[] }
+const { kind, labels } = Astro.props;
+const wide = kind === 'weigh';
+
+// Strands leave the ended session, run through the record, and rise into the next one.
+const strands = Array.from({ length: 19 }, (_, i) => {
+  const k = i - 9;
+  const y = 318 + k * 3.4;
+  return `M${f(135 + k * 5)} 201C${f(135 + k * 5)} 270 ${f(170 - k * 2)} ${f(y)} 250 ${f(y)}H350C${f(430 + k * 2)} ${f(y)} ${f(465 - k * 5)} 270 ${f(465 - k * 5)} 201`;
+}).join('');
+
+// The beam falls to the right, where the observed result hangs.
+const L = { x: 225, y: 62 }, R = { x: 975, y: 178 };
+const sheets = Array.from({ length: 13 }, (_, i) => {
+  const dx = Math.sin(i * 2.4) * 9;
+  return `M${f(L.x - 72 + dx)} ${262 - i * 8}h132l14 -7h-132z`;
+});
+const arc = Array.from({ length: 41 }, (_, i) => {
+  const a = ((i - 20) * 3 * Math.PI) / 180;
+  const r1 = i % 5 ? 118 : 106;
+  return `M${f(600 + r1 * Math.sin(a))} ${f(120 + r1 * Math.cos(a))}L${f(600 + 128 * Math.sin(a))} ${f(120 + 128 * Math.cos(a))}`;
+}).join('');
+const pan = (x: number, y: number) =>
+  Array.from({ length: 7 }, (_, i) => `M${x - 112 + i * 6} ${y + i * 4}H${x + 112 - i * 6}`).join('');
+---
+<div class:list={['picture', kind]}>
+  <svg viewBox={wide ? '95 40 1010 382' : '30 15 540 345'} aria-hidden="true" fill="none" stroke="currentColor">
+    {kind === 'weigh' && <>
+      <path class="fine" d={arc} />
+      <path class="bold" d={`M600 120L${600 - 17} ${120 + 111}`} />
+      <path class="fine" d={column(600, 20, 262, 392, 11)} />
+      <path class="bold" d="M572 262H628M545 392H655M520 404H680M520 416H680" />
+      <path class="beam" d={`M${L.x} ${L.y}L${R.x} ${R.y}`} />
+      <path class="solid" d={hex(600, 120, 24)} />
+      <path class="fine" d={`M${L.x} ${L.y}L${L.x - 112} 272M${L.x} ${L.y}L${L.x + 112} 272M${R.x} ${R.y}L${R.x - 112} 388M${R.x} ${R.y}L${R.x + 112} 388`} />
+      {sheets.map(d => <path class="sheet" d={d} />)}
+      <path class="bold" d={pan(L.x, 272) + pan(R.x, 388)} />
+      <path class="solid" d={hex(R.x, 354, 38)} />
+    </>}
+    {kind === 'recover' && <>
+      <path class="fine" d={strands} />
+      <path class="gone" d={hex(135, 118, 96)} />
+      <path class="fine" d={rosette(465, 118, 76, 6, 14)} />
+      <path class="bold" d={hex(465, 118, 96)} />
+      <path class="solid" d={hex(465, 118, 15)} />
+    </>}
+  </svg>
+  <p class="labels">{labels.map(l => <span>{l}</span>)}</p>
+</div>
+
+<style>
+  .picture { position: relative; color: rgb(var(--c-oxblood)); }
+  svg { display: block; width: 100%; height: auto; }
+  path { vector-effect: non-scaling-stroke; }
+  .fine { stroke-width: 0.8; }
+  .bold { stroke-width: 1.6; }
+  .beam { stroke-width: 5; }
+  .gone { stroke-width: 1.4; stroke-dasharray: 4 4; }
+  .solid { fill: currentColor; }
+  .sheet { fill: rgb(var(--c-cream)); stroke-width: 0.9; }
+  .labels { display: flex; margin-top: 0.7rem; font-style: italic; font-size: var(--note); line-height: 1.2; }
+  .labels span { flex: 1; text-align: center; text-wrap: balance; }
+</style>
