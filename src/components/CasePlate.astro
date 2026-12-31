@@ -20,16 +20,19 @@ const strokes = days.filter(d => !offsets.includes(d.i));
 ---
 <section class="case" id="example" data-chapter="§ I · A real record">
   <header>
+    <p class="section-mark"><span class="sm-num">§&#8201;I</span><span class="sm-name label">A real record</span></p>
+    <div>
     <h2>How a finding became a&nbsp;fix</h2>
     <p class="lead">
       The audit log showed zero threshold changes for months, so a broken setting looked unused while its test still passed. Here is how a finding saved in UNITARES turned into a fix two days later.
     </p>
+    </div>
   </header>
 
   <div class="log">
     <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor">
-      <path class="day" d={strokes.filter(d => !d.first).map(d => `M${x(d.i).toFixed(2)} 22V100`).join('')} />
-      <path class="month" d={strokes.filter(d => d.first).map(d => `M${x(d.i).toFixed(2)} 8V100`).join('')} />
+      <path class="day" d={strokes.filter(d => !d.first).map(d => `M${x(d.i).toFixed(2)} 58V100`).join('')} />
+      <path class="month" d={strokes.filter(d => d.first).map(d => `M${x(d.i).toFixed(2)} 44V100`).join('')} />
       <path class="event" d={offsets.map(d => `M${x(d).toFixed(2)} 0V100`).join('')} />
     </svg>
     <p class="zero"><b>0 rows</b> <span>in {silent} days</span></p>
@@ -57,8 +60,7 @@ const strokes = days.filter(d => !offsets.includes(d.i));
 
 <style>
   .case { padding-block: var(--section-space); }
-  header { display: grid; grid-template-columns: 34fr 66fr; align-items: baseline; margin-bottom: 2.25rem; }
-  h2 { margin: 0; }
+  header { display: grid; grid-template-columns: 22.5% minmax(0, var(--measure)); column-gap: 4%; margin-bottom: 2.25rem; }
 
   header .lead { max-width: var(--measure); }
 
@@ -70,8 +72,8 @@ const strokes = days.filter(d => !offsets.includes(d.i));
   .month { stroke-width: 1.25; opacity: 0.85; }
   .event { stroke-width: 3; }
   .zero {
-    position: absolute; left: 49%; top: 58%; transform: translate(-50%, -50%);
-    background: rgb(var(--c-cream)); padding: 0 1rem 0.2rem; white-space: nowrap;
+    position: absolute; left: 49%; top: 0; transform: translateX(-50%);
+    white-space: nowrap;
     font-family: theme(fontFamily.display); font-size: 1.15rem; line-height: 1;
   }
   .zero b { font-weight: 500; font-size: 2.5em; letter-spacing: -0.035em; }

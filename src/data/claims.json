@@ -246,7 +246,7 @@
     {
       "id": "home-edit-leases",
       "page": "home",
-      "site_says": "Optional edit hooks in the companion plugin (for Claude Code, Codex, and Antigravity) can block simultaneous writes with short leases",
+      "site_says": "Optional edit hooks in the companion plugin (for supported clients) can block simultaneous writes with short leases",
       "source": "readme",
       "must_contain": [
         "can block a supported edit while another session holds a short lease.",

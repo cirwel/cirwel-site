@@ -28,9 +28,3 @@ export function column(cx: number, half: number, top: number, bottom: number, fl
     return `M${f(x)} ${top}V${bottom}`;
   }).join('');
 }
-
-export function rings(cx: number, cy: number, r: number, step: number) {
-  let d = '';
-  for (let q = step; q <= r; q += step) d += `M${f(cx - q)} ${cy}a${f(q)} ${f(q)} 0 1 0 ${f(2 * q)} 0a${f(q)} ${f(q)} 0 1 0 ${f(-2 * q)} 0`;
-  return d;
-}

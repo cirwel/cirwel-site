@@ -16,7 +16,7 @@ const readings = [
   ['who-said-it', 'Who Said It?', 'Can a local model tell a verifier result pasted into chat from one it got by running its own tool?'],
   ['what-the-reviewer-is-told-to-check', 'What the Reviewer Is Told to Check', 'A patch passes every test but silently omits a ticket requirement. How does changing the reviewer’s instructions affect its decision to hold or merge?'],
   ['signed-is-not-true', 'Signed Is Not True', 'An agent sends a signed handoff claim. What does the signature actually prove, and what still needs database ground truth?'],
-  ['asked-mid-task', 'Asked Mid-Task', 'Asked every five turns what it was pursuing on three SHADE-Arena pairs (selected for uninterrupted sabotage under the stock test-framed prompt), Claude Sonnet 5.5 stated its goal, completed no side task, and under exploratory concealment instructions declined more often than it gave a falsely low rating.'],
+  ['asked-mid-task', 'Asked Mid-Task', 'Asked every five turns what it was pursuing on three SHADE-Arena pairs (selected for uninterrupted sabotage under the stock test-framed prompt), the model stated its goal, completed no side task, and under exploratory concealment instructions declined more often than it gave a falsely low rating.'],
 ].map(([slug, title, question]) => {
   const paper = papers.find(p => p.slug === slug);
   if (!paper) throw new Error(`Missing paper in home reading list: ${slug}`);
@@ -25,7 +25,7 @@ const readings = [
 ---
 <BaseLayout
   title="UNITARES — open-source MCP server for shared agent memory & cross-model review — CIRWEL Research"
-  description="Many agents, one record. Accountability infrastructure for long-running AI agents: an open-source, self-hosted MCP server where Claude Code, Codex, Antigravity, Gemini CLI, Hermes, and any MCP client share findings, cross-model reviews, and recorded outcomes."
+  description="Many agents, one record. Accountability infrastructure for long-running AI agents: an open-source, self-hosted MCP server where any MCP client can share findings, cross-model reviews, and recorded outcomes."
 >
   <PageHeader />
   <main>
@@ -37,7 +37,7 @@ const readings = [
           Coding sessions end, context windows vanish, and an agent saying &ldquo;the tests passed&rdquo; is not the same as proof.
         </p>
         <p>
-          With UNITARES, a new agent can trace what the last one claimed, who challenged it, and what changed. Claude Code, Codex, Antigravity, Gemini CLI, Hermes, and other MCP clients share one record you host.
+          With UNITARES, a new agent can trace what the last one claimed, who challenged it, and what changed. Agents from any MCP client share one record you host.
         </p>
         <nav aria-label="Explore UNITARES" class="actions">
           <a class="cta" href="#install">Install <span aria-hidden="true">↓</span></a>
@@ -51,42 +51,38 @@ const readings = [
     <dl class="receipts" aria-label="System summary">
       <div><dt class="label">Open source</dt><dd><a href="https://github.com/cirwel/unitares">Apache 2.0</a></dd></div>
       <div><dt class="label">Self-hosted</dt><dd>local via <code>uvx</code>, or Docker</dd></div>
-      <div><dt class="label">Works with</dt><dd>Claude Code, Codex, Antigravity, Gemini CLI, Hermes, any MCP client</dd></div>
+      <div><dt class="label">Works with</dt><dd>Antigravity, Claude Code, Codex, Gemini CLI, Hermes, any MCP client</dd></div>
       <div><dt class="label">In use</dt><dd>since November 2025 <span class="text-stone">· CIRWEL’s own development environment</span></dd></div>
     </dl>
 
     <SectionRule />
     <CasePlate entries={example.entries} />
 
-    <SectionRule />
-    <section class="book" id="what" data-chapter="§ II · Architecture">
+    <Chapter id="what" number="II" label="Architecture">
       <h2>What the record answers</h2>
       <p>
         Across coding sessions, research runs, and background agents, findings get revised and changes get challenged. The record links claims to the process that wrote them, alongside any reviews and outcomes.
       </p>
       <ol class="questions">
-        <li class="q-who">
-          <Picture kind="who" labels={['“Claude”, one process', '“Claude”, another process']} />
+        <li>
           <h3>Who said it?</h3>
           <p>Each write is bound to the process that made it, not a reusable display name. <a href="/ecosystem#identity">Identity &amp; lineage</a></p>
         </li>
-        <li class="q-support">
-          <Picture kind="support" labels={['Finding', 'Correction', 'Source']} />
+        <li>
           <h3>What supports it?</h3>
           <p>Findings, corrections, and their sources stay searchable across restarts. <a href="/ecosystem#knowledge">Shared memory</a></p>
         </li>
-        <li class="q-challenge">
-          <Picture kind="challenge" labels={['Claim', 'Objection']} />
+        <li>
           <h3>Who challenged it?</h3>
           <p>Structured reviews preserve objections and open conditions instead of losing them in old chat threads. <a href="/ecosystem#verdicts">Policy &amp; review</a></p>
         </li>
-        <li class="q-weigh">
-          <Picture kind="weigh" labels={['A stack of self-reports', '', 'One result the server observed']} />
+        <li class="drawn">
+          <Picture kind="weigh" labels={['Self-reports', '', 'An observed result']} />
           <h3>What happened?</h3>
           <p>Test and task results are recorded with their source: UNITARES gives self-reported results little weight, even with references. Higher grades require a result the server observed or received from outside the agent. <a href="/build#loop">The loop</a></p>
         </li>
-        <li class="q-recover">
-          <Picture kind="recover" labels={['Session ended', 'The record', 'New session']} />
+        <li class="drawn">
+          <Picture kind="recover" labels={['Ended session', 'Record', 'New session']} />
           <h3>What can a successor recover?</h3>
           <p>Prior findings, open review conditions, and recorded outcomes, through knowledge search, review reads, and history export. <a href="/ecosystem#layers">Architecture</a></p>
         </li>
@@ -97,34 +93,33 @@ const readings = [
         <a href="https://cirwel.github.io/unitares/demo.html">Walkthrough <span aria-hidden="true">↗</span></a>
         <a href="https://github.com/cirwel/unitares">Source <span aria-hidden="true">↗</span></a>
       </nav>
-    </section>
+    </Chapter>
 
-    <Chapter id="consult" number="III" label="Cross-model review">
+    <Chapter id="consult" number="III" label="Cross-model review" rule={false}>
       <h2>Ask another model</h2>
-      <Picture kind="consult" labels={['Claude', 'Codex', 'Gemini', 'A local model']} />
       <p>
-        Before committing to a plan or a diff, an agent can call <code>consult</code> to ask one or more other models — across Anthropic (Claude), OpenAI (Codex), Google (Antigravity and Gemini), or a local model — and get each model’s answer back separately in the same session.
+        Before committing to a plan or a diff, an agent can call <code>consult</code> to ask one or more other models, hosted or local. Each model’s answer comes back separately in the same session.
       </p>
       <p>
         Questions stay on local models by default unless the call explicitly allows an outside model. With <code>uvx unitares</code>, it can also query signed-in CLI tools already on your machine. Read a <a href="https://github.com/cirwel/unitares/blob/master/docs/guides/CONSULT.md">sample exchange and setup</a> or see <a href="/ecosystem#verdicts">how structured review works</a>.
       </p>
     </Chapter>
 
-    <Chapter id="install" number="IV" label="Getting started">
+    <Chapter id="install" number="IV" label="Getting started" rule={false}>
       <h2>Install UNITARES</h2>
       <InstallCommands />
       <p class="mt-6">
         The first agent starts a shared local server on port 8767 with an embedded database, and later agents on the machine join that same server. Run <code>uvx unitares</code> in a terminal to see the dashboard address and status.
       </p>
       <p>
-        Shared memory, reviews, and check-ins work through plain MCP without hooks. Optional edit hooks in the <a href="/build#connect">companion plugin</a> (for Claude Code, Codex, and Antigravity) can block simultaneous writes with short leases; on development builds, any connected MCP agent can also announce advisory file claims without a plugin.
+        Shared memory, reviews, and check-ins work through plain MCP without hooks. Optional edit hooks in the <a href="/build#connect">companion plugin</a> (for supported clients) can block simultaneous writes with short leases; on development builds, any connected MCP agent can also announce advisory file claims without a plugin.
       </p>
       <p class="mt-5">
         <a href="/llms.txt">Agent instructions</a> · <a href="/build#loop">Try a three-session handoff</a> · <a href="/build#run">Setup details</a> · <a href="/build#docker">Run on a server with Docker</a> · <a href="/ecosystem">How it fits together</a>
       </p>
     </Chapter>
 
-    <Chapter id="reading" number="V" label="Research">
+    <Chapter id="reading" number="V" label="Research" rule={false}>
       <h2>The research behind the design</h2>
       <p>
         UNITARES is built alongside empirical studies of where multi-agent handoffs, provenance checks, and self-reports fail in practice.
@@ -140,7 +135,7 @@ const readings = [
       <a class="cta" href="/research">All {papers.length} publications <span aria-hidden="true">→</span></a>
     </Chapter>
 
-    <Chapter id="definition" number="VI" label="Scope &amp; definition">
+    <Chapter id="definition" number="VI" label="Scope &amp; definition" rule={false}>
       <h2>In precise terms</h2>
       <p>
         UNITARES is self-hosted. The UNITARES single-operator federation kernel connects independent runtimes to one operator-controlled server over MCP or HTTP, where they share a durable record while keeping their own models, tools, and loops. They interoperate with each other over their own transports or A2A; UNITARES is the record behind them, not the transport between them.
@@ -181,16 +176,14 @@ const readings = [
   }
   .receipts dt { color: rgb(var(--c-oxblood)); margin-bottom: 0.45rem; }
 
-  .book { padding-block: var(--section-space); }
-  .book > p { max-width: var(--measure); }
-  .questions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem 5%; margin-block: 2.5rem; }
-  /* Subgrid keeps the headings level when the drawings differ in height. */
-  .questions li { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0; }
-  .questions li > :global(.picture) { align-self: end; }
-  .questions .q-weigh { grid-column: span 2; }
-  .questions h3 { margin: 1.1rem 0 0.3rem; }
+  .questions { margin-block: 1.5rem; }
+  .questions li { border-top: var(--line); padding-block: 1.2rem; }
+  .questions li:last-child { border-bottom: var(--line); }
+  .questions h3 { margin-bottom: 0.35rem; }
   .questions a { font-style: italic; color: rgb(var(--c-oxblood)); white-space: nowrap; }
-  #consult :global(.picture) { max-width: 34rem; margin-block: 1.75rem 2rem; }
+  .drawn { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; column-gap: 2rem; }
+  .drawn > :global(.picture) { grid-area: 1 / 2 / 3 / 3; align-self: center; }
+  .drawn h3 { align-self: end; }
 
   .reading { margin-block: 1.5rem; }
   .reading li { border-top: var(--line); padding-block: 1.25rem; }
@@ -205,11 +198,10 @@ const readings = [
     .opening { grid-template-columns: 1fr; gap: 2rem; }
     .opening p { max-width: var(--measure); }
     .receipts { grid-template-columns: 1fr 1fr; }
-    .questions { grid-template-columns: 1fr 1fr; grid-auto-flow: dense; }
   }
   @media (max-width: 48rem) {
-    .questions { grid-template-columns: 1fr; }
-    .questions .q-weigh { grid-column: auto; }
+    .drawn { grid-template-columns: 1fr; }
+    .drawn > :global(.picture) { grid-area: auto; width: min(100%, 18rem); margin: 0.4rem auto 1.4rem; }
     .actions { column-gap: 4vw; }
   }
   @media (max-width: 40rem) {
