@@ -18,9 +18,9 @@
   -->
   <style>
     @media (prefers-color-scheme: dark) {
-      [fill="#F5F1E8"]   { fill:   #15110D; }
-      [fill="#7A1F1F"]   { fill:   #7FAFA2; }
-      [stroke="#7A1F1F"] { stroke: #7FAFA2; }
+      [fill="#F5F1E8"]   { fill:   #102F2B; }
+      [fill="#7A1F1F"]   { fill:   #E8A074; }
+      [stroke="#7A1F1F"] { stroke: #E8A074; }
       [fill="#C9C0AE"]   { fill:   #554A3C; }
       [stroke="#C9C0AE"] { stroke: #554A3C; }
     }

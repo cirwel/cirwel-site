@@ -53,7 +53,7 @@ const strands = Array.from({ length: 37 }, (_, index) => {
     {entries.map((e, i) => <a href={`#record-${i + 1}`}>{e.kind}</a>)}
   </div>
   <figcaption>
-    <a href="#example"><span class="label">Fig. I<i class="print">, the print</i><i class="plate">, the plate</i></span> Read the case{pull && ` · PR #${pull}`} <span aria-hidden="true">↓</span></a>
+    <a href="#example"><span class="label">Fig. I</span> Read the case{pull && ` · PR #${pull}`} <span aria-hidden="true">↓</span></a>
   </figcaption>
 </figure>
 
@@ -76,9 +76,6 @@ const strands = Array.from({ length: 37 }, (_, index) => {
   .diagram a:nth-of-type(2) { left: calc(90% - var(--flip) * 2%); top: calc(81% + var(--flip) * 6.5%); }
   .diagram a:nth-of-type(3) { left: calc(10% - var(--flip) * 2%); top: calc(81% - var(--flip) * 6.5%); }
   svg { transform: scaleX(var(--flip)); }
-  figcaption i { font-style: normal; }
-  .print { display: var(--print); }
-  .plate { display: var(--plate); }
   figcaption { text-align: center; font-size: var(--note); font-style: italic; }
   figcaption a::after { content: ""; position: absolute; inset: 0; }
   figcaption span { color: rgb(var(--c-oxblood)); font-style: normal; margin-inline: 0.4rem; }

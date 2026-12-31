@@ -48,7 +48,7 @@ const strokes = days.filter(d => !offsets.includes(d.i));
   <ol>
     {entries.map((entry, i) => (
       <li id={`record-${i + 1}`}>
-        <time datetime={entry.date}>{show(entry.date, { day: 'numeric', month: 'long' })}</time>
+        <time datetime={entry.date}>{show(entry.date, { day: 'numeric', month: 'long', year: 'numeric' })}</time>
         <h3>{entry.kind}</h3>
         <p>{entry.text}</p>
         {entry.code && <pre class:list={{ cut: entry.result }}><code>{entry.code}</code>{entry.result && <samp>{entry.result}</samp>}</pre>}
@@ -66,7 +66,7 @@ const strokes = days.filter(d => !offsets.includes(d.i));
 
   .log, .leaders { color: rgb(var(--c-oxblood)); }
   .log { position: relative; }
-  .log svg { display: block; width: 100%; height: clamp(5.5rem, 9vw, 7.5rem); overflow: visible; }
+  .log svg { display: block; width: 100%; height: clamp(7.25rem, 9vw, 7.75rem); overflow: visible; }
   path { vector-effect: non-scaling-stroke; }
   .day { stroke-width: 1; opacity: 0.5; }
   .month { stroke-width: 1.25; opacity: 0.85; }

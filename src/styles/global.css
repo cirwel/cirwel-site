@@ -27,8 +27,6 @@
   --c-stone:   92 84 74;     /* #5C544A — secondary voice */
   --c-sepia:   201 192 174;  /* #C9C0AE — hairlines */
   --flip: 1;
-  --print: inline;
-  --plate: none;
 
   --grain-opacity: 0.04;
   --grain-blend: multiply;
@@ -51,8 +49,6 @@
     --c-stone:   171 192 179;  /* #ABC0B3 */
     --c-sepia:   66 107 97;    /* #426B61 */
     --flip: -1;
-    --print: none;
-    --plate: inline;
 
     --grain-opacity: 0.05;
     --grain-blend: screen;
@@ -70,8 +66,6 @@
   --c-stone:   171 192 179;  /* #ABC0B3 */
   --c-sepia:   66 107 97;    /* #426B61 */
   --flip: -1;
-  --print: none;
-  --plate: inline;
 
   --grain-opacity: 0.05;
   --grain-blend: screen;
@@ -345,8 +339,6 @@ a:hover { color: rgb(var(--c-oxblood)); text-decoration-color: currentColor; }
     --c-stone:   92 84 74;
     --c-sepia:   201 192 174;
     --flip: 1;
-    --print: inline;
-    --plate: none;
     color-scheme: light;
   }
 
