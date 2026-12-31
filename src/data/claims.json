@@ -142,7 +142,7 @@
         "UNITARES is self-hosted. Its single-operator federation kernel connects independent runtimes to one operator-controlled server over MCP or HTTP, where they share a durable record while keeping their own models, tools, and loops.",
         "They interoperate with each other over their own transports or A2A; UNITARES is the record behind them, not the transport between them."
       ],
-      "why": "The definition is owned by the server's product page and copied here verbatim. Ten different phrasings were live across the site, the repository, and the share cards on 2026-09-16; this pin is what keeps it at one."
+      "why": "The definition on the Architecture page follows docs/PRODUCT_DEFINITION.md. The page names UNITARES where the source says 'Its'; the pinned text covers the rest."
     },
     {
       "id": "llms-sentence",
